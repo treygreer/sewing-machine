@@ -68,6 +68,8 @@ The field is fed from a separate bridge off 120 V AC (L1 to neutral, about 106 V
   offset 22.5 degrees, read by TIM4 encoder mode (PB6/PB7). With 8:1, that gives 4 magnets x 4 (quadrature decode) x 8 = **128 counts per stitch** (2.8 degrees of main-shaft angle), and 32 tach edges per stitch per sensor, a power of two so scaling is exact. This handles the user turning the
   handwheel backwards by hand.
 - **Index:** a third Hall sensor and one magnet on the balance wheel (PB10) for absolute needle position after power-up.
+- **Speed estimate:** use edge timing (M/T, `firmware/app/tach.c`), not a fixed-window count. At 57.6 counts per motor rev a 10 ms window resolves only about 104 rpm; the simulation showed the window method hunts and edge timing does not.
+- **Optional, only if bench ripple needs it: magnet-spacing correction.** Keep a 16-entry table (one factor per quadrature slot per jackshaft turn) and multiply each edge interval by its slot factor. Learn the table at steady speed by averaging each slot over many turns, store it in flash, and use the balance-wheel index to fix the slot phase at power-up (the 88T:11T ratio is exactly 8:1, so the index always lands on the same jackshaft phase). CPU cost is small: under 0.5% at 5,000 motor rpm on the G491. The error repeats once per jackshaft turn (about 3.7 Hz at 800 motor rpm), inside the speed-loop bandwidth, so it matters most at low speed. Measure the real ripple first.
 - **Needle stop** (needle up, needle down for pivoting, direction change) is done by crawl and coast to a firmware-set angle, with no
   braking hardware.
 - Epoxy the magnets (not CA glue).
