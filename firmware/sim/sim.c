@@ -89,11 +89,11 @@ int main(int argc, char **argv)
             double pedal = t > 0.1 ? 1.0 : 0.0;
             rpm_cmd = pedal_to_speed_rpm((float)pedal, (float)target);
             /* ADC sample taken mid on-time last period, with 12-bit quantization and noise */
-            double v = 1.65 + 0.05 * sample_i + 0.002 * gauss();
+            double v = 1.65 + 0.10 * sample_i + 0.002 * gauss();
             long code = (long)floor(v / 3.3 * 4095.0 + 0.5);
             if (code < 0) code = 0;
             if (code > 4095) code = 4095;
-            i_meas = ((double)code * 3.3 / 4095.0 - 1.65) / 0.05;
+            i_meas = ((double)code * 3.3 / 4095.0 - 1.65) / 0.10;
             if (period % speed_div == 0) {
                 if (est_mt) {
                     rpm_meas = tach_update(&tmt, (uint32_t)step);
