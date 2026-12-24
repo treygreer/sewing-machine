@@ -148,6 +148,22 @@ My own engineering judgment, not from the Gemini conversation.
 ### Bench safety
 - Bring up the mains-referenced board behind an **isolation transformer** (see Needs verification), with a current-limited source or series lamp for first power-up.
 
+### Bring-up checklist
+
+**1. MUST DO: tune the gate drive resistors with a scope (R2, R3, R4) before running the motor at real bus voltage.**
+The values on the schematic (R2 10 ohm turn-on, R3 4.7 ohm turn-off, R4 10 k pull-down) came from the Gemini design and were never simulated or measured.
+They are starting points only. Do not treat them as final, and do not skip this step because the board "works".
+- **Setup:** use a low bus voltage first (variac behind the isolation transformer, or a bench supply into the bus), a dummy load or the motor locked out, and a short low-inductance probe connection at the MOSFET (probe tip on the gate, ground spring on the source).
+  `HOT_GND` floats with the mains, so an ordinary scope ground clip on it is only safe behind the isolation transformer. Otherwise use an isolated or differential probe.
+- **Look at:** gate-to-source voltage at turn-on and turn-off (ringing, overshoot past the supply, and the Miller plateau), drain-to-source overshoot at turn-off, and the drain slew rate.
+- **Adjust:** raise R2 if the gate rings or the drain edge is harsh; lower R3 if turn-off is slow or the drain voltage kicks the gate back up; confirm R4 holds the gate low with the driver unpowered.
+  Re-check at every bus voltage step up to high line (about 187 V on the bus), since overshoot grows with voltage and the 250 V FET has thin margin.
+- **Record:** the final values and a scope capture in `docs/`, then update the schematic script and this file.
+- **Layout dependency:** the results depend on gate-loop length. Repeat the check on the real PCB, not just the prototype wiring.
+
+**2. Other first-power checks (in order):** continuity and isolation between `HOT_GND` and `GND`; the aux rails (+12 V, +15 V, +9 V, +3.3 V) with the bridge unpowered;
+the PWM line held low at reset; the current-sense zero reading at no load; then the overcurrent trip (COMP3) with the threshold set low.
+
 ## Rev 0 pin map corrections to the Gemini design (verified 2026-12-24)
 - Telemetry goes over **LPUART1 on PA2/PA3** (the ST-LINK virtual COM port), not USART2.
 - The PA15/TIM2 tach input was dropped. PA15 is JTDI and shares Morpho solder bridges. Tach is PB6/PB7 (TIM4) with index on PB10.

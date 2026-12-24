@@ -558,6 +558,7 @@ def section_b(sh):
     sh.pwr([r4b, (r4b[0], r4b[1] + 5.08)], "HOT_GND")
     g = sh.P("Q1", 1)
     sh.W((gx, y2), (gx, g[1]), g)
+    sh.note("R2, R3, R4: starting values only. Tune with a scope at bring-up.", gx - 50, y2 - 12)
     sh.J(gx, y2)
     decoupling(sh, "C5", "1u", gx + 16.51, y3 + 3.81, "+15V_ISO", "HOT_GND")
     decoupling(sh, "C6", "100n", gx + 31.75, y3 + 3.81, "+15V_ISO", "HOT_GND")
