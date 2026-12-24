@@ -1,7 +1,7 @@
 # Motor Controller – Design Decisions
 
 Summarized from the Gemini conversation in
-[gemini-motor-controller-conversation.pdf](gemini-motor-controller-conversation.pdf)
+`gemini-motor-controller-conversation.pdf` (kept locally in this folder, not in git)
 (138 pp., started 2026-12-01, published 2026-12-24). Gemini wrote most of the technical
 content, so items under "Needs verification" are my own review notes, not settled facts.
 
