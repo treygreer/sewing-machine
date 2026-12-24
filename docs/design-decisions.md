@@ -82,17 +82,36 @@ The field is fed from a separate bridge off 120 V AC (L1 to neutral, about 106 V
 - A contactless linear Hall pedal (DRV5055A4) is the long-term alternative. It needs window fault checking in firmware
   (for example valid range 0.35-2.95 V) so a broken wire cannot command full speed.
 
-### Longevity (40-year goal)
-- Remove all wet electrolytics: film DC-link cap (see the sizing concern below).
-- **Undecided (user is on the fence): 60 Hz transformer vs. potted Mean Well IRM-10-12 for the 12 V logic supply.**
-  Proposed alternative was a Triad FS12-500-C2 + bridge + polymer caps + LM2940-12 linear regulator.
-  - For the transformer: no hidden electrolytics in epoxy, repairable with common parts, high isolation rating (4.2 kVrms).
-  - Against: about 200 g and 41 x 33 mm on the board, about 0.75 W linear-regulator loss needing a heatsink, a larger isolation-moat
-    crossing to lay out, and more parts (about +$10-15). The Mean Well is a certified, UL-listed module, and with the unit unplugged between uses its
-    realistic life is likely 20-30 years.
-  - Middle options: keep the IRM-10-12 and socket it or keep a spare, or defer the choice to a Rev 2 once Rev 1 works.
-- Add a MOV (V150LA20AP) after the fuse.
-- Use gold-plated headers or solder the Nucleo in once tuning is done. Archive the .hex and source.
+### Longevity plan (40-year goal)
+
+Treat 40 years as a **repairability and availability** goal, not an MTBF number. At about 100 hours of use a year the board sees
+only about 4,000 powered hours in 40 years, so calendar aging (seals, contamination, obsolescence) matters more than wear.
+This section is my own engineering judgment, not from the Gemini conversation. It replaces the earlier longevity bullets.
+
+**Main risks, ranked:** electrolytic caps (including ones inside potted modules); transients and ESD (mains surges, hot-plugged
+pedal/tach cables); contamination (lint, oil, humidity, and conductive clay dust on the wheel); connectors and heavy parts stressing
+joints; obsolescence of the Nucleo, gate driver and current sensor; consumables (brushes, timing belts, pedal pot).
+
+**Actions**
+- **DC bus cap:** the earlier 50 uF film swap is too small (see "Needs verification"). Holding ripple to about 20 V at 1 A needs roughly 400 uF.
+  Options: a heavily derated 400-450 V, 105 C electrolytic (about 4,000 powered hours is far below its rating) with a spare; or a small film cap with firmware
+  feed-forwarding duty to the rectified waveform, which gives less torque near line zero-crossings and needs testing on the series motor.
+- **12 V aux supply (undecided):** leaning toward keeping the potted Mean Well IRM-10-12. It runs at about 2-3 W of 10 W, so it stays cool.
+  Mount it for easy swap and keep a spare (about $7). The 60 Hz transformer (Triad FS12-500-C2) + bridge + polymer caps + LM2940-12 alternative avoids hidden
+  electrolytics and is repairable, but adds about 200 g, a heatsinked linear regulator, a larger moat crossing and about $10-15.
+- **Derating:** high line is about 132 V AC, about 187 V on the bus, so a 250 V FET has thin margin with ringing. Consider a 300-400 V FET or a snubber/TVS clamp.
+  Keep resistors under 50% power (metal film). Mechanically support heavy parts (transformer, large caps, heatsink).
+- **Surge and ESD:** MOV (V150LA20AP) after the fuse with a thermal fuse (MOVs wear out after surges); TVS diodes and series resistors on every external input
+  (pedal, tach, index, enable); locking connectors, gold-plated where the mating pins are.
+- **Environment:** conformal-coat the cold side; for the wheel use a sealed or gasketed enclosure; epoxy-encapsulate the nickel-coated neodymium magnets so they do not rust.
+- **Firmware:** watchdog, brown-out reset, fail-safe defaults, power-up self-test; avoid frequent flash writes (store tuning parameters rarely, keep them in source).
+- **Obsolescence:** at build time buy 2-3 of every active part (FET, diode, gate driver, current sensor, Hall switches) and a spare Nucleo; keep a second assembled board.
+  Archive the KiCad project, BOM with alternates, firmware source and binary, and the exact toolchain (pinned versions, or a VM/container). Keep the ST-LINK attached.
+  Write a one-page repair guide with test points and expected waveforms.
+- **Consumables:** spare brush set for the universal motor, spare timing belts, and the pedal pot (DeoxIT F5 every decade, or switch to a Hall pedal).
+
+**Priority by value per dollar:** (1) spares and archive; (2) surge/ESD protection and derated switches; (3) conformal coating and good connectors;
+(4) bus-cap decision; (5) aux supply approach.
 
 ## 10EE path (deferred)
 
