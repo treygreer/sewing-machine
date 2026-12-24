@@ -4,7 +4,7 @@ V="Verified live 2026-12-24"; S="Suggested, not checked"; T="TBD (spec only)"
 rows=[
 ("U1",1,"UCC5350SBDR","SOIC-8","Texas Instruments","UCC5350SBDR","DigiKey","296-50190-1-ND",3.42,"9,618",V,"26 wk lead"),
 ("U3",1,"TMCS1100A2","SOIC-8","Texas Instruments","TMCS1100A2QDR","DigiKey","296-TMCS1100A2QDRCT-ND",4.09,"2,726",V,"26 wk lead"),
-("Q1",1,"IRFB4229PBF 250V","TO-220-3","Infineon","IRFB4229PBF","DigiKey","IRFB4229PBF-ND",4.76,"1,406",V,"51 wk lead; 250 V part on a ~190 V bus, thin margin, see design doc"),
+("Q1",1,"IRFB4229PBF 250V","TO-220-3","Infineon","IRFB4229PBF","DigiKey","IRFB4229PBF-ND",4.76,"1,406",V,"51 wk lead; 250 V part on a ~190 V bus, being replaced by a 500-650 V part, see design doc"),
 ("D1",1,"STPSC10G065DY SiC 650V 10A","TO-220-2","STMicroelectronics","STPSC10G065DY","DigiKey","497-STPSC10G065DY-ND",3.95,"951",V,"25 wk lead; replaces zero-stock C6D10065A"),
 ("PS1",1,"IRM-10-5","Mean Well IRM-10 THT","Mean Well","IRM-10-5","DigiKey","1866-3032-ND",7.40,"2,379",V,"17 wk lead; add a spare"),
 ("PS2",1,"ROE-0515S","SIP4 (footprint not yet in KiCad)","Recom","ROE-0515S","DigiKey","ROE-0515S-ND",4.12,"3,295",V,"41 wk lead; add a spare"),
@@ -57,6 +57,6 @@ for r in rows:
     md.append(f"| {r[0]} | {r[1]} | {r[2]} | {r[3]} | {r[5] or '—'} | {r[6]} {r[7]} | {('$%.2f'%r[8]) if r[8] else '—'} | {r[9] or '—'} | {r[10]} | {r[11]} |")
 md+=["",f"**Priced subtotal (verified parts only, qty 1 each):** ${tot:.2f}. Passives, connectors, bridge, fuse, MOV, NTC, bus capacitor and Hall switch are not priced yet.","",
 "**Spares to add:** ROE-0515S, IRM-10-5, IRFB4229PBF, UCC5350SBDR, STPSC10G065DY.","",
-"**Open items:** the 470 uF bus capacitor needs sizing; the 250 V FET is thin on margin for a ~190 V bus; the ROE-0515S has no KiCad footprint; the PE lug footprint is a placeholder; Mouser was not reachable, so only DigiKey and Newark were checked.",""]
+"**Open items:** the 470 uF bus capacitor needs sizing; the 250 V FET is being replaced by a 500-650 V part (not yet chosen); the ROE-0515S has no KiCad footprint; the PE lug footprint is a placeholder; Mouser was not reachable, so only DigiKey and Newark were checked.",""]
 open("hw/rev0/BOM.md","w",encoding="utf-8").write("\n".join(md))
 print(len(rows),"rows, priced subtotal",round(tot,2))

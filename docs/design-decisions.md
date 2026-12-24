@@ -102,7 +102,7 @@ joints; obsolescence of the Nucleo, gate driver and current sensor; consumables 
   The 60 Hz transformer alternative (Triad FS12-500-C2 + bridge + polymer caps + LM2940-12) was also dropped: it avoids hidden electrolytics but adds weight, a heatsinked regulator and a larger moat crossing.
   Mount the module for easy swap and keep a spare. The ROE brick is unregulated and its spec holds only from 10% to 100% load, so R18 (2.2 k) keeps it loaded; measure its output at bring-up.
   Fallback gate-supply parts if the ROE is unavailable: Murata MGJ2D051505SC (+15/-5 V, about $9.49), XP Power SCT01F05S15 (about $2.59, lower stock).
-- **Derating:** high line is about 132 V AC, about 187 V on the bus, so a 250 V FET has thin margin with ringing. Consider a 300-400 V FET or a snubber/TVS clamp.
+- **Derating (decided 2026-12-24): move to a 500-650 V FET.** High line is about 132 V AC, about 187 V on the bus, so the IRFB4229 (250 V) has thin margin once inductive ringing is added. Target: N-channel, 500-650 V, TO-220-3 (same G-D-S footprint), Id of 10 A or more, Rds(on) of 0.35 ohm or less, in stock at DigiKey. Higher-voltage parts have higher Rds(on), which is acceptable at sewing-machine current but needs rechecking for the wheel (about 3 A) and the lathe. Part not yet chosen; the schematic and BOM still show the IRFB4229PBF as a placeholder.
   Keep resistors under 50% power (metal film). Mechanically support heavy parts (large caps, heatsink).
 - **Surge and ESD:** MOV (V150LA20AP) after the fuse with a thermal fuse (MOVs wear out after surges); TVS diodes and series resistors on every external input
   (pedal, tach, index, enable); locking connectors, gold-plated where the mating pins are.

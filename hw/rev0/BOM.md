@@ -11,7 +11,7 @@ Generated from the schematic (`hw/rev0/sewing-rev0.kicad_sch`) on 2026-12-24 and
 |---|---|---|---|---|---|---|---|---|---|
 | U1 | 1 | UCC5350SBDR | SOIC-8 | UCC5350SBDR | DigiKey 296-50190-1-ND | $3.42 | 9,618 | Verified live 2026-12-24 | 26 wk lead |
 | U3 | 1 | TMCS1100A2 | SOIC-8 | TMCS1100A2QDR | DigiKey 296-TMCS1100A2QDRCT-ND | $4.09 | 2,726 | Verified live 2026-12-24 | 26 wk lead |
-| Q1 | 1 | IRFB4229PBF 250V | TO-220-3 | IRFB4229PBF | DigiKey IRFB4229PBF-ND | $4.76 | 1,406 | Verified live 2026-12-24 | 51 wk lead; 250 V part on a ~190 V bus, thin margin, see design doc |
+| Q1 | 1 | IRFB4229PBF 250V | TO-220-3 | IRFB4229PBF | DigiKey IRFB4229PBF-ND | $4.76 | 1,406 | Verified live 2026-12-24 | 51 wk lead; 250 V part on a ~190 V bus, being replaced by a 500-650 V part, see design doc |
 | D1 | 1 | STPSC10G065DY SiC 650V 10A | TO-220-2 | STPSC10G065DY | DigiKey 497-STPSC10G065DY-ND | $3.95 | 951 | Verified live 2026-12-24 | 25 wk lead; replaces zero-stock C6D10065A |
 | PS1 | 1 | IRM-10-5 | Mean Well IRM-10 THT | IRM-10-5 | DigiKey 1866-3032-ND | $7.40 | 2,379 | Verified live 2026-12-24 | 17 wk lead; add a spare |
 | PS2 | 1 | ROE-0515S | SIP4 (footprint not yet in KiCad) | ROE-0515S | DigiKey ROE-0515S-ND | $4.12 | 3,295 | Verified live 2026-12-24 | 41 wk lead; add a spare |
@@ -55,4 +55,4 @@ Generated from the schematic (`hw/rev0/sewing-rev0.kicad_sch`) on 2026-12-24 and
 
 **Spares to add:** ROE-0515S, IRM-10-5, IRFB4229PBF, UCC5350SBDR, STPSC10G065DY.
 
-**Open items:** the 470 uF bus capacitor needs sizing; the 250 V FET is thin on margin for a ~190 V bus; the ROE-0515S has no KiCad footprint; the PE lug footprint is a placeholder; Mouser was not reachable, so only DigiKey and Newark were checked.
+**Open items:** the 470 uF bus capacitor needs sizing; the 250 V FET is being replaced by a 500-650 V part (not yet chosen); the ROE-0515S has no KiCad footprint; the PE lug footprint is a placeholder; Mouser was not reachable, so only DigiKey and Newark were checked.
