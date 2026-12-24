@@ -1,4 +1,4 @@
-# Rev 0 pin map (NUCLEO-G474RE)
+# Rev 0 pin map (NUCLEO-G491RE; originally written for the G474RE)
 
 Sources, checked 2026-12-24:
 - **MCU alternate functions:** KiCad 10.0.6 symbol `STM32G474R_B-C-E_Tx` (pin alternates, ST-derived data).

@@ -29,7 +29,7 @@ The field is fed from a separate bridge off 120 V AC (L1 to neutral, about 106 V
 ## Decisions made
 
 ### Architecture
-- **MCU:** STM32G474 on a plug-in **NUCLEO-G474RE**, in female Morpho headers rather than soldered in.
+- **MCU:** STM32G4 on a plug-in **NUCLEO-G491RE** (US stock; the NUCLEO-G474RE was unavailable in the US, and the G491 has the same TIM1, COMP3 and DAC3 features used here; the original design assumed the G474RE and it remains a drop-in alternative), in female Morpho headers rather than soldered in.
   Reasons: HRTIM for a future PFC/AFE, hardware BKIN fault shutdown, internal comparators/DACs,
   hardware quadrature decoding, and no fine-pitch soldering. Keep the ST-LINK attached for USB telemetry and tuning.
 - **Split the boards:** a reusable logic/control section and a swappable power stage, joined by an isolated interface.
@@ -132,8 +132,8 @@ My own engineering judgment, not from the Gemini conversation.
 
 ## Staged plan and board strategy (decided after the conversation)
 
-1. **Rev 0:** sewing machine on the NUCLEO-G474RE in the existing Morpho-socket arrangement. KiCad project in `hw/rev0`, pin map in `hw/rev0/PINMAP.md`.
-2. **Sewing machine, single board spin:** a single **4-layer board with a bare STM32G474RET6**, replacing the Nucleo.
+1. **Rev 0:** sewing machine on the NUCLEO-G491RE (or G474RE) in the existing Morpho-socket arrangement. KiCad project in `hw/rev0`, pin map in `hw/rev0/PINMAP.md`.
+2. **Sewing machine, single board spin:** a single **4-layer board with a bare STM32G491RET6 or G474RET6**, replacing the Nucleo.
    The user hand solders well (including 208-pin MQUAD EMCs on PixelFlow rasterizer boards), so the old 30-50 mil rule is relaxed to about **20 mil**.
    Dropping the dev board also removes the connector-longevity concern (see below).
 3. **Potter's wheel:** a variant of the same board. Build two boards from one spin, with the wheel-specific parts (higher current, Brent pedal, 1/3 HP motor) as population options. The user may back-fit the wheel's single-PCB design into the sewing machine for longevity.
@@ -217,7 +217,7 @@ an analog SCR phase-angle drive with back-EMF/IR compensation and no tach. The c
 
 - Measure the actual Sailrite motor winding resistance and confirm its nameplate current (the LS-1 sticker was not photographed).
 - Order or build Rev 1 (BOM in the conversation, pp. 121-133).
-- Write STM32G474 firmware setup: TIM1 PWM + COMP3 break, ADC1 triggered at PWM midpoint, TIM4 tach and encoder, COMP3/DAC3 (see `hw/rev0/PINMAP.md`).
+- Write STM32G4 firmware setup: TIM1 PWM + COMP3 break, ADC1 triggered at PWM midpoint, TIM4 tach and encoder, COMP3/DAC3 (see `hw/rev0/PINMAP.md`).
 - Rev 0 schematic: drawn (see `hw/README.md`). Open choices: bus-cap type and size (about 400 uF equivalent), FET voltage margin (consider 300-400 V parts).
 - Create project symbol/footprint libraries for parts missing from stock KiCad: TMCS1100, UCC5350, DRV5023, IRFB4229, STPSC10G065DY, V150LA20AP, ROE-0515S (footprint).
 - Count the 10EE spindle-lock teeth; borrow a megger and run the armature tests.

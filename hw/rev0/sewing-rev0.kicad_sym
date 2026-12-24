@@ -10,7 +10,7 @@
 		(property "Value" "Nucleo64_CN7" (at 0 -26.67 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "https://www.st.com/resource/en/user_manual/um2505.pdf" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "Description" "NUCLEO-G474RE ST morpho CN7 (UM2505 Rev 7 Table 16). Unused pins are no_connect." (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "NUCLEO-G491RE ST morpho CN7 (UM2505 Rev 7 Table 16). Unused pins are no_connect." (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(symbol "Nucleo64_CN7_0_1"
 			(rectangle (start -10.16 25.4) (end 10.16 -25.4) (stroke (width 0.254) (type default)) (fill (type background)))
 		)
@@ -63,7 +63,7 @@
 		(property "Value" "Nucleo64_CN10" (at 0 -26.67 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "https://www.st.com/resource/en/user_manual/um2505.pdf" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "Description" "NUCLEO-G474RE ST morpho CN10 (UM2505 Rev 7 Table 16). Unused pins are no_connect." (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "NUCLEO-G491RE ST morpho CN10 (UM2505 Rev 7 Table 16). Unused pins are no_connect." (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(symbol "Nucleo64_CN10_0_1"
 			(rectangle (start -10.16 25.4) (end 10.16 -25.4) (stroke (width 0.254) (type default)) (fill (type background)))
 		)
