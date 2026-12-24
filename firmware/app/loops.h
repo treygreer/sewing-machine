@@ -6,8 +6,8 @@
  */
 #ifndef LOOPS_H
 #define LOOPS_H
+#include <stdint.h>
 
-typedef struct { float speed_setpoint_rpm; float current_limit_a; } speed_loop_out_t;
 
 void  speed_loop_init(void);
 /* Returns the current setpoint (amps) for the current loop. */
