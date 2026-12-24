@@ -42,8 +42,8 @@ The field is fed from a separate bridge off 120 V AC (L1 to neutral, about 106 V
 ### Sewing machine / wheel board (Rev 1)
 - **Single-quadrant (1Q) chopper only.** No H-bridge, no field channel, no regen. The 10EE-specific
   parts are deferred. This cut the estimated cost from $158 to $109.
-- **Do not split the Sailrite windings.** Gemini offered splitting the series motor into
-  armature and field to use as a 10EE testbed. The conversation moved away from it, so the motor stays a 2-wire series motor.
+- **Rev 0 keeps the Sailrite windings together (revisited 2026-12-24).** Gemini offered splitting the series motor into
+  armature and field to use as a 10EE testbed. Rev 0 keeps the motor as a 2-wire series motor. Splitting is now a candidate for **Rev 0a** (see the staged plan).
 - **Power stage:** 120 V AC, fuse, NTC inrush limiter, bridge rectifier, ~165 V DC bus, low-side
   **SIHP15N50E-GE3** (Vishay, 500 V, 14.5 A, 0.28 ohm, Vgs max 30 V; replaces the 250 V IRFB4229PBF for margin), **STPSC10G065DY** (ST, 650 V, 10 A SiC Schottky, TO-220AC; replaces the zero-stock Wolfspeed C6D10065A) freewheeling diode, 47 k bleeder across the bulk cap.
   PWM at 20 kHz, max duty capped at about 65-70% in firmware to avoid overspeeding the universal motor.
@@ -142,6 +142,12 @@ My own engineering judgment, not from the Gemini conversation.
 ## Staged plan and board strategy (decided after the conversation)
 
 1. **Rev 0:** sewing machine on the NUCLEO-G491RE (or G474RE) in the existing Morpho-socket arrangement. KiCad project in `hw/rev0`, pin map in `hw/rev0/PINMAP.md`.
+1a. **Rev 0a (candidate, not decided):** tear into the Sailrite motor, separate the field and armature windings, and add **field generation** to the board. The motor then becomes a separately excited DC motor. What that would involve:
+   - A small field chopper (low-side FET, freewheel diode, current sense) from the bus, or a simpler regulated field supply, with its own overcurrent and **field-loss protection**. With a separated field, losing field current while the armature is driven lets the motor run away, so a hardware trip that opens the armature drive must not depend on firmware (same idea as the COMP3 trip).
+   - It makes **dynamic braking** work: with the field held excited, an armature brake resistor (relay or FET) brakes properly, which a 2-wire series motor cannot do. That is what the planned stop at 220 rpm (about 270 ms, one stitch) may need.
+   - It lets the sewing machine rehearse the field-supply and field-loss ideas for the 10EE, whose own design remains separate.
+   - Before committing to Rev 0a, measure the natural coast-down at 220 rpm, and open the motor to see whether the field and armature can be separated cleanly.
+   - Rev 0 pin planning: keep a TIM output (for example TIM8_CH1) and an ADC channel free for the field stage.
 2. **Sewing machine, single board spin:** a single **4-layer board with a bare STM32G491RET6 or G474RET6**, replacing the Nucleo.
    The user hand solders well (including 208-pin MQUAD EMCs on PixelFlow rasterizer boards), so the old 30-50 mil rule is relaxed to about **20 mil**.
    Dropping the dev board also removes the connector-longevity concern (see below).
