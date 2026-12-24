@@ -5,7 +5,7 @@ Sources, checked 2026-12-24:
 - **Morpho pin numbers, solder bridges, jumpers:** ST **UM2505 Rev 7**, Table 16 (Morpho), Table 17 (I/O assignment), Tables 4 and 12.
   The PDF text extraction garbled some table layouts. Re-check jumper and solder-bridge defaults on the physical board.
 
-"Verified" means it matches both sources. Items marked **TO VERIFY** need RM0440 (reference manual) and were not checked.
+"Verified" means it matches both sources. The COMP3 trip path was checked against **RM0440 Rev 9**. Items still marked **TO VERIFY** were not checked.
 
 ## Assigned signals
 
@@ -43,8 +43,11 @@ VREF+ CN10-7, IOREF CN7-12.
   The pedal and TMCS1100 are ratiometric to the 3.3 V supply, so set the jumper to VDD to avoid a roughly 1.5% scale error. TO VERIFY on the board.
 - **VIN supply limit:** the Nucleo wants **7-12 V** on VIN. A nominal 12 V rail from an LM2940-12 can reach about 12.4 V with tolerance, which is over the limit.
   Options: regulate to 9 V for VIN, or feed E5V from a small 5 V supply. This is an open design choice for the aux supply.
-- **COMP3 wiring (TO VERIFY in RM0440):** PA0 as COMP3_INP is confirmed. The symbol lists COMP3_INM only on PF1 and PC0.
-  An internal DAC3 reference for COMP3_INM, routing COMP3 to the TIM1 break input, and blanking with TIM1_OC5 are NOT confirmed here.
-  Do not assume they exist until RM0440 is read. If not available, fall back to an external trimpot divider on PC0 (COMP3_INM)
-  and/or the external PB12 BKIN path.
+- **COMP3 wiring (verified against RM0440 Rev 9, 2026-12-24):**
+  - Non-inverting input: PA0 is COMP3_INP (Table 199).
+  - Inverting input: INMSEL=000 selects **DAC3_CH1** (Table 200), so the trip threshold comes from the on-chip DAC3. No external reference or pin is needed. PF1 and PC0 are alternate pins only.
+  - Break: comp3_out feeds TIM1 as **tim_brk_cmp6**, enabled with BKCMP6E in TIM1_AF1 (Table 269). Set the polarity bit and BKE too. The text extraction scrambled this table's row alignment, so confirm the BKCMP6 row at first bring-up.
+  - Blanking: BLANKSEL=001 selects **TIM1_OC5** for COMP3 (Table 201). Use OC5 to mask the turn-on current spike.
+  - Cycle-by-cycle limiting is also possible: comp3_out feeds TIM1 tim_ocref_clr2 (Table 272), which can clear OC1REF each cycle instead of a full break.
+  - Result: no external trimpot or LM393 is needed. PB12/BKIN stays an optional external input.
 - **Do not enable the COMP3 GPIO output** on PB7, which is also the quadrature B input.
