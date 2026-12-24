@@ -127,6 +127,34 @@ My own engineering judgment, not from the Gemini conversation.
 - **Scope:** coat the cold side only at first; the hot side has the most heat and rework, so leave it uncoated or coat it carefully once the board is proven.
 - **Plan for Rev 1:** leave it uncoated until debugged, then coat the cold-side logic area and exposed traces with acrylic, and record the masked/keep-out zones in the repair guide.
 
+## Staged plan and board strategy (decided after the conversation)
+
+1. **Rev 0:** sewing machine on the NUCLEO-G474RE in the existing Morpho-socket arrangement. KiCad project in `hw/rev0`, pin map in `hw/rev0/PINMAP.md`.
+2. **Sewing machine, single board spin:** a single **4-layer board with a bare STM32G474RET6**, replacing the Nucleo.
+   The user hand solders well (including 208-pin MQUAD EMCs on PixelFlow rasterizer boards), so the old 30-50 mil rule is relaxed to about **20 mil**.
+   Dropping the dev board also removes the connector-longevity concern (see below).
+3. **Potter's wheel:** a variant of the same board. Build two boards from one spin, with the wheel-specific parts (higher current, Brent pedal, 1/3 HP motor) as population options. The user may back-fit the wheel's single-PCB design into the sewing machine for longevity.
+4. **10EE lathe:** a whole new design, reusing the STM32G4 family and the portable control core.
+
+### Nucleo connector and sensing notes (Rev 0 only)
+- Use gold-plated sockets and standoffs so the board is mechanically supported, not hanging on the header pins. Reseat and inspect at service intervals.
+- Give the current-sense input a bias and valid window so an open or loose connection reads out of range and trips a fail-safe, not "zero current".
+
+### Dev-environment continuity for the lathe
+- Same STM32G4 family, so peripherals (TIM1/HRTIM, COMP/DAC, ADC) carry over.
+- Keep a portable control core separate from board-specific code. Planned layout: `firmware/common`, `firmware/sewing`, `hw/`, `docs/`, `tools/`.
+- Reproducible builds (pinned toolchain versions) and vendored KiCad symbol/footprint libraries so a project from 2026 still opens in 2046. Not yet created.
+
+### Bench safety
+- Bring up the mains-referenced board behind an **isolation transformer** (see Needs verification), with a current-limited source or series lamp for first power-up.
+
+## Rev 0 pin map corrections to the Gemini design (verified 2026-12-24)
+- Telemetry goes over **LPUART1 on PA2/PA3** (the ST-LINK virtual COM port), not USART2.
+- The PA15/TIM2 tach input was dropped. PA15 is JTDI and shares Morpho solder bridges. Tach is PB6/PB7 (TIM4) with index on PB10.
+- The LM393/trimpot BKIN path is replaced by the internal **COMP3** with **DAC3_CH1** as the reference, routed to TIM1 break (BKCMP6E) and blanked with TIM1_OC5. Checked against RM0440 Rev 9. PB12 BKIN stays free as an optional external break.
+- Nucleo VIN must be 7-12 V, so an LM2940-12 can exceed it. Use a 9 V rail or feed E5V from 5 V.
+- The Nucleo's ADC reference (JP8) may default to its on-board ~3.25 V reference. Set it to VDD for ratiometric pedal and current readings. Check on the physical board.
+
 ## 10EE path (deferred)
 
 - **Front end:** a passive 240 V bridge (about 310-340 V DC) plus a **brake chopper and dump resistor** is the recommended
@@ -170,5 +198,7 @@ an analog SCR phase-angle drive with back-EMF/IR compensation and no tach. The c
 
 - Measure the actual Sailrite motor winding resistance and confirm its nameplate current (the LS-1 sticker was not photographed).
 - Order or build Rev 1 (BOM in the conversation, pp. 121-133).
-- Write STM32G474 firmware setup: TIM1 PWM + BKIN, ADC1 triggered at PWM midpoint, TIM2/TIM4 tach and encoder, COMP3/DAC3.
+- Write STM32G474 firmware setup: TIM1 PWM + COMP3 break, ADC1 triggered at PWM midpoint, TIM4 tach and encoder, COMP3/DAC3 (see `hw/rev0/PINMAP.md`).
+- Rev 0 schematic: still to draw. Open choices: bus-cap type and size (about 400 uF equivalent), aux supply (Mean Well IRM-10-12 vs 60 Hz transformer), Nucleo VIN source, FET voltage margin (consider 300-400 V parts).
+- Create project symbol/footprint libraries for parts missing from stock KiCad: TMCS1100, UCC5350, DRV5023, IRFB4229, C6D10065A, LM2940, V150LA20AP, RB-1215S.
 - Count the 10EE spindle-lock teeth; borrow a megger and run the armature tests.
