@@ -60,12 +60,12 @@ The field is fed from a separate bridge off 120 V AC (L1 to neutral, about 106 V
 - **Closed-loop speed with a tach.** Sensorless back-EMF does not work on a series motor.
 - **Tach on the black jackshaft pulley (36T), not the balance wheel.** The drivetrain is toothed belts (no slip) and
   the jackshaft is away from the commutator noise.
-- **Drivetrain:** 10T motor pinion to 36T jackshaft (3.6:1), then jackshaft to balance wheel at **11:1** (user-confirmed).
-  Total **39.6:1**, so about 152 stitches/min at 6,000 RPM (about 167 at 6,600).
-  Correction: the conversation computed 8:1 from 88T / 11T and got 28.8:1 total. The user says the true ratio is 11:1,
-  so the tooth counts used there (88T wheel, 11T pinion) should be re-checked.
+- **Drivetrain:** 10T motor pinion to 36T jackshaft (3.6:1), then 11T jackshaft pinion to 88T handwheel (8:1; user-confirmed). Total **28.8:1**,
+  so about 208 stitches/min at 6,000 RPM (about 229 at 6,600).
+  Naming note: the conversation calls the handwheel the "balance wheel". That is Sailrite's catalog term and an old sewing-machine name for the handwheel.
+  On this machine it is a lightweight plastic wheel, so it is not a flywheel and adds little inertia.
 - **Quadrature from day one:** 4 magnets on the jackshaft pulley, two DRV5023AJQLPG Hall switches
-  offset 22.5 degrees, read by TIM4 encoder mode (PB6/PB7). With 11:1, that gives 4 magnets x 4 (quadrature decode) x 11 = about **176 counts per stitch** (about 2 degrees of main-shaft angle), and 44 tach edges per stitch per sensor. The earlier "exact power of two" scaling point no longer applies. This handles the user turning the
+  offset 22.5 degrees, read by TIM4 encoder mode (PB6/PB7). With 8:1, that gives 4 magnets x 4 (quadrature decode) x 8 = **128 counts per stitch** (2.8 degrees of main-shaft angle), and 32 tach edges per stitch per sensor, a power of two so scaling is exact. This handles the user turning the
   handwheel backwards by hand.
 - **Index:** a third Hall sensor and one magnet on the balance wheel (PB10) for absolute needle position after power-up.
 - **Needle stop** (needle up, needle down for pivoting, direction change) is done by crawl and coast to a firmware-set angle, with no
