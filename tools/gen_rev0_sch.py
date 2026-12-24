@@ -32,6 +32,7 @@ POWER = {
     "VBUS": ("power:VBUS", "up"),
     "+5V": ("power:+5V", "up"),
     "+15V_ISO": ("power:+15V", "up"),
+    "HOT_3V3": ("power:+3V3", "up"),
 }
 
 
@@ -111,7 +112,7 @@ def morpho_tables():
         33: "PA10", 34: "PC4", 35: "PA2_VCP_TX", 36: "NC", 37: "PA3_VCP_RX", 38: "NC",
     }
     used7 = {6: "power_in", 16: "power_out", 19: "passive", 20: "passive", 22: "passive",
-             28: "passive", 30: "passive", 21: "passive"}
+             28: "passive", 30: "passive", 21: "passive", 35: "passive"}
     used10 = {9: "passive", 20: "passive", 23: "passive", 17: "passive", 25: "passive",
               29: "passive", 19: "passive", 1: "passive", 2: "passive", 4: "passive"}
     return cn7, used7, cn10, used10
@@ -156,6 +157,20 @@ def build_custom_lib():
         "SIHP15N50E", "Q", "SIHP15N50E-GE3", "Package_TO_SOT_THT:TO-220-3_Vertical",
         "https://www.vishay.com/docs/91629/sihp15n50e.pdf", "500 V 14.5 A N-channel MOSFET, TO-220",
         left=[("1", "G", "input")], top=[("2", "D", "passive")], bottom=[("3", "S", "passive")], width=10.16))
+    s.append(make_symbol(
+        "AMC1311B", "U", "AMC1311B", "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+        "https://www.ti.com/lit/ds/symlink/amc1311.pdf", "Reinforced isolated amplifier, 0-2 V single-ended input, differential output, 3.0-5.5 V high side (DWV wide SOIC-8)",
+        left=[("1", "VDD1", "power_in"), ("2", "IN", "input"), ("3", "SHTDN", "input"), ("4", "GND1", "power_in")],
+        right=[("8", "VDD2", "power_in"), ("7", "OUTP", "output"), ("6", "OUTN", "output"), ("5", "GND2", "power_in")]))
+    s.append(make_symbol(
+        "L78L33", "U", "L78L33ACUTR", "Package_TO_SOT_SMD:SOT-89-3",
+        "https://www.st.com/resource/en/datasheet/l78l.pdf", "3.3 V 100 mA linear regulator, SOT-89 (verify pinout: 1 OUT, 2 GND, 3 IN)",
+        left=[("3", "IN", "power_in")], right=[("1", "OUT", "power_out")], bottom=[("2", "GND", "power_in")], width=10.16))
+    s.append(make_symbol(
+        "MCP6001", "U", "MCP6001T-I/OT", "Package_TO_SOT_SMD:SOT-23-5",
+        "https://ww1.microchip.com/downloads/en/DeviceDoc/MCP6001-1R-1U-2-4-1-MHz-Low-Power-Op-Amp-DS20001733L.pdf", "Rail-to-rail single op amp, SOT-23-5 (1 OUT, 2 VSS, 3 +IN, 4 -IN, 5 VDD)",
+        left=[("4", "-", "input"), ("3", "+", "input")], right=[("1", "OUT", "output")],
+        top=[("5", "V+", "power_in")], bottom=[("2", "V-", "power_in")], width=10.16))
     return ('(kicad_symbol_lib\n\t(version 20251024)\n\t(generator "gen_rev0_sch.py")\n\t(generator_version "1")\n'
             + "\n".join(s) + "\n)\n")
 
@@ -509,6 +524,7 @@ def section_b(sh):
     k, an = sh.P("D1", 1), sh.P("D1", 2)
     sh.pwr([k, (k[0], k[1] - 5.08)], "VBUS")
     sh.W(an, (sw_x, mid))
+    sh.sigpath([(sw_x, mid), (sw_x + 7.62, mid)], "VSW")
     sh.J(sw_x, mid)
     sh.place(LIB + ":SIHP15N50E", "Q1", "SIHP15N50E-GE3 500V", "Package_TO_SOT_THT:TO-220-3_Vertical", sw_x, 149.86,
              extra={"Note": "250 V part on a 165 V bus is thin margin. Consider 300-400 V parts."})
@@ -677,7 +693,7 @@ def section_e(sh):
     sh.place(LIB + ":Nucleo64_CN10", "CN10", "Nucleo CN10", fp, 381, 158.75)
     pwrpins = {"CN7": {6: "+5V", 16: "+3V3", 19: "GND", 20: "GND", 22: "GND"},
                "CN10": {9: "GND", 20: "GND"}}
-    sigpins = {"CN7": {28: "ISENSE", 30: "PEDAL", 21: "TACH_B"},
+    sigpins = {"CN7": {28: "ISENSE", 30: "PEDAL", 21: "TACH_B", 35: "VSW_SENSE"},
                "CN10": {23: "PWM", 17: "TACH_A", 25: "INDEX", 29: "ENABLE", 19: "FAULT_LED",
                        2: "MODE_UP", 1: "MODE_DOWN", 4: "SET"}}
     merged = {"CN7": [(20, 22)], "CN10": []}
@@ -738,6 +754,110 @@ def section_f(sh):
     node_cell(sh, ex, t1[1], "R21", "C19", "SET")
 
 
+def section_g(sh):
+    """Armature (switch node) voltage channel: divider on the switch node, AMC1311B isolated amplifier,
+    op amp turns the differential output into a 0-3.3 V single-ended signal for the Nucleo ADC."""
+    sh.box(15, 300, 215, 398)
+    sh.note("G. SWITCH-NODE VOLTAGE SENSE (armature voltage = VBUS - VSW)", 18, 306, 2.0)
+    sh.note("Divider ratio 100:1 (2 V at 200 V). Sample VSW in the PWM off-time for VBUS, on-time for ~0; difference = armature voltage.", 18, 311)
+    FP1206 = "Resistor_SMD:R_1206_3216Metric"
+    sh.place(LIB + ":AMC1311B", "U4", "AMC1311B", "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm", 80.01, 345.44,
+             extra={"Note": "Placeholder footprint: the real part is the wide-body DWV SOIC-8. Use TI DWV land pattern; creepage across the barrier matters."})
+    pin_vdd1, pin_in, pin_sd, pin_g1 = (sh.P("U4", i) for i in (1, 2, 3, 4))
+    iy = pin_in[1]
+    dx = 38.1
+    r24 = ("R24", iy - 3.81)
+    sh.place(R, "R24", "330k", FP1206, dx, iy - 3.81)
+    sh.place(R, "R23", "330k", FP1206, dx, iy - 3.81 - 11.43)
+    sh.place(R, "R22", "330k", FP1206, dx, iy - 3.81 - 22.86)
+    sh.W(("R22", 2), ("R23", 1))
+    sh.W(("R23", 2), ("R24", 1))
+    t = sh.P("R22", 1)
+    sh.sigpath([t, (t[0], t[1] - 5.08)], "VSW")
+    sh.place(R, "R25", "10k", FPR, dx, iy + 3.81)
+    sh.J(dx, iy)
+    cx = dx + 10.16
+    sh.place(C, "C20", "22p", FPC, cx, iy + 6.35)
+    sh.W((dx, iy), (cx, iy), ("C20", 1))
+    sh.J(cx, iy)
+    for ref in ("R25", "C20"):
+        b = sh.P(ref, 2)
+        sh.pwr([b, (b[0], b[1] + 3.81)], "HOT_GND")
+    sh.W((cx, iy), pin_in)
+    # high-side supply of the amplifier: 15 V -> 3.3 V on the HOT_GND side
+    sh.place(LIB + ":L78L33", "U5", "L78L33ACUTR", "Package_TO_SOT_SMD:SOT-89-3", 38.1, 380.0)
+    li, lo, lg = sh.P("U5", 3), sh.P("U5", 1), sh.P("U5", 2)
+    sh.pwr([li, (li[0] - 5.08, li[1]), (li[0] - 5.08, li[1] - 5.08)], "+15V_ISO")
+    sh.pwr([lo, (lo[0] + 5.08, lo[1]), (lo[0] + 5.08, lo[1] - 5.08)], "HOT_3V3")
+    sh.pwr([lg, (lg[0], lg[1] + 5.08)], "HOT_GND")
+    decoupling(sh, "C23", "330n", 17.78 + 5.08, 385.0, "+15V_ISO", "HOT_GND")
+    decoupling(sh, "C24", "100n", 66.04, 385.0, "HOT_3V3", "HOT_GND")
+    # amplifier pins
+    sh.pwr([pin_vdd1, (pin_vdd1[0] - 5.08, pin_vdd1[1]), (pin_vdd1[0] - 5.08, pin_vdd1[1] - 5.08)], "HOT_3V3")
+    decoupling(sh, "C21", "100n", pin_vdd1[0] - 12.7, pin_vdd1[1] - 3.81, "HOT_3V3", "HOT_GND")
+    xg = pin_sd[0] - 5.08
+    sh.W(pin_sd, (xg, pin_sd[1]), (xg, pin_g1[1]))
+    sh.W(pin_g1, (xg, pin_g1[1]))
+    sh.J(xg, pin_g1[1])
+    sh.pwr([(xg, pin_g1[1]), (xg, pin_g1[1] + 5.08)], "HOT_GND")
+    v2, op, on, g2 = (sh.P("U4", i) for i in (8, 7, 6, 5))
+    sh.pwr([v2, (v2[0] + 5.08, v2[1]), (v2[0] + 5.08, v2[1] - 5.08)], "+3V3")
+    decoupling(sh, "C22", "100n", v2[0] + 12.7, v2[1] - 3.81, "+3V3", "GND")
+    sh.pwr([g2, (g2[0] + 5.08, g2[1]), (g2[0] + 5.08, g2[1] + 5.08)], "GND")
+    sh.sigpath([op, (op[0] + 5.08, op[1])], "AMC_OUTP")
+    sh.sigpath([on, (on[0] + 5.08, on[1])], "AMC_OUTN")
+    # differential to single ended, gain 1.5: 2 V in -> 3.0 V out
+    sh.place(LIB + ":MCP6001", "U6", "MCP6001T-I/OT", "Package_TO_SOT_SMD:SOT-23-5", 165.1, 345.44)
+    mi, pi_, oo = sh.P("U6", 4), sh.P("U6", 3), sh.P("U6", 1)
+    vp, vm = sh.P("U6", 5), sh.P("U6", 2)
+    sh.pwr([vp, (vp[0], vp[1] - 5.08)], "+3V3")
+    sh.pwr([vm, (vm[0], vm[1] + 5.08)], "GND")
+    decoupling(sh, "C25", "100n", vp[0] + 12.7, vp[1] + 1.27, "+3V3", "GND")
+    nm = mi[0] - 12.7
+    npx = pi_[0] - 8.89
+    sh.place(R, "R27", "10k", FPR, nm - 15.24, mi[1], rot=90)
+    sh.place(R, "R26", "10k", FPR, nm - 15.24, pi_[1] + 10.16, rot=90)
+    for ref, y, net in (("R27", mi[1], "AMC_OUTN"), ("R26", pi_[1] + 10.16, "AMC_OUTP")):
+        a, b = sh.P(ref, 1), sh.P(ref, 2)
+        l_, r_ = (a, b) if a[0] < b[0] else (b, a)
+        sh.sigpath([l_, (l_[0] - 5.08, l_[1])], net)
+        if ref == "R27":
+            sh.W(r_, (nm, r_[1]))
+        else:
+            sh.W(r_, (npx, r_[1]))
+    sh.J(nm, mi[1])
+    sh.W((nm, mi[1]), mi)
+    sh.W((npx, pi_[1] + 10.16), (npx, pi_[1]), pi_)
+    sh.place(R, "R29", "15k", FPR, npx, pi_[1] + 10.16 + 3.81)
+    sh.J(npx, pi_[1] + 10.16)
+    b = sh.P("R29", 2)
+    sh.pwr([b, (b[0], b[1] + 3.81)], "GND")
+    # feedback
+    xo = oo[0] + 5.08
+    yf = snap(mi[1] - 14.0)
+    sh.W(oo, (xo, oo[1]))
+    sh.J(xo, oo[1])
+    sh.place(R, "R28", "15k", FPR, (nm + xo) / 2, yf, rot=90)
+    a, b = sh.P("R28", 1), sh.P("R28", 2)
+    l_, r_ = (a, b) if a[0] < b[0] else (b, a)
+    sh.W((xo, oo[1]), (xo, yf), r_)
+    sh.W(l_, (nm, yf), (nm, mi[1]))
+    # output filter and net to the Nucleo
+    sh.place(R, "R30", "100R", FPR, xo + 10.16, oo[1], rot=90)
+    a, b = sh.P("R30", 1), sh.P("R30", 2)
+    l_, r_ = (a, b) if a[0] < b[0] else (b, a)
+    sh.W((xo, oo[1]), l_)
+    x2 = r_[0] + 6.35
+    sh.W(r_, (x2, r_[1]))
+    sh.J(x2, r_[1])
+    sh.place(C, "C26", "1n", FPC, x2, r_[1] + 6.35)
+    sh.W((x2, r_[1]), ("C26", 1))
+    b = sh.P("C26", 2)
+    sh.pwr([b, (b[0], b[1] + 3.81)], "GND")
+    sh.sigpath([(x2, r_[1]), (x2 + 6.35, r_[1])], "VSW_SENSE")
+    sh.note("U5: HOT_GND side, powers U4 high side from +15V_ISO.", 18, 394)
+
+
 def build(sh):
     section_a(sh)
     section_b(sh)
@@ -745,6 +865,7 @@ def build(sh):
     section_d(sh)
     section_e(sh)
     section_f(sh)
+    section_g(sh)
     sh.note("HOT_GND (ground arrow) is the bus negative and floats with the mains. GND (bar) is the isolated cold side. Isolation barriers: PS1, PS2, U1, U3.", 18, 294)
 
 

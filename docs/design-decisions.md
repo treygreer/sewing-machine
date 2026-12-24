@@ -164,6 +164,15 @@ My own engineering judgment, not from the Gemini conversation.
 - Use gold-plated sockets and standoffs so the board is mechanically supported, not hanging on the header pins. Reseat and inspect at service intervals.
 - Give the current-sense input a bias and valid window so an open or loose connection reads out of range and trips a fail-safe, not "zero current".
 
+### Armature voltage channel (section G, Rev 0)
+- **Why:** to watch the armature voltage live (including the 120 Hz bus sawtooth) and to enable a back-EMF estimate later. Added at the user's request; a "science fair" feature, not needed for the control loops, which use the tach and the current sensor.
+- **What is measured:** the switch node, VSW (Q1 drain, D1 anode, motor M-). A divider (3 x 330k over 10k, 100:1) feeds an AMC1311B isolated amplifier (0-2 V input, differential output, gain 1). An op amp (gain 1.5, 15k/10k) turns that into 0-3.0 V for 0-200 V, into PC2 (ADC12_IN8).
+- **Why the switch node and not the bus:** armature voltage is VBUS minus VSW. In the PWM off-time the diode conducts and VSW is about VBUS, so sampling there gives the bus (the 60/120 Hz ripple). In the on-time VSW is about 0 (FET drop only). The ADC samples both, triggered from TIM1, and the firmware reconstructs the armature waveform. The duty cap (650 permille) guarantees an off-time.
+- **Back-EMF bonus:** with discontinuous current (light load, low speed) VSW during the off-time settles to the motor back-EMF, so it can be read directly with no model of Ra.
+- **Timing caveat:** the op amp (MCP6001, 0.6 V/us) needs about 10 us to settle after an edge. Sample late in each interval, or swap in a faster op amp.
+- **Cost:** about $8-10 in parts (AMC1311B, small LDO, op amp, 1206 divider resistors and passives). Prices not yet checked for U4, U5, U6. The KiCad footprint for U4 is a placeholder; the real part is the wide-body DWV SOIC-8 and the creepage across it matters.
+- **Field stage (Rev 0a):** field current is already reserved (PA7, own TMCS1100). Field voltage needs no new hardware: it is duty times the VBUS sample, and field voltage divided by field current gives the winding resistance (a field temperature proxy). A true field-terminal measurement would be one more AMC1311 channel, about $5, populated later.
+
 ### Dev-environment continuity for the lathe
 - Same STM32G4 family, so peripherals (TIM1/HRTIM, COMP/DAC, ADC) carry over.
 - Keep a portable control core separate from board-specific code. Planned layout: `firmware/common`, `firmware/sewing`, `hw/`, `docs/`, `tools/`.

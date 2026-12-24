@@ -34,7 +34,7 @@
 /* Set button (J8, momentary to GND, active low): PC6 (CN10-4) */
 #define PIN_SET_PIN       6    /* GPIOC */
 
-/* Optional: bus voltage PB0 (ADC1_IN15), heatsink NTC PA4 (ADC2_IN17), external break PB12 (TIM1_BKIN) */
+/* Armature (switch-node) voltage PC2 (ADC12_IN8, net VSW_SENSE, 0-3.0 V for 0-200 V). Optional: heatsink NTC PA4 (ADC2_IN17), external break PB12 (TIM1_BKIN) */
 
 /* Reserved for Rev 0a field stage: field PWM PA6 (TIM3_CH1, CN10-13); field current sense PA7 (ADC2_IN4 / COMP2_INP, CN10-15). */
 

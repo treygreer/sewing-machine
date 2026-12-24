@@ -50,6 +50,18 @@ Generated from the schematic (`hw/rev0/sewing-rev0.kicad_sch`) on 2026-12-24 and
 | R12,R13,R14,R15 | 4 | 10k pullup | 0805 | — | DigiKey  | — | — | Suggested, not checked | generic |
 | R16 | 1 | 1k | 0805 | — | DigiKey  | — | — | Suggested, not checked | LED series resistor |
 | R17 | 1 | 1M GND-PE bleed | 1206 | — | DigiKey  | — | — | Suggested, not checked | Voltage rating at least 200 V |
+| U4 | 1 | AMC1311B | DWV wide SOIC-8 | AMC1311BDWVR | DigiKey  | — | — | Suggested, not checked | Isolated amplifier, 0-2 V input, 3.0-5.5 V high side. Price and stock not checked. Footprint in KiCad is a placeholder |
+| U5 | 1 | L78L33ACUTR | SOT-89 | L78L33ACUTR | DigiKey  | — | — | Suggested, not checked | 3.3 V for U4 high side from +15V_ISO. Verify SOT-89 pinout |
+| U6 | 1 | MCP6001T-I/OT | SOT-23-5 | MCP6001T-I/OT | DigiKey  | — | — | Suggested, not checked | Diff to single-ended, gain 1.5. 0.6 V/us slew: sample 10 us or more after a PWM edge, or use a faster op amp |
+| R22,R23,R24 | 3 | 330k | 1206 | — | DigiKey  | — | — | Suggested, not checked | Switch-node divider top, 1% or better, 200 V rated |
+| R25 | 1 | 10k | 0805 | — | DigiKey  | — | — | Suggested, not checked | Divider bottom, 1% or better. Ratio 100:1 |
+| R26,R27 | 2 | 10k | 0805 | — | DigiKey  | — | — | Suggested, not checked | 0.1% preferred (diff amp matching) |
+| R28,R29 | 2 | 15k | 0805 | — | DigiKey  | — | — | Suggested, not checked | 0.1% preferred (diff amp matching) |
+| R30 | 1 | 100R | 0805 | — | DigiKey  | — | — | Suggested, not checked | ADC input filter |
+| C20 | 1 | 22p | 0805 | — | DigiKey  | — | — | Suggested, not checked | C0G, divider bottom |
+| C21,C22,C24,C25 | 4 | 100n | 0805 | — | DigiKey  | — | — | Suggested, not checked | Decoupling for U4 both sides, U5 output, U6 |
+| C23 | 1 | 330n | 0805 | — | DigiKey  | — | — | Suggested, not checked | U5 input, 25 V or higher |
+| C26 | 1 | 1n | 0805 | — | DigiKey  | — | — | Suggested, not checked | ADC input filter |
 | R18 | 1 | 2k2 min load | 1206 | — | DigiKey  | — | — | Suggested, not checked | Keeps the ROE-0515S above its 10% load minimum |
 | RT1 | 1 | NTC 5R 3A | Axial DIN0309 | — | DigiKey  | — | — | TBD (spec only) | Inrush limiter, 5 ohm at 25 C, 3 A or more, 120 V AC use |
 | RV1 | 1 | S14K150 MOV | Disc D12 | S14K150 | DigiKey  | — | — | Suggested, not checked | 150 VAC varistor, 14 mm |
