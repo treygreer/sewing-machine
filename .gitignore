@@ -7,3 +7,6 @@ _autosave-*
 
 # Large vendor manual kept local; download from ST (RM0440, STM32G4 reference manual)
 docs/datasheets/STM32G4_RM0440_reference-manual.pdf
+
+# Personal chat export, kept local
+docs/gemini-motor-controller-conversation.pdf
