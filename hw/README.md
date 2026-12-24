@@ -15,11 +15,16 @@ That is the baseline noise, not a regression.
 ### Schematic status (2026-12-24)
 `rev0/sewing-rev0.kicad_sch` is **generated** by `tools/gen_rev0_sch.py` (run it with KiCad's bundled Python, see the script header).
 Edit the script, not the file, or your changes will be overwritten. It also writes `rev0/sewing-rev0.kicad_sym` (project symbols) and `rev0/sym-lib-table`.
-Every connection is by net label, so the sheet reads as blocks A-E (mains/bus, chopper, aux power, field wiring, Nucleo).
-`kicad-cli sch erc` reports **0 violations**, and the exported netlist was checked against the pin map. The layout is readable but not tidy; some labels overlap.
+The sheet is drawn like a hand-made one: parts are wired to each other in five boxed blocks (A mains and bus, B chopper and gate drive,
+C aux power, D pedal/tach/enable, E Nucleo). Rails are power symbols (arrow = hot side `HOT_GND`, bar = cold `GND`; `VBUS`, `+12V_AUX`, `+15V_ISO`, `+9V`, `+3V3`).
+Net labels appear only where a signal crosses between blocks (PWM, ISENSE, PEDAL, TACH_A/B, INDEX, ENABLE, FAULT_LED) and at the mains tap (`L_F`, `N`) for the aux supply.
+`kicad-cli sch erc` reports **0 violations**. The netlist was compared with the earlier label-only version: identical except the J4 pin order below.
+
+**J4 tach connector pinout:** 1 +3V3, 2 HALL_A, 3 HALL_B, 4 HALL_INDEX, 5 GND (power on the ends so the signals fan out without crossing).
 
 Part pinouts were checked against datasheets: UCC5350SB (SLLSER8J Table 5-1), TMCS1100 (D package), RECOM RB (single output: 1 +Vin, 2 -Vin, 5 -Vout, 6 +Vout).
 The MOSFET, regulator and Mean Well symbols are simple project symbols; check their pin numbers against datasheets before layout.
+Review the sheet in the KiCad GUI: a few text fields still sit close to wires.
 
 ### Not yet done
 - **PCB:** `rev0/sewing-rev0.kicad_pcb` is still the untouched template. Update it from the schematic in the KiCad GUI (it cannot be done headless) and lay out.
