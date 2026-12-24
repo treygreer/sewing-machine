@@ -16,7 +16,7 @@ That is the baseline noise, not a regression.
 `rev0/sewing-rev0.kicad_sch` is **generated** by `tools/gen_rev0_sch.py` (run it with KiCad's bundled Python, see the script header).
 Edit the script, not the file, or your changes will be overwritten. It also writes `rev0/sewing-rev0.kicad_sym` (project symbols) and `rev0/sym-lib-table`.
 The sheet is drawn like a hand-made one: parts are wired to each other in five boxed blocks (A mains and bus, B chopper and gate drive,
-C aux power, D pedal/tach/enable, E Nucleo). Rails are power symbols (arrow = hot side `HOT_GND`, bar = cold `GND`; `VBUS`, `+12V_AUX`, `+15V_ISO`, `+9V`, `+3V3`).
+C aux power, D pedal/tach/enable, E Nucleo). Rails are power symbols (arrow = hot side `HOT_GND`, bar = cold `GND`; `VBUS`, `+5V`, `+15V_ISO`, `+3V3`).
 Net labels appear only where a signal crosses between blocks (PWM, ISENSE, PEDAL, TACH_A/B, INDEX, ENABLE, FAULT_LED) and at the mains tap (`L_F`, `N`) for the aux supply.
 `kicad-cli sch erc` reports **0 violations**. The netlist was compared with the earlier label-only version: identical except the J4 pin order below.
 
@@ -24,14 +24,14 @@ Net labels appear only where a signal crosses between blocks (PWM, ISENSE, PEDAL
 
 **J4 tach connector pinout:** 1 +3V3, 2 HALL_A, 3 HALL_B, 4 HALL_INDEX, 5 GND (power on the ends so the signals fan out without crossing).
 
-Part pinouts were checked against datasheets: UCC5350SB (SLLSER8J Table 5-1), TMCS1100 (D package), RECOM RB (single output: 1 +Vin, 2 -Vin, 5 -Vout, 6 +Vout).
+Part pinouts were checked against datasheets: UCC5350SB (SLLSER8J Table 5-1), TMCS1100 (D package), RECOM ROE (SIP4: 1 -Vin, 2 +Vin, 3 -Vout, 4 +Vout), Mean Well IRM-10 (1 AC/N, 2 AC/L, 3 -Vo, 4 +Vo, as KiCad's IRM-10 symbol).
 The MOSFET, regulator and Mean Well symbols are simple project symbols; check their pin numbers against datasheets before layout.
 Review the sheet in the KiCad GUI: a few text fields still sit close to wires.
 
 ### Not yet done
 - **PCB:** `rev0/sewing-rev0.kicad_pcb` is still the untouched template. Update it from the schematic in the KiCad GUI (it cannot be done headless) and lay out.
-- **Footprints:** RB-1215S has no footprint yet (blank). Several others use stock names that have not been checked for fit (Phoenix terminals, GBU bridge, fuse holder, varistor).
-- **Open design choices** (see `../docs/design-decisions.md`): bus cap (C1 is a 470 uF placeholder), aux supply (decided: PS1 Mean Well IRM-10-12; the transformer option was dropped),
+- **Footprints:** ROE-0515S (PS2) has no footprint yet (blank; SIP4 on 2.54 mm pitch). Several others use stock names that have not been checked for fit (Phoenix terminals, GBU bridge, fuse holder, varistor).
+- **Open design choices** (see `../docs/design-decisions.md`): bus cap (C1 is a 470 uF placeholder), aux supply (decided: PS1 Mean Well IRM-10-5 plus PS2 RECOM ROE-0515S; the transformer option was dropped),
   FET voltage rating (Q1 is 250 V on a 165 V bus), Nucleo JP8 setting.
 - **Not in Rev 0 on purpose:** bus-voltage divider (PB0) and heatsink NTC (PA4). A resistor divider from the bus would cross the isolation barrier, so it needs an isolated amplifier first.
 - **Safety note:** the bridge makes HOT_GND the bus negative, which floats with the mains and is not tied to neutral or earth. Treat the motor leads, FET tab and heatsink as live. Use an isolation transformer for bring-up.

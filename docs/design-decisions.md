@@ -47,7 +47,7 @@ The field is fed from a separate bridge off 120 V AC (L1 to neutral, about 106 V
 - **Power stage:** 120 V AC, fuse, NTC inrush limiter, bridge rectifier, ~165 V DC bus, low-side
   **IRFB4229PBF** (250 V, 46 A), **C6D10065A** SiC freewheeling diode, 47 k bleeder across the bulk cap.
   PWM at 20 kHz, max duty capped at about 65-70% in firmware to avoid overspeeding the universal motor.
-- **Isolation parts:** UCC5350SBDR gate driver + RECOM RB-1215S 12 V to 15 V brick; TMCS1100A2/A3
+- **Isolation parts:** UCC5350SBDR gate driver + RECOM ROE-0515S 5 V to 15 V brick (originally RB-1215S); TMCS1100A2/A3
   isolated Hall current sensor in series with the motor (sees both on-time and freewheel current).
 - **Overcurrent trip:** STM32 internal comparator (COMP3) + DAC with TIM1 blanking, replacing the earlier
   LM393 and trimpot. Trip threshold is firmware-set (about 5-6 A Sailrite, 12-15 A Brent) and locked via the comparator LOCK bit before PWM is enabled. Sense on PA0, shared with ADC1.
@@ -96,9 +96,12 @@ joints; obsolescence of the Nucleo, gate driver and current sensor; consumables 
 - **DC bus cap:** the earlier 50 uF film swap is too small (see "Needs verification"). Holding ripple to about 20 V at 1 A needs roughly 400 uF.
   Options: a heavily derated 400-450 V, 105 C electrolytic (about 4,000 powered hours is far below its rating) with a spare; or a small film cap with firmware
   feed-forwarding duty to the rectified waveform, which gives less torque near line zero-crossings and needs testing on the series motor.
-- **12 V aux supply (decided):** the potted Mean Well IRM-10-12. It runs at about 2-3 W of 10 W, so it stays cool.
-  Mount it for easy swap and keep a spare (about $7). The 60 Hz transformer alternative (Triad FS12-500-C2 + bridge + polymer caps + LM2940-12) was dropped:
-  it avoids hidden electrolytics and is repairable, but adds about 200 g, a heatsinked linear regulator, a larger moat crossing and about $10-15.
+- **Aux supply (decided, 2026-12-24): a single 5 V rail.** A Mean Well **IRM-10-5** (5 V, 2 A, DigiKey 1866-3032-ND, about $7.40, about 2,400 in stock) feeds the Nucleo's **E5V** pin
+  (JP5 on pins 5-6) and a RECOM **ROE-0515S** (5 V in, 15 V out, 66 mA, 1 kVDC isolation, about $4, deep DigiKey stock) that makes the floating 15 V gate-drive supply.
+  This replaced the earlier 12 V module + RB-1215S + 9 V linear regulator. The RB-0515S was dropped because it showed 0 stock and a 37-week lead time at DigiKey US.
+  The 60 Hz transformer alternative (Triad FS12-500-C2 + bridge + polymer caps + LM2940-12) was also dropped: it avoids hidden electrolytics but adds weight, a heatsinked regulator and a larger moat crossing.
+  Mount the module for easy swap and keep a spare. The ROE brick is unregulated and its spec holds only from 10% to 100% load, so R18 (2.2 k) keeps it loaded; measure its output at bring-up.
+  Fallback gate-supply parts if the ROE is unavailable: Murata MGJ2D051505SC (+15/-5 V, about $9.49), XP Power SCT01F05S15 (about $2.59, lower stock).
 - **Derating:** high line is about 132 V AC, about 187 V on the bus, so a 250 V FET has thin margin with ringing. Consider a 300-400 V FET or a snubber/TVS clamp.
   Keep resistors under 50% power (metal film). Mechanically support heavy parts (large caps, heatsink).
 - **Surge and ESD:** MOV (V150LA20AP) after the fuse with a thermal fuse (MOVs wear out after surges); TVS diodes and series resistors on every external input
@@ -161,14 +164,14 @@ They are starting points only. Do not treat them as final, and do not skip this 
 - **Record:** the final values and a scope capture in `docs/`, then update the schematic script and this file.
 - **Layout dependency:** the results depend on gate-loop length. Repeat the check on the real PCB, not just the prototype wiring.
 
-**2. Other first-power checks (in order):** continuity and isolation between `HOT_GND` and `GND`; the aux rails (+12 V, +15 V, +9 V, +3.3 V) with the bridge unpowered;
+**2. Other first-power checks (in order):** continuity and isolation between `HOT_GND` and `GND`; the aux rails (+5 V, +15 V isolated, +3.3 V) with the bridge unpowered, including the 15 V brick output at its real light load (expect near 15 V, not high);
 the PWM line held low at reset; the current-sense zero reading at no load; then the overcurrent trip (COMP3) with the threshold set low.
 
 ## Rev 0 pin map corrections to the Gemini design (verified 2026-12-24)
 - Telemetry goes over **LPUART1 on PA2/PA3** (the ST-LINK virtual COM port), not USART2.
 - The PA15/TIM2 tach input was dropped. PA15 is JTDI and shares Morpho solder bridges. Tach is PB6/PB7 (TIM4) with index on PB10.
 - The LM393/trimpot BKIN path is replaced by the internal **COMP3** with **DAC3_CH1** as the reference, routed to TIM1 break (BKCMP6E) and blanked with TIM1_OC5. Checked against RM0440 Rev 9. PB12 BKIN stays free as an optional external break.
-- Nucleo VIN must be 7-12 V, so an LM2940-12 can exceed it. Use a 9 V rail or feed E5V from 5 V.
+- Nucleo power: a 12 V rail would exceed VIN's 7-12 V limit. Resolved by feeding **E5V from the 5 V rail** (set JP5 to E5V, pins 5-6; power the board before plugging in USB).
 - The Nucleo's ADC reference (JP8) may default to its on-board ~3.25 V reference. Set it to VDD for ratiometric pedal and current readings. Check on the physical board.
 
 ## 10EE path (deferred)
@@ -215,6 +218,6 @@ an analog SCR phase-angle drive with back-EMF/IR compensation and no tach. The c
 - Measure the actual Sailrite motor winding resistance and confirm its nameplate current (the LS-1 sticker was not photographed).
 - Order or build Rev 1 (BOM in the conversation, pp. 121-133).
 - Write STM32G474 firmware setup: TIM1 PWM + COMP3 break, ADC1 triggered at PWM midpoint, TIM4 tach and encoder, COMP3/DAC3 (see `hw/rev0/PINMAP.md`).
-- Rev 0 schematic: still to draw. Open choices: bus-cap type and size (about 400 uF equivalent), Nucleo VIN source (done: 9 V from an L7809 off the aux 12 V), FET voltage margin (consider 300-400 V parts).
-- Create project symbol/footprint libraries for parts missing from stock KiCad: TMCS1100, UCC5350, DRV5023, IRFB4229, C6D10065A, LM2940, V150LA20AP, RB-1215S.
+- Rev 0 schematic: drawn (see `hw/README.md`). Open choices: bus-cap type and size (about 400 uF equivalent), FET voltage margin (consider 300-400 V parts).
+- Create project symbol/footprint libraries for parts missing from stock KiCad: TMCS1100, UCC5350, DRV5023, IRFB4229, C6D10065A, V150LA20AP, ROE-0515S (footprint).
 - Count the 10EE spindle-lock teeth; borrow a megger and run the armature tests.

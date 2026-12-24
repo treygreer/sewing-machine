@@ -41,8 +41,7 @@ VREF+ CN10-7, IOREF CN7-12.
 ## Things to set up on the Nucleo and check
 - **VREF+ jumper:** the factory setting appears to supply VREF+ from the on-board reference (about 3.25 V), not VDD (UM2505 Table 4, JP8).
   The pedal and TMCS1100 are ratiometric to the 3.3 V supply, so set the jumper to VDD to avoid a roughly 1.5% scale error. TO VERIFY on the board.
-- **VIN supply limit:** the Nucleo wants **7-12 V** on VIN. A nominal 12 V rail from an LM2940-12 can reach about 12.4 V with tolerance, which is over the limit.
-  Options: regulate to 9 V for VIN, or feed E5V from a small 5 V supply. This is an open design choice for the aux supply.
+- **Nucleo power:** fed from the 5 V aux rail into **E5V (CN7-6)**, with JP5 on pins 5-6. VIN (CN7-24, 7-12 V) is unused. Per UM2505, E5V accepts 4.75-5.25 V up to 500 mA. Power the board before connecting USB.
 - **COMP3 wiring (verified against RM0440 Rev 9, 2026-12-24):**
   - Non-inverting input: PA0 is COMP3_INP (Table 199).
   - Inverting input: INMSEL=000 selects **DAC3_CH1** (Table 200), so the trip threshold comes from the on-chip DAC3. No external reference or pin is needed. PF1 and PC0 are alternate pins only.

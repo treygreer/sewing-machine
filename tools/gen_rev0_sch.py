@@ -30,9 +30,8 @@ POWER = {
     "HOT_GND": ("power:GNDREF", "down"),
     "+3V3": ("power:+3V3", "up"),
     "VBUS": ("power:VBUS", "up"),
-    "+12V_AUX": ("power:+12V", "up"),
+    "+5V": ("power:+5V", "up"),
     "+15V_ISO": ("power:+15V", "up"),
-    "+9V": ("power:+9V", "up"),
 }
 
 
@@ -111,8 +110,8 @@ def morpho_tables():
         25: "PB10", 26: "PB15", 27: "PB4", 28: "PB14", 29: "PB5", 30: "PB13", 31: "PB3", 32: "AGND",
         33: "PA10", 34: "PC4", 35: "PA2_VCP_TX", 36: "NC", 37: "PA3_VCP_RX", 38: "NC",
     }
-    used7 = {8: "passive", 16: "power_out", 19: "passive", 20: "passive", 22: "passive",
-             24: "power_in", 28: "passive", 30: "passive", 21: "passive"}
+    used7 = {6: "power_in", 16: "power_out", 19: "passive", 20: "passive", 22: "passive",
+             28: "passive", 30: "passive", 21: "passive"}
     used10 = {9: "passive", 20: "passive", 23: "passive", 17: "passive", 25: "passive",
               29: "passive", 19: "passive"}
     return cn7, used7, cn10, used10
@@ -144,19 +143,15 @@ def build_custom_lib():
         top=[("8", "VS", "power_in")],
         bottom=[("5", "GND", "power_in"), ("6", "VREF", "output"), ("7", "VOUT", "output")]))
     s.append(make_symbol(
-        "RB-1215S", "PS", "RB-1215S", "",
-        "https://recom-power.com/pdf/Econoline/RB.pdf", "RECOM 1 W isolated DC/DC 12 V in, 15 V out, SIP",
-        left=[("1", "+VIN", "power_in"), ("2", "-VIN", "power_in")],
-        right=[("6", "+VOUT", "power_out"), ("5", "-VOUT", "power_out")]))
+        "ROE-0515S", "PS", "ROE-0515S", "",
+        "https://recom-power.com/pdf/Econoline/ROE.pdf", "RECOM 1 W isolated DC/DC, 5 V in, 15 V out, SIP4 (1 -Vin, 2 +Vin, 3 -Vout, 4 +Vout)",
+        left=[("2", "+VIN", "power_in"), ("1", "-VIN", "power_in")],
+        right=[("4", "+VOUT", "power_out"), ("3", "-VOUT", "power_out")]))
     s.append(make_symbol(
-        "IRM-10-12", "PS", "IRM-10-12", "Converter_ACDC:Converter_ACDC_MeanWell_IRM-10-xx_THT",
-        "https://www.meanwell.com/Upload/PDF/IRM-10/IRM-10-SPEC.PDF", "Mean Well 10 W AC/DC module, 12 V out",
-        left=[("1", "AC/L", "power_in"), ("2", "AC/N", "power_in")],
+        "IRM-10-05", "PS", "IRM-10-5", "Converter_ACDC:Converter_ACDC_MeanWell_IRM-10-xx_THT",
+        "https://www.meanwell.com/Upload/PDF/IRM-10/IRM-10-SPEC.PDF", "Mean Well 10 W AC/DC module, 5 V out (pins as KiCad IRM-10: 1 AC/N, 2 AC/L, 3 -Vo, 4 +Vo)",
+        left=[("2", "AC/L", "power_in"), ("1", "AC/N", "power_in")],
         right=[("4", "+Vo", "power_out"), ("3", "-Vo", "power_out")]))
-    s.append(make_symbol(
-        "L7809", "U", "L7809CV", "Package_TO_SOT_THT:TO-220-3_Vertical",
-        "https://www.st.com/resource/en/datasheet/l78.pdf", "9 V 1.5 A linear regulator, TO-220",
-        left=[("1", "IN", "power_in"), ("2", "GND", "power_in")], right=[("3", "OUT", "power_out")], width=10.16))
     s.append(make_symbol(
         "IRFB4229", "Q", "IRFB4229PBF", "Package_TO_SOT_THT:TO-220-3_Vertical",
         "https://www.infineon.com/dgdl/irfb4229pbf.pdf", "250 V 46 A N-channel MOSFET, TO-220",
@@ -558,42 +553,42 @@ def section_b(sh):
     sh.pwr([r4b, (r4b[0], r4b[1] + 5.08)], "HOT_GND")
     g = sh.P("Q1", 1)
     sh.W((gx, y2), (gx, g[1]), g)
-    sh.note("R2, R3, R4: starting values only. Tune with a scope at bring-up.", gx - 50, y2 - 12)
+    sh.note("R2, R3, R4: starting values only. Tune with a scope at bring-up.", 20, 211)
     sh.J(gx, y2)
     decoupling(sh, "C5", "1u", gx + 16.51, y3 + 3.81, "+15V_ISO", "HOT_GND")
     decoupling(sh, "C6", "100n", gx + 31.75, y3 + 3.81, "+15V_ISO", "HOT_GND")
-    # isolated 12 V to 15 V supply for the gate driver
-    sh.place(LIB + ":RB-1215S", "PS2", "RB-1215S", "", 198.12, 175.26,
-             extra={"Note": "Footprint TODO: SIP, pins 1 +Vin, 2 -Vin, 5 -Vout, 6 +Vout (RECOM RB datasheet)"})
-    pv, pg = sh.P("PS2", 1), sh.P("PS2", 2)
-    sh.pwr([pv, (pv[0] - 7.62, pv[1]), (pv[0] - 7.62, pv[1] - 5.08)], "+12V_AUX")
+    # isolated 5 V to 15 V supply for the gate driver
+    sh.place(LIB + ":ROE-0515S", "PS2", "ROE-0515S", "", 198.12, 175.26,
+             extra={"Note": "Footprint TODO: SIP4, pins 1 -Vin, 2 +Vin, 3 -Vout, 4 +Vout (RECOM ROE datasheet)"})
+    pv, pg = sh.P("PS2", 2), sh.P("PS2", 1)
+    sh.pwr([pv, (pv[0] - 7.62, pv[1]), (pv[0] - 7.62, pv[1] - 5.08)], "+5V")
     sh.pwr([pg, (pg[0] - 5.08, pg[1]), (pg[0] - 5.08, pg[1] + 5.08)], "GND")
-    po, pn = sh.P("PS2", 6), sh.P("PS2", 5)
+    decoupling(sh, "C16", "4u7 (input)", 165.1, 181.61, "+5V", "GND")
+    po, pn = sh.P("PS2", 4), sh.P("PS2", 3)
     sh.pwr([po, (po[0] + 7.62, po[1]), (po[0] + 7.62, po[1] - 5.08)], "+15V_ISO")
     sh.pwr([pn, (pn[0] + 5.08, pn[1]), (pn[0] + 5.08, pn[1] + 5.08)], "HOT_GND")
+    # unregulated brick: keep it at 10% load or more (spec needs 10-100%) so the output stays near 15 V
+    sh.place(R, "R18", "2k2 min load", "Resistor_SMD:R_1206_3216Metric", 233.68, 177.8)
+    t, b = sh.P("R18", 1), sh.P("R18", 2)
+    sh.pwr([t, (t[0], t[1] - 5.08)], "+15V_ISO")
+    sh.pwr([b, (b[0], b[1] + 5.08)], "HOT_GND")
 
 
 def section_c(sh):
     sh.box(15, 218, 190, 290)
     sh.note("C. AUX POWER (cold side)", 18, 224, 2.0)
-    sh.place(LIB + ":IRM-10-12", "PS1", "IRM-10-12", "Converter_ACDC:Converter_ACDC_MeanWell_IRM-10-xx_THT", 50.8, 250.8)
-    sh.sig("PS1", 1, "L_F")
-    sh.sig("PS1", 2, "N")
+    sh.place(LIB + ":IRM-10-05", "PS1", "IRM-10-5", "Converter_ACDC:Converter_ACDC_MeanWell_IRM-10-xx_THT", 50.8, 250.8)
+    sh.sig("PS1", 2, "L_F")
+    sh.sig("PS1", 1, "N")
     vo, vm = sh.P("PS1", 4), sh.P("PS1", 3)
-    sh.pwr([vo, (vo[0] + 5.08, vo[1]), (vo[0] + 5.08, vo[1] - 7.62)], "+12V_AUX")
+    sh.pwr([vo, (vo[0] + 5.08, vo[1]), (vo[0] + 5.08, vo[1] - 7.62)], "+5V")
     sh.pwr([vm, (vm[0] + 7.62, vm[1]), (vm[0] + 7.62, vm[1] + 7.62)], "GND")
-    decoupling(sh, "C7", "47u 25V", 88.9, 255.88, "+12V_AUX", "GND", fp="Capacitor_THT:CP_Radial_D6.3mm_P2.50mm", lib=CP)
-    sh.place(LIB + ":L7809", "U4", "L7809CV (9 V for Nucleo VIN)", "Package_TO_SOT_THT:TO-220-3_Vertical", 129.54, 250.8)
-    i, gd, o = sh.P("U4", 1), sh.P("U4", 2), sh.P("U4", 3)
-    sh.pwr([i, (i[0] - 5.08, i[1]), (i[0] - 5.08, i[1] - 7.62)], "+12V_AUX")
-    sh.pwr([gd, (gd[0] - 2.54, gd[1]), (gd[0] - 2.54, gd[1] + 7.62)], "GND")
-    sh.pwr([o, (o[0] + 5.08, o[1]), (o[0] + 5.08, o[1] - 7.62)], "+9V")
-    decoupling(sh, "C8", "330n", 104.14, 258.42, "+12V_AUX", "GND")
-    decoupling(sh, "C9", "100n", 160.02, 258.42, "+9V", "GND")
+    decoupling(sh, "C7", "100u 10V", 88.9, 255.88, "+5V", "GND", fp="Capacitor_THT:CP_Radial_D6.3mm_P2.50mm", lib=CP)
+    decoupling(sh, "C8", "100n", 104.14, 255.88, "+5V", "GND")
     # earth reference for the isolated cold side: high-value resistor in parallel with a Y2 capacitor to PE
-    sh.place(R, "R17", "1M GND-PE bleed", "Resistor_SMD:R_1206_3216Metric", 172.72, 256.54,
+    sh.place(R, "R17", "1M GND-PE bleed", "Resistor_SMD:R_1206_3216Metric", 142.24, 256.54,
              tref=(-3.81, -7.62, "left"), tval=(-3.81, 9.0, "left"))
-    sh.place(C, "C15", "4n7 Y2 250VAC", "Capacitor_THT:C_Disc_D7.0mm_W2.5mm_P5.00mm", 182.88, 256.54,
+    sh.place(C, "C15", "4n7 Y2 250VAC", "Capacitor_THT:C_Disc_D7.0mm_W2.5mm_P5.00mm", 152.4, 256.54,
              tref=(2.54, -3.81, "left"), tval=(2.54, 0, "left"))
     rt, ct = sh.P("R17", 1), sh.P("C15", 1)
     yt = rt[1] - 5.08
@@ -602,7 +597,7 @@ def section_c(sh):
     for ref in ("R17", "C15"):
         b = sh.P(ref, 2)
         sh.pwr([b, (b[0], b[1] + 5.08)], "GND")
-    sh.note("GND to PE reference", 160, 243)
+    sh.note("GND to PE reference", 130, 243)
 
 
 def node_cell(sh, x, y, pull_ref, cap_ref, net, pull_val="10k", cap_val="100n"):
@@ -678,9 +673,9 @@ def section_e(sh):
     sh.note("E. NUCLEO-G474RE (morpho CN7, CN10)", 351, 28, 2.0)
     fp = "Connector_PinSocket_2.54mm:PinSocket_2x19_P2.54mm_Vertical"
     sh.place(LIB + ":Nucleo64_CN7", "CN7", "Nucleo CN7", fp, 381, 78.74,
-             extra={"Note": "Gold-plated sockets and standoffs. 9 V on VIN (7-12 V allowed)."})
+             extra={"Note": "Gold-plated sockets and standoffs. 5 V into E5V (JP5 5-6)."})
     sh.place(LIB + ":Nucleo64_CN10", "CN10", "Nucleo CN10", fp, 381, 158.75)
-    pwrpins = {"CN7": {8: "GND", 16: "+3V3", 19: "GND", 20: "GND", 22: "GND", 24: "+9V"},
+    pwrpins = {"CN7": {6: "+5V", 16: "+3V3", 19: "GND", 20: "GND", 22: "GND"},
                "CN10": {9: "GND", 20: "GND"}}
     sigpins = {"CN7": {28: "ISENSE", 30: "PEDAL", 21: "TACH_B"},
                "CN10": {23: "PWM", 17: "TACH_A", 25: "INDEX", 29: "ENABLE", 19: "FAULT_LED"}}
@@ -710,7 +705,9 @@ def section_e(sh):
     sh.W(("R16", 2), ("D2", 2))
     k = sh.P("D2", 1)
     sh.pwr([k, (k[0] + 5.08, k[1]), (k[0] + 5.08, k[1] + 5.08)], "GND")
-    sh.note("Set Nucleo JP8 (VREF+) to VDD. Verify on the board.", 351, 229)
+    sh.note("Jumpers: JP5 on E5V (5-6),", 351, 220)
+    sh.note("JP8 (VREF+) to VDD. Verify.", 351, 224)
+    sh.note("Power the 5 V rail before plugging in USB.", 351, 228)
 
 
 def build(sh):
