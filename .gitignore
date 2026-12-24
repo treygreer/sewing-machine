@@ -4,3 +4,6 @@
 fp-info-cache
 _autosave-*
 *.lck
+
+# Large vendor manual kept local; download from ST (RM0440, STM32G4 reference manual)
+docs/datasheets/STM32G4_RM0440_reference-manual.pdf

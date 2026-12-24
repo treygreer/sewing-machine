@@ -9,11 +9,17 @@
 #include <stdint.h>
 
 
-void  speed_loop_init(void);
+typedef struct {
+    float speed_kp, speed_ki;     /* amps per rpm error, amps per rpm-second */
+    float current_kp, current_ki; /* duty per amp, duty per amp-second */
+    float current_max_a;          /* speed-loop output clamp */
+    float duty_max;               /* 0..1 */
+} loop_gains_t;
+
+void  loops_init(const loop_gains_t *g);
+void  loops_reset(void);
 /* Returns the current setpoint (amps) for the current loop. */
 float speed_loop_step(float speed_cmd_rpm, float speed_meas_rpm, float dt);
-
-void  current_loop_init(void);
 /* Returns duty 0.0..1.0. */
 float current_loop_step(float current_cmd_a, float current_meas_a, float dt);
 
