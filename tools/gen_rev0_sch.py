@@ -153,8 +153,8 @@ def build_custom_lib():
         left=[("2", "AC/L", "power_in"), ("1", "AC/N", "power_in")],
         right=[("4", "+Vo", "power_out"), ("3", "-Vo", "power_out")]))
     s.append(make_symbol(
-        "IRFB4229", "Q", "IRFB4229PBF", "Package_TO_SOT_THT:TO-220-3_Vertical",
-        "https://www.infineon.com/dgdl/irfb4229pbf.pdf", "250 V 46 A N-channel MOSFET, TO-220",
+        "SIHP15N50E", "Q", "SIHP15N50E-GE3", "Package_TO_SOT_THT:TO-220-3_Vertical",
+        "https://www.vishay.com/docs/91629/sihp15n50e.pdf", "500 V 14.5 A N-channel MOSFET, TO-220",
         left=[("1", "G", "input")], top=[("2", "D", "passive")], bottom=[("3", "S", "passive")], width=10.16))
     return ('(kicad_symbol_lib\n\t(version 20251024)\n\t(generator "gen_rev0_sch.py")\n\t(generator_version "1")\n'
             + "\n".join(s) + "\n)\n")
@@ -510,7 +510,7 @@ def section_b(sh):
     sh.pwr([k, (k[0], k[1] - 5.08)], "VBUS")
     sh.W(an, (sw_x, mid))
     sh.J(sw_x, mid)
-    sh.place(LIB + ":IRFB4229", "Q1", "IRFB4229PBF 250V", "Package_TO_SOT_THT:TO-220-3_Vertical", sw_x, 149.86,
+    sh.place(LIB + ":SIHP15N50E", "Q1", "SIHP15N50E-GE3 500V", "Package_TO_SOT_THT:TO-220-3_Vertical", sw_x, 149.86,
              extra={"Note": "250 V part on a 165 V bus is thin margin. Consider 300-400 V parts."})
     sh.W((sw_x, mid), ("Q1", 2))
     s = sh.P("Q1", 3)

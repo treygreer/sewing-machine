@@ -45,7 +45,7 @@ The field is fed from a separate bridge off 120 V AC (L1 to neutral, about 106 V
 - **Do not split the Sailrite windings.** Gemini offered splitting the series motor into
   armature and field to use as a 10EE testbed. The conversation moved away from it, so the motor stays a 2-wire series motor.
 - **Power stage:** 120 V AC, fuse, NTC inrush limiter, bridge rectifier, ~165 V DC bus, low-side
-  **IRFB4229PBF** (250 V, 46 A), **STPSC10G065DY** (ST, 650 V, 10 A SiC Schottky, TO-220AC; replaces the zero-stock Wolfspeed C6D10065A) freewheeling diode, 47 k bleeder across the bulk cap.
+  **SIHP15N50E-GE3** (Vishay, 500 V, 14.5 A, 0.28 ohm, Vgs max 30 V; replaces the 250 V IRFB4229PBF for margin), **STPSC10G065DY** (ST, 650 V, 10 A SiC Schottky, TO-220AC; replaces the zero-stock Wolfspeed C6D10065A) freewheeling diode, 47 k bleeder across the bulk cap.
   PWM at 20 kHz, max duty capped at about 65-70% in firmware to avoid overspeeding the universal motor.
 - **Isolation parts:** UCC5350SBDR gate driver + RECOM ROE-0515S 5 V to 15 V brick (originally RB-1215S); TMCS1100A2/A3
   isolated Hall current sensor in series with the motor (sees both on-time and freewheel current).
@@ -102,7 +102,7 @@ joints; obsolescence of the Nucleo, gate driver and current sensor; consumables 
   The 60 Hz transformer alternative (Triad FS12-500-C2 + bridge + polymer caps + LM2940-12) was also dropped: it avoids hidden electrolytics but adds weight, a heatsinked regulator and a larger moat crossing.
   Mount the module for easy swap and keep a spare. The ROE brick is unregulated and its spec holds only from 10% to 100% load, so R18 (2.2 k) keeps it loaded; measure its output at bring-up.
   Fallback gate-supply parts if the ROE is unavailable: Murata MGJ2D051505SC (+15/-5 V, about $9.49), XP Power SCT01F05S15 (about $2.59, lower stock).
-- **Derating (decided 2026-12-24): move to a 500-650 V FET.** High line is about 132 V AC, about 187 V on the bus, so the IRFB4229 (250 V) has thin margin once inductive ringing is added. Target: N-channel, 500-650 V, TO-220-3 (same G-D-S footprint), Id of 10 A or more, Rds(on) of 0.35 ohm or less, in stock at DigiKey. Higher-voltage parts have higher Rds(on), which is acceptable at sewing-machine current but needs rechecking for the wheel (about 3 A) and the lathe. Part not yet chosen; the schematic and BOM still show the IRFB4229PBF as a placeholder.
+- **Derating (decided 2026-12-24): move to a 500-650 V FET.** High line is about 132 V AC, about 187 V on the bus, so the IRFB4229 (250 V) has thin margin once inductive ringing is added. Target: N-channel, 500-650 V, TO-220-3 (same G-D-S footprint), Id of 10 A or more, Rds(on) of 0.35 ohm or less, in stock at DigiKey. Higher-voltage parts have higher Rds(on), which is acceptable at sewing-machine current but needs rechecking for the wheel (about 3 A) and the lathe. **Chosen: Vishay SIHP15N50E-GE3** (DigiKey SIHP15N50E-GE3-ND, 11,201 in stock, $3.32): deepest stock of the candidates, +/-30 V gate rating, and a slower, more forgiving edge than the newer superjunction parts. Alternate if 650 V is wanted: ST STP28N65M2.
   Keep resistors under 50% power (metal film). Mechanically support heavy parts (large caps, heatsink).
 - **Surge and ESD:** MOV (V150LA20AP) after the fuse with a thermal fuse (MOVs wear out after surges); TVS diodes and series resistors on every external input
   (pedal, tach, index, enable); locking connectors, gold-plated where the mating pins are.
@@ -219,5 +219,5 @@ an analog SCR phase-angle drive with back-EMF/IR compensation and no tach. The c
 - Order or build Rev 1 (BOM in the conversation, pp. 121-133).
 - Write STM32G4 firmware setup: TIM1 PWM + COMP3 break, ADC1 triggered at PWM midpoint, TIM4 tach and encoder, COMP3/DAC3 (see `hw/rev0/PINMAP.md`).
 - Rev 0 schematic: drawn (see `hw/README.md`). Open choices: bus-cap type and size (about 400 uF equivalent), FET voltage margin (consider 300-400 V parts).
-- Create project symbol/footprint libraries for parts missing from stock KiCad: TMCS1100, UCC5350, DRV5023, IRFB4229, STPSC10G065DY, V150LA20AP, ROE-0515S (footprint).
+- Create project symbol/footprint libraries for parts missing from stock KiCad: TMCS1100, UCC5350, DRV5023, SIHP15N50E, STPSC10G065DY, V150LA20AP, ROE-0515S (footprint).
 - Count the 10EE spindle-lock teeth; borrow a megger and run the armature tests.
