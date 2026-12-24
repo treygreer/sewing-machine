@@ -461,6 +461,7 @@ def section_a(sh):
     sh.place("Connector_Generic:Conn_01x01", "J6", "PE lug", "Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical",
              px + 7.62, 93.98)
     sh.W(pe, (px, pe[1]), (px, 93.98), ("J6", 1))
+    sh.label("PE", px, 88.9, "r")
     # DC side
     bp = sh.P("BR1", 1)
     sh.pwr([bp, (bp[0] + 7.62, bp[1]), (bp[0] + 7.62, bp[1] - 10.16)], "VBUS")
@@ -588,6 +589,19 @@ def section_c(sh):
     sh.pwr([o, (o[0] + 5.08, o[1]), (o[0] + 5.08, o[1] - 7.62)], "+9V")
     decoupling(sh, "C8", "330n", 104.14, 258.42, "+12V_AUX", "GND")
     decoupling(sh, "C9", "100n", 160.02, 258.42, "+9V", "GND")
+    # earth reference for the isolated cold side: high-value resistor in parallel with a Y2 capacitor to PE
+    sh.place(R, "R17", "1M GND-PE bleed", "Resistor_SMD:R_1206_3216Metric", 172.72, 256.54,
+             tref=(-3.81, -7.62, "left"), tval=(-3.81, 9.0, "left"))
+    sh.place(C, "C15", "4n7 Y2 250VAC", "Capacitor_THT:C_Disc_D7.0mm_W2.5mm_P5.00mm", 182.88, 256.54,
+             tref=(2.54, -3.81, "left"), tval=(2.54, 0, "left"))
+    rt, ct = sh.P("R17", 1), sh.P("C15", 1)
+    yt = rt[1] - 5.08
+    sh.W(rt, (rt[0], yt), (ct[0], yt), ct)
+    sh.label("PE", (rt[0] + ct[0]) / 2 - 1.27, yt, "r")
+    for ref in ("R17", "C15"):
+        b = sh.P(ref, 2)
+        sh.pwr([b, (b[0], b[1] + 5.08)], "GND")
+    sh.note("GND to PE reference", 160, 243)
 
 
 def node_cell(sh, x, y, pull_ref, cap_ref, net, pull_val="10k", cap_val="100n"):

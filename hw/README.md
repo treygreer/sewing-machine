@@ -20,6 +20,8 @@ C aux power, D pedal/tach/enable, E Nucleo). Rails are power symbols (arrow = ho
 Net labels appear only where a signal crosses between blocks (PWM, ISENSE, PEDAL, TACH_A/B, INDEX, ENABLE, FAULT_LED) and at the mains tap (`L_F`, `N`) for the aux supply.
 `kicad-cli sch erc` reports **0 violations**. The netlist was compared with the earlier label-only version: identical except the J4 pin order below.
 
+**Earth reference:** R17 (1 M) in parallel with C15 (4.7 nF Y2) ties the isolated `GND` to the PE lug through net label `PE`. Not a hard bond, so the cold side stays isolated. Check leakage and touch-current limits if this ever becomes a product.
+
 **J4 tach connector pinout:** 1 +3V3, 2 HALL_A, 3 HALL_B, 4 HALL_INDEX, 5 GND (power on the ends so the signals fan out without crossing).
 
 Part pinouts were checked against datasheets: UCC5350SB (SLLSER8J Table 5-1), TMCS1100 (D package), RECOM RB (single output: 1 +Vin, 2 -Vin, 5 -Vout, 6 +Vout).
