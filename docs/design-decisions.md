@@ -51,7 +51,7 @@ The field is fed from a separate bridge off 120 V AC (L1 to neutral, about 106 V
   isolated Hall current sensor in series with the motor (sees both on-time and freewheel current).
 - **Overcurrent trip:** STM32 internal comparator (COMP3) + DAC with TIM1 blanking, replacing the earlier
   LM393 and trimpot. Trip threshold is firmware-set (about 5-6 A Sailrite, 12-15 A Brent) and locked via the comparator LOCK bit before PWM is enabled. Sense on PA0, shared with ADC1.
-- **Layout:** 4 mm isolation moat; only the aux transformer, gate-driver brick, gate driver and current
+- **Layout:** 4 mm isolation moat; only the aux power module, gate-driver brick, gate driver and current
   sensor cross it. Tight C2/D1/Q1 switching loop and Kelvin source return.
 - **Assembly:** DIY (0603/0805, SOIC-8 at 50 mil, through-hole power parts). JLCPCB PCBA only makes sense for 2-3+ boards.
 - **Cost:** about $117 for the first version, about $143 after the longevity changes, with spare PCBs left over.
@@ -96,11 +96,11 @@ joints; obsolescence of the Nucleo, gate driver and current sensor; consumables 
 - **DC bus cap:** the earlier 50 uF film swap is too small (see "Needs verification"). Holding ripple to about 20 V at 1 A needs roughly 400 uF.
   Options: a heavily derated 400-450 V, 105 C electrolytic (about 4,000 powered hours is far below its rating) with a spare; or a small film cap with firmware
   feed-forwarding duty to the rectified waveform, which gives less torque near line zero-crossings and needs testing on the series motor.
-- **12 V aux supply (undecided):** leaning toward keeping the potted Mean Well IRM-10-12. It runs at about 2-3 W of 10 W, so it stays cool.
-  Mount it for easy swap and keep a spare (about $7). The 60 Hz transformer (Triad FS12-500-C2) + bridge + polymer caps + LM2940-12 alternative avoids hidden
-  electrolytics and is repairable, but adds about 200 g, a heatsinked linear regulator, a larger moat crossing and about $10-15.
+- **12 V aux supply (decided):** the potted Mean Well IRM-10-12. It runs at about 2-3 W of 10 W, so it stays cool.
+  Mount it for easy swap and keep a spare (about $7). The 60 Hz transformer alternative (Triad FS12-500-C2 + bridge + polymer caps + LM2940-12) was dropped:
+  it avoids hidden electrolytics and is repairable, but adds about 200 g, a heatsinked linear regulator, a larger moat crossing and about $10-15.
 - **Derating:** high line is about 132 V AC, about 187 V on the bus, so a 250 V FET has thin margin with ringing. Consider a 300-400 V FET or a snubber/TVS clamp.
-  Keep resistors under 50% power (metal film). Mechanically support heavy parts (transformer, large caps, heatsink).
+  Keep resistors under 50% power (metal film). Mechanically support heavy parts (large caps, heatsink).
 - **Surge and ESD:** MOV (V150LA20AP) after the fuse with a thermal fuse (MOVs wear out after surges); TVS diodes and series resistors on every external input
   (pedal, tach, index, enable); locking connectors, gold-plated where the mating pins are.
 - **Environment:** conformal-coat the cold side; for the wheel use a sealed or gasketed enclosure; epoxy-encapsulate the nickel-coated neodymium magnets so they do not rust.
@@ -199,6 +199,6 @@ an analog SCR phase-angle drive with back-EMF/IR compensation and no tach. The c
 - Measure the actual Sailrite motor winding resistance and confirm its nameplate current (the LS-1 sticker was not photographed).
 - Order or build Rev 1 (BOM in the conversation, pp. 121-133).
 - Write STM32G474 firmware setup: TIM1 PWM + COMP3 break, ADC1 triggered at PWM midpoint, TIM4 tach and encoder, COMP3/DAC3 (see `hw/rev0/PINMAP.md`).
-- Rev 0 schematic: still to draw. Open choices: bus-cap type and size (about 400 uF equivalent), aux supply (Mean Well IRM-10-12 vs 60 Hz transformer), Nucleo VIN source, FET voltage margin (consider 300-400 V parts).
+- Rev 0 schematic: still to draw. Open choices: bus-cap type and size (about 400 uF equivalent), Nucleo VIN source (done: 9 V from an L7809 off the aux 12 V), FET voltage margin (consider 300-400 V parts).
 - Create project symbol/footprint libraries for parts missing from stock KiCad: TMCS1100, UCC5350, DRV5023, IRFB4229, C6D10065A, LM2940, V150LA20AP, RB-1215S.
 - Count the 10EE spindle-lock teeth; borrow a megger and run the armature tests.

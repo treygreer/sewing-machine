@@ -31,7 +31,7 @@ Review the sheet in the KiCad GUI: a few text fields still sit close to wires.
 ### Not yet done
 - **PCB:** `rev0/sewing-rev0.kicad_pcb` is still the untouched template. Update it from the schematic in the KiCad GUI (it cannot be done headless) and lay out.
 - **Footprints:** RB-1215S has no footprint yet (blank). Several others use stock names that have not been checked for fit (Phoenix terminals, GBU bridge, fuse holder, varistor).
-- **Open design choices** (see `../docs/design-decisions.md`): bus cap (C1 is a 470 uF placeholder), aux supply (PS1 Mean Well vs. transformer),
+- **Open design choices** (see `../docs/design-decisions.md`): bus cap (C1 is a 470 uF placeholder), aux supply (decided: PS1 Mean Well IRM-10-12; the transformer option was dropped),
   FET voltage rating (Q1 is 250 V on a 165 V bus), Nucleo JP8 setting.
 - **Not in Rev 0 on purpose:** bus-voltage divider (PB0) and heatsink NTC (PA4). A resistor divider from the bus would cross the isolation barrier, so it needs an isolated amplifier first.
 - **Safety note:** the bridge makes HOT_GND the bus negative, which floats with the mains and is not tied to neutral or earth. Treat the motor leads, FET tab and heatsink as live. Use an isolation transformer for bring-up.

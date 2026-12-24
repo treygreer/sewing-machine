@@ -575,7 +575,7 @@ def section_b(sh):
 def section_c(sh):
     sh.box(15, 218, 190, 290)
     sh.note("C. AUX POWER (cold side)", 18, 224, 2.0)
-    sh.place(LIB + ":IRM-10-12", "PS1", "IRM-10-12 (or transformer, TBD)", "Converter_ACDC:Converter_ACDC_MeanWell_IRM-10-xx_THT", 50.8, 250.8)
+    sh.place(LIB + ":IRM-10-12", "PS1", "IRM-10-12", "Converter_ACDC:Converter_ACDC_MeanWell_IRM-10-xx_THT", 50.8, 250.8)
     sh.sig("PS1", 1, "L_F")
     sh.sig("PS1", 2, "N")
     vo, vm = sh.P("PS1", 4), sh.P("PS1", 3)
