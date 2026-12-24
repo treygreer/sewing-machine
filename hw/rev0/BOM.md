@@ -34,6 +34,10 @@ Generated from the schematic (`hw/rev0/sewing-rev0.kicad_sch`) on 2026-12-24 and
 | J4 | 1 | TACH | JST XH 5-pin | B5B-XH-A | DigiKey  | — | — | Suggested, not checked | Plus mating XHP-5 housing and contacts |
 | J5 | 1 | ENABLE switch | JST XH 2-pin | B2B-XH-A | DigiKey  | — | — | Suggested, not checked | Plus mating XHP-2 housing and contacts |
 | J6 | 1 | PE lug | 1x1 pin header pad | — | DigiKey  | — | — | TBD (spec only) | Real PE connection should be a chassis stud or ring lug, not a header pin |
+| J7 | 1 | NEEDLE MODE | JST XH 3-pin | B3B-XH-A | DigiKey  | — | — | Suggested, not checked | 3-position centre-off switch (UP / FREE / DOWN) via XHP-3 housing; pick a toggle or rotary switch |
+| J8 | 1 | TEACH button | JST XH 2-pin | B2B-XH-A | DigiKey  | — | — | Suggested, not checked | Momentary normally-open button via XHP-2 housing |
+| R19,R20,R21 | 3 | 10k pullup | 0805 | — | DigiKey  | — | — | Suggested, not checked | Pull-ups on MODE_UP, MODE_DOWN, TEACH |
+| C17,C18,C19 | 3 | 100n | 0805 | — | DigiKey  | — | — | Suggested, not checked | Debounce/noise caps on MODE_UP, MODE_DOWN, TEACH |
 | R1 | 1 | 47k 1W bleeder | Axial DIN0309 | — | DigiKey  | — | — | Suggested, not checked | 1 W, 250 V-rated metal film |
 | R2 | 1 | 10R turn-on | 0805 | — | DigiKey  | — | — | Suggested, not checked | Tune with a scope at bring-up |
 | R3 | 1 | 4R7 turn-off | 0805 | — | DigiKey  | — | — | Suggested, not checked | Tune with a scope at bring-up |

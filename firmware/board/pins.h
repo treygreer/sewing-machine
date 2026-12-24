@@ -27,6 +27,13 @@
 /* Fault LED (external): PC7, output (CN10-19) */
 #define PIN_FAULT_LED_PIN   7
 
+/* Needle mode switch (J7, centre-off, active low, external 10k pull-ups): PC8 = UP (CN10-2), PC9 = DOWN (CN10-1); both high = FREE */
+#define PIN_MODE_UP_PIN     8    /* GPIOC */
+#define PIN_MODE_DOWN_PIN   9    /* GPIOC */
+
+/* Teach button (J8, momentary to GND, active low): PC6 (CN10-4) */
+#define PIN_TEACH_PIN       6    /* GPIOC */
+
 /* Optional: bus voltage PB0 (ADC1_IN15), heatsink NTC PA4 (ADC2_IN17), external break PB12 (TIM1_BKIN) */
 
 /* Do not use: PA13/PA14 (SWD), PB3 (SWO), PA15, PA5 (LD2), PC13, PB8 (BOOT0), PC14/15, PF0/1.

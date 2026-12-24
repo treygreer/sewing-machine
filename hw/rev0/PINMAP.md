@@ -29,6 +29,9 @@ Sources, checked 2026-12-24:
 | Bus voltage sense (optional) | PB0 | CN7-34 | ADC1_IN15 | Verified |
 | Heatsink NTC (optional, reserve) | PA4 | CN7-32 | ADC2_IN17 | Verified |
 | Telemetry (leave to ST-LINK) | PA2 / PA3 | CN10-35 / CN10-37 | LPUART1 TX/RX via ST-LINK VCP | Verified (see corrections) |
+| Needle mode UP (J7, active low) | PC8 | CN10-2 | GPIO in | Verified (Morpho table; plain GPIO) |
+| Needle mode DOWN (J7, active low) | PC9 | CN10-1 | GPIO in | Verified (Morpho table; plain GPIO) |
+| Teach button (J8, active low) | PC6 | CN10-4 | GPIO in | Verified (Morpho table; plain GPIO) |
 | Spare external hardware break | PB12 | CN10-16 | TIM1_BKIN | Verified (optional) |
 
 Power on Morpho: VIN CN7-24 (7-12 V), E5V CN7-6, 3V3 CN7-16, 5V CN7-18, GND CN7-8/19/20/22 and CN10-9/20, AGND CN10-32,
