@@ -53,8 +53,8 @@ Generated from the schematic (`hw/rev0/sewing-rev0.kicad_sch`) on 2026-12-24 and
 | U4 | 1 | AMC1311B | DWV wide SOIC-8 | AMC1311BDWVR | DigiKey  | — | — | Suggested, not checked | Isolated amplifier, 0-2 V input, 3.0-5.5 V high side. Price and stock not checked. Footprint in KiCad is a placeholder |
 | U5 | 1 | L78L33ACUTR | SOT-89 | L78L33ACUTR | DigiKey  | — | — | Suggested, not checked | 3.3 V for U4 high side from +15V_ISO. Verify SOT-89 pinout |
 | U6 | 1 | MCP6001T-I/OT | SOT-23-5 | MCP6001T-I/OT | DigiKey  | — | — | Suggested, not checked | Diff to single-ended, gain 1.5. 0.6 V/us slew: sample 10 us or more after a PWM edge, or use a faster op amp |
-| R22,R23,R24 | 3 | 330k | 1206 | — | DigiKey  | — | — | Suggested, not checked | Switch-node divider top, 1% or better, 200 V rated |
-| R25 | 1 | 10k | 0805 | — | DigiKey  | — | — | Suggested, not checked | Divider bottom, 1% or better. Ratio 100:1 |
+| R22,R23,R24 | 3 | 330k | 1206 | — | DigiKey  | — | — | Suggested, not checked | Switch-node divider top, 0.1%, 200 V rated. Ratio accuracy sets the back-EMF accuracy |
+| R25 | 1 | 10k | 0805 | — | DigiKey  | — | — | Suggested, not checked | Divider bottom, 0.1%. Ratio 100:1 |
 | R26,R27 | 2 | 10k | 0805 | — | DigiKey  | — | — | Suggested, not checked | 0.1% preferred (diff amp matching) |
 | R28,R29 | 2 | 15k | 0805 | — | DigiKey  | — | — | Suggested, not checked | 0.1% preferred (diff amp matching) |
 | R30 | 1 | 100R | 0805 | — | DigiKey  | — | — | Suggested, not checked | ADC input filter |
