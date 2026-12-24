@@ -1,0 +1,62 @@
+import csv
+V="Verified live 2026-12-24"; S="Suggested, not checked"; T="TBD (spec only)"
+# ref, qty, value, footprint, mfr, mpn, source, dk_pn, price, stock, status, note
+rows=[
+("U1",1,"UCC5350SBDR","SOIC-8","Texas Instruments","UCC5350SBDR","DigiKey","296-50190-1-ND",3.42,"9,618",V,"26 wk lead"),
+("U3",1,"TMCS1100A2","SOIC-8","Texas Instruments","TMCS1100A2QDR","DigiKey","296-TMCS1100A2QDRCT-ND",4.09,"2,726",V,"26 wk lead"),
+("Q1",1,"IRFB4229PBF 250V","TO-220-3","Infineon","IRFB4229PBF","DigiKey","IRFB4229PBF-ND",4.76,"1,406",V,"51 wk lead; 250 V part on a ~190 V bus, thin margin, see design doc"),
+("D1",1,"STPSC10G065DY SiC 650V 10A","TO-220-2","STMicroelectronics","STPSC10G065DY","DigiKey","497-STPSC10G065DY-ND",3.95,"951",V,"25 wk lead; replaces zero-stock C6D10065A"),
+("PS1",1,"IRM-10-5","Mean Well IRM-10 THT","Mean Well","IRM-10-5","DigiKey","1866-3032-ND",7.40,"2,379",V,"17 wk lead; add a spare"),
+("PS2",1,"ROE-0515S","SIP4 (footprint not yet in KiCad)","Recom","ROE-0515S","DigiKey","ROE-0515S-ND",4.12,"3,295",V,"41 wk lead; add a spare"),
+("(board)",1,"NUCLEO-G491RE","Nucleo-64","STMicroelectronics","NUCLEO-G491RE","DigiKey","497-NUCLEO-G491RE-ND",20.13,"415",V,"Limit 20 per 30 days; 99 wk lead. Alternate: NUCLEO-G474RE at Newark 17AH9215, $24.26, 1,647 (UK stock)"),
+("BR1",1,"GBU8J 600V 8A","GBU","Vishay / Diodes Inc","GBU8J","DigiKey","",None,"",S,"Search 'GBU8J'; any 600 V 8 A GBU bridge fits"),
+("C1",1,"470u 250V (resize)","Radial D18 P7.5","TBD","","DigiKey","",None,"",T,"Placeholder: size for ~400 uF equivalent, ripple current and 250 V; low-ESR radial or snap-in"),
+("C2",1,"1u 250V film","Box film P10","TBD","","DigiKey","",None,"",T,"Film cap, 250 VAC X2 class if across the line, else 250 V DC"),
+("C3,C4,C6,C8,C10,C14",6,"100n","0805","Any","","DigiKey","",None,"",S,"X7R 16 V or higher, generic"),
+("C5",1,"1u","0805","Any","","DigiKey","",None,"",S,"X7R 25 V or higher (gate driver VCC2 supply)"),
+("C7",1,"100u 10V","Radial D6.3 P2.5","TBD","","DigiKey","",None,"",T,"Prefer polymer or long-life 105 C; 10 V rating, 6.3 V working on the 5 V rail"),
+("C11,C12,C13",3,"1n","0805","Any","","DigiKey","",None,"",S,"C0G or X7R, generic"),
+("C15",1,"4n7 Y2 250VAC","Disc D7 P5","TBD","","DigiKey","",None,"",T,"Safety-rated Y2 only (GND to PE network)"),
+("C16",1,"4u7 (input)","0805","Any","","DigiKey","",None,"",S,"X5R/X7R 10 V or higher, on the 5 V input of PS2"),
+("CN7,CN10",2,"Nucleo CN7 / CN10","2x19 socket 2.54 mm","Any","","DigiKey","",None,"",S,"2x19 female header, 2.54 mm. Check board header height"),
+("D2",1,"FAULT (red)","0805","Any","","DigiKey","",None,"",S,"Red 0805 LED, generic"),
+("F1",1,"T2A 250V slow-blow","5x20 fuseholder","Littelfuse / Schurter","","DigiKey","",None,"",S,"5x20 mm T2A 250 V fuse; holder per footprint Schurter 0031.8201"),
+("J1",1,"AC IN: L / N / PE","Phoenix MKDS 1,5/3-5,08","Phoenix Contact","MKDS 1,5/3-5,08","DigiKey","",None,"",S,"3-position, 5.08 mm"),
+("J2",1,"MOTOR M+ / M-","Phoenix MKDS 1,5/2-5,08","Phoenix Contact","MKDS 1,5/2-5,08","DigiKey","",None,"",S,"2-position, 5.08 mm; check the current and creepage rating"),
+("J3",1,"PEDAL","JST XH 3-pin","JST","B3B-XH-A","DigiKey","",None,"",S,"Plus mating XHP-3 housing and SXH-001T-P0.6 contacts"),
+("J4",1,"TACH","JST XH 5-pin","JST","B5B-XH-A","DigiKey","",None,"",S,"Plus mating XHP-5 housing and contacts"),
+("J5",1,"ENABLE switch","JST XH 2-pin","JST","B2B-XH-A","DigiKey","",None,"",S,"Plus mating XHP-2 housing and contacts"),
+("J6",1,"PE lug","1x1 pin header pad","TBD","","DigiKey","",None,"",T,"Real PE connection should be a chassis stud or ring lug, not a header pin"),
+("R1",1,"47k 1W bleeder","Axial DIN0309","Any","","DigiKey","",None,"",S,"1 W, 250 V-rated metal film"),
+("R2",1,"10R turn-on","0805","Any","","DigiKey","",None,"",S,"Tune with a scope at bring-up"),
+("R3",1,"4R7 turn-off","0805","Any","","DigiKey","",None,"",S,"Tune with a scope at bring-up"),
+("R4",1,"10k gate pulldown","0805","Any","","DigiKey","",None,"",S,"Tune/confirm with a scope at bring-up"),
+("R5",1,"10k pulldown","0805","Any","","DigiKey","",None,"",S,"generic"),
+("R6",1,"100R","0805","Any","","DigiKey","",None,"",S,"generic"),
+("R7",1,"10k","0805","Any","","DigiKey","",None,"",S,"generic"),
+("R8",1,"1M pulldown","0805","Any","","DigiKey","",None,"",S,"generic"),
+("R9,R10,R11",3,"470R","0805","Any","","DigiKey","",None,"",S,"generic"),
+("R12,R13,R14,R15",4,"10k pullup","0805","Any","","DigiKey","",None,"",S,"generic"),
+("R16",1,"1k","0805","Any","","DigiKey","",None,"",S,"LED series resistor"),
+("R17",1,"1M GND-PE bleed","1206","Any","","DigiKey","",None,"",S,"Voltage rating at least 200 V"),
+("R18",1,"2k2 min load","1206","Any","","DigiKey","",None,"",S,"Keeps the ROE-0515S above its 10% load minimum"),
+("RT1",1,"NTC 5R 3A","Axial DIN0309","TBD","","DigiKey","",None,"",T,"Inrush limiter, 5 ohm at 25 C, 3 A or more, 120 V AC use"),
+("RV1",1,"S14K150 MOV","Disc D12","TDK / EPCOS","S14K150","DigiKey","",None,"",S,"150 VAC varistor, 14 mm"),
+("(off-board)",1,"DRV5023 Hall switch","tach sensor","Texas Instruments","DRV5023","DigiKey","",None,"Plenty",S,"Choose a package and variant; not on the PCB"),
+]
+hdr=["Ref","Qty","Value","Footprint","Manufacturer","MPN","Source","Source part no.","Unit price USD @1","Stock","Status","Notes"]
+with open("hw/rev0/BOM.csv","w",newline="",encoding="utf-8") as f:
+    w=csv.writer(f); w.writerow(hdr)
+    for r in rows: w.writerow([("" if x is None else x) for x in r])
+tot=sum(r[1]*r[8] for r in rows if r[8])
+md=["# Rev 0 BOM","","Generated from the schematic (`hw/rev0/sewing-rev0.kicad_sch`) on 2026-12-24 and checked by hand. Prices are USD at quantity 1 from DigiKey (or Newark where noted) as seen on that date.","",
+"**Status key**","- *Verified live*: price and stock read from the supplier page on 2026-12-24.","- *Suggested, not checked*: a reasonable generic part or search term; no stock or price checked.","- *TBD (spec only)*: the value is a placeholder; choose the part first.","",
+"| Ref | Qty | Value | Footprint | MPN | Source / part no. | Price @1 | Stock | Status | Notes |","|---|---|---|---|---|---|---|---|---|---|"]
+for r in rows:
+    pn=r[7] or r[5]
+    md.append(f"| {r[0]} | {r[1]} | {r[2]} | {r[3]} | {r[5] or '—'} | {r[6]} {r[7]} | {('$%.2f'%r[8]) if r[8] else '—'} | {r[9] or '—'} | {r[10]} | {r[11]} |")
+md+=["",f"**Priced subtotal (verified parts only, qty 1 each):** ${tot:.2f}. Passives, connectors, bridge, fuse, MOV, NTC, bus capacitor and Hall switch are not priced yet.","",
+"**Spares to add:** ROE-0515S, IRM-10-5, IRFB4229PBF, UCC5350SBDR, STPSC10G065DY.","",
+"**Open items:** the 470 uF bus capacitor needs sizing; the 250 V FET is thin on margin for a ~190 V bus; the ROE-0515S has no KiCad footprint; the PE lug footprint is a placeholder; Mouser was not reachable, so only DigiKey and Newark were checked.",""]
+open("hw/rev0/BOM.md","w",encoding="utf-8").write("\n".join(md))
+print(len(rows),"rows, priced subtotal",round(tot,2))

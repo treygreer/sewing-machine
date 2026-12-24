@@ -1,0 +1,58 @@
+# Rev 0 BOM
+
+Generated from the schematic (`hw/rev0/sewing-rev0.kicad_sch`) on 2026-12-24 and checked by hand. Prices are USD at quantity 1 from DigiKey (or Newark where noted) as seen on that date.
+
+**Status key**
+- *Verified live*: price and stock read from the supplier page on 2026-12-24.
+- *Suggested, not checked*: a reasonable generic part or search term; no stock or price checked.
+- *TBD (spec only)*: the value is a placeholder; choose the part first.
+
+| Ref | Qty | Value | Footprint | MPN | Source / part no. | Price @1 | Stock | Status | Notes |
+|---|---|---|---|---|---|---|---|---|---|
+| U1 | 1 | UCC5350SBDR | SOIC-8 | UCC5350SBDR | DigiKey 296-50190-1-ND | $3.42 | 9,618 | Verified live 2026-12-24 | 26 wk lead |
+| U3 | 1 | TMCS1100A2 | SOIC-8 | TMCS1100A2QDR | DigiKey 296-TMCS1100A2QDRCT-ND | $4.09 | 2,726 | Verified live 2026-12-24 | 26 wk lead |
+| Q1 | 1 | IRFB4229PBF 250V | TO-220-3 | IRFB4229PBF | DigiKey IRFB4229PBF-ND | $4.76 | 1,406 | Verified live 2026-12-24 | 51 wk lead; 250 V part on a ~190 V bus, thin margin, see design doc |
+| D1 | 1 | STPSC10G065DY SiC 650V 10A | TO-220-2 | STPSC10G065DY | DigiKey 497-STPSC10G065DY-ND | $3.95 | 951 | Verified live 2026-12-24 | 25 wk lead; replaces zero-stock C6D10065A |
+| PS1 | 1 | IRM-10-5 | Mean Well IRM-10 THT | IRM-10-5 | DigiKey 1866-3032-ND | $7.40 | 2,379 | Verified live 2026-12-24 | 17 wk lead; add a spare |
+| PS2 | 1 | ROE-0515S | SIP4 (footprint not yet in KiCad) | ROE-0515S | DigiKey ROE-0515S-ND | $4.12 | 3,295 | Verified live 2026-12-24 | 41 wk lead; add a spare |
+| (board) | 1 | NUCLEO-G491RE | Nucleo-64 | NUCLEO-G491RE | DigiKey 497-NUCLEO-G491RE-ND | $20.13 | 415 | Verified live 2026-12-24 | Limit 20 per 30 days; 99 wk lead. Alternate: NUCLEO-G474RE at Newark 17AH9215, $24.26, 1,647 (UK stock) |
+| BR1 | 1 | GBU8J 600V 8A | GBU | GBU8J | DigiKey  | — | — | Suggested, not checked | Search 'GBU8J'; any 600 V 8 A GBU bridge fits |
+| C1 | 1 | 470u 250V (resize) | Radial D18 P7.5 | — | DigiKey  | — | — | TBD (spec only) | Placeholder: size for ~400 uF equivalent, ripple current and 250 V; low-ESR radial or snap-in |
+| C2 | 1 | 1u 250V film | Box film P10 | — | DigiKey  | — | — | TBD (spec only) | Film cap, 250 VAC X2 class if across the line, else 250 V DC |
+| C3,C4,C6,C8,C10,C14 | 6 | 100n | 0805 | — | DigiKey  | — | — | Suggested, not checked | X7R 16 V or higher, generic |
+| C5 | 1 | 1u | 0805 | — | DigiKey  | — | — | Suggested, not checked | X7R 25 V or higher (gate driver VCC2 supply) |
+| C7 | 1 | 100u 10V | Radial D6.3 P2.5 | — | DigiKey  | — | — | TBD (spec only) | Prefer polymer or long-life 105 C; 10 V rating, 6.3 V working on the 5 V rail |
+| C11,C12,C13 | 3 | 1n | 0805 | — | DigiKey  | — | — | Suggested, not checked | C0G or X7R, generic |
+| C15 | 1 | 4n7 Y2 250VAC | Disc D7 P5 | — | DigiKey  | — | — | TBD (spec only) | Safety-rated Y2 only (GND to PE network) |
+| C16 | 1 | 4u7 (input) | 0805 | — | DigiKey  | — | — | Suggested, not checked | X5R/X7R 10 V or higher, on the 5 V input of PS2 |
+| CN7,CN10 | 2 | Nucleo CN7 / CN10 | 2x19 socket 2.54 mm | — | DigiKey  | — | — | Suggested, not checked | 2x19 female header, 2.54 mm. Check board header height |
+| D2 | 1 | FAULT (red) | 0805 | — | DigiKey  | — | — | Suggested, not checked | Red 0805 LED, generic |
+| F1 | 1 | T2A 250V slow-blow | 5x20 fuseholder | — | DigiKey  | — | — | Suggested, not checked | 5x20 mm T2A 250 V fuse; holder per footprint Schurter 0031.8201 |
+| J1 | 1 | AC IN: L / N / PE | Phoenix MKDS 1,5/3-5,08 | MKDS 1,5/3-5,08 | DigiKey  | — | — | Suggested, not checked | 3-position, 5.08 mm |
+| J2 | 1 | MOTOR M+ / M- | Phoenix MKDS 1,5/2-5,08 | MKDS 1,5/2-5,08 | DigiKey  | — | — | Suggested, not checked | 2-position, 5.08 mm; check the current and creepage rating |
+| J3 | 1 | PEDAL | JST XH 3-pin | B3B-XH-A | DigiKey  | — | — | Suggested, not checked | Plus mating XHP-3 housing and SXH-001T-P0.6 contacts |
+| J4 | 1 | TACH | JST XH 5-pin | B5B-XH-A | DigiKey  | — | — | Suggested, not checked | Plus mating XHP-5 housing and contacts |
+| J5 | 1 | ENABLE switch | JST XH 2-pin | B2B-XH-A | DigiKey  | — | — | Suggested, not checked | Plus mating XHP-2 housing and contacts |
+| J6 | 1 | PE lug | 1x1 pin header pad | — | DigiKey  | — | — | TBD (spec only) | Real PE connection should be a chassis stud or ring lug, not a header pin |
+| R1 | 1 | 47k 1W bleeder | Axial DIN0309 | — | DigiKey  | — | — | Suggested, not checked | 1 W, 250 V-rated metal film |
+| R2 | 1 | 10R turn-on | 0805 | — | DigiKey  | — | — | Suggested, not checked | Tune with a scope at bring-up |
+| R3 | 1 | 4R7 turn-off | 0805 | — | DigiKey  | — | — | Suggested, not checked | Tune with a scope at bring-up |
+| R4 | 1 | 10k gate pulldown | 0805 | — | DigiKey  | — | — | Suggested, not checked | Tune/confirm with a scope at bring-up |
+| R5 | 1 | 10k pulldown | 0805 | — | DigiKey  | — | — | Suggested, not checked | generic |
+| R6 | 1 | 100R | 0805 | — | DigiKey  | — | — | Suggested, not checked | generic |
+| R7 | 1 | 10k | 0805 | — | DigiKey  | — | — | Suggested, not checked | generic |
+| R8 | 1 | 1M pulldown | 0805 | — | DigiKey  | — | — | Suggested, not checked | generic |
+| R9,R10,R11 | 3 | 470R | 0805 | — | DigiKey  | — | — | Suggested, not checked | generic |
+| R12,R13,R14,R15 | 4 | 10k pullup | 0805 | — | DigiKey  | — | — | Suggested, not checked | generic |
+| R16 | 1 | 1k | 0805 | — | DigiKey  | — | — | Suggested, not checked | LED series resistor |
+| R17 | 1 | 1M GND-PE bleed | 1206 | — | DigiKey  | — | — | Suggested, not checked | Voltage rating at least 200 V |
+| R18 | 1 | 2k2 min load | 1206 | — | DigiKey  | — | — | Suggested, not checked | Keeps the ROE-0515S above its 10% load minimum |
+| RT1 | 1 | NTC 5R 3A | Axial DIN0309 | — | DigiKey  | — | — | TBD (spec only) | Inrush limiter, 5 ohm at 25 C, 3 A or more, 120 V AC use |
+| RV1 | 1 | S14K150 MOV | Disc D12 | S14K150 | DigiKey  | — | — | Suggested, not checked | 150 VAC varistor, 14 mm |
+| (off-board) | 1 | DRV5023 Hall switch | tach sensor | DRV5023 | DigiKey  | — | Plenty | Suggested, not checked | Choose a package and variant; not on the PCB |
+
+**Priced subtotal (verified parts only, qty 1 each):** $47.87. Passives, connectors, bridge, fuse, MOV, NTC, bus capacitor and Hall switch are not priced yet.
+
+**Spares to add:** ROE-0515S, IRM-10-5, IRFB4229PBF, UCC5350SBDR, STPSC10G065DY.
+
+**Open items:** the 470 uF bus capacitor needs sizing; the 250 V FET is thin on margin for a ~190 V bus; the ROE-0515S has no KiCad footprint; the PE lug footprint is a placeholder; Mouser was not reachable, so only DigiKey and Newark were checked.
