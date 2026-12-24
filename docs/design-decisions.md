@@ -195,13 +195,13 @@ They are starting points only. Do not treat them as final, and do not skip this 
 - **Layout dependency:** the results depend on gate-loop length. Repeat the check on the real PCB, not just the prototype wiring.
 
 **2. Other first-power checks (in order):** continuity and isolation between `HOT_GND` and `GND`; the aux rails (+5 V, +15 V isolated, +3.3 V) with the bridge unpowered, including the 15 V brick output at its real light load (expect near 15 V, not high);
+the PWM line held low at reset; the current-sense zero reading at no load; then the overcurrent trip (COMP3) with the threshold set low.
 
 **3. Calibrate the armature voltage channel (VSW_SENSE, section G) once the bus is up.**
 - With the motor off (FET never switched), measure the bus with a multimeter (behind the isolation transformer) and read the ADC. Do it at two bus voltages if you can (variac at about 60 V and at full line): the two points give gain and offset.
 - Store the gain and offset in the settings (same flash scheme as the needle stops, firmware README). Also check the amplifier's zero: with VSW at 0 V (FET held on, no current) the reading should be about 0.
 - The divider is 0.1% (R22-R25) so one gain trim is enough. Check it again after any change of U4, U6 or the divider.
 - Why: at 20 balance-wheel rpm the back-EMF is only about 10 V, so a 1% gain error (1.6 V at 165 V) would be around 15% of it.
-the PWM line held low at reset; the current-sense zero reading at no load; then the overcurrent trip (COMP3) with the threshold set low.
 
 ## Rev 0 pin map corrections to the Gemini design (verified 2026-12-24)
 - Telemetry goes over **LPUART1 on PA2/PA3** (the ST-LINK virtual COM port), not USART2.
