@@ -22,7 +22,9 @@ typedef struct {
 needle_mode_t needle_mode_from_pins(bool up_low, bool down_low);
 
 /* Handle one teach-button press. Returns true if a position was stored; false if the press was ignored.
- * Ignored when: mode is FREE, the index has not been acquired yet, the motor is running, or the pedal is pressed. */
+ * Ignored when: mode is FREE, the index has not been acquired yet, the pedal is pressed, or the machine is busy.
+ * Pass activity_teach_blocked() (app/activity.h) as motor_running: it covers the drive (current, duty, hold-off)
+ * and wheel motion, so hand-turning the wheel also blocks teach until it has been still for a moment. */
 bool needle_teach(needle_cfg_t *cfg, needle_mode_t mode, bool index_acquired,
                   bool motor_running, bool pedal_pressed, int32_t counts_since_index);
 
