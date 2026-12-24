@@ -679,7 +679,7 @@ def section_e(sh):
                "CN10": {9: "GND", 20: "GND"}}
     sigpins = {"CN7": {28: "ISENSE", 30: "PEDAL", 21: "TACH_B"},
                "CN10": {23: "PWM", 17: "TACH_A", 25: "INDEX", 29: "ENABLE", 19: "FAULT_LED",
-                       2: "MODE_UP", 1: "MODE_DOWN", 4: "TEACH"}}
+                       2: "MODE_UP", 1: "MODE_DOWN", 4: "SET"}}
     merged = {"CN7": [(20, 22)], "CN10": []}
     skip = {"CN7": {20, 22}, "CN10": set()}
     for ref in ("CN7", "CN10"):
@@ -712,29 +712,29 @@ def section_e(sh):
 
 
 def section_f(sh):
-    """Needle mode switch (3-position, centre = FREE) and teach button. Placed right of section E on the A2 sheet."""
+    """Needle mode switch (3-position, centre = FREE) and set button. Placed right of section E on the A2 sheet."""
     sh.box(420, 22, 495, 150)
-    sh.note("F. NEEDLE MODE, TEACH", 423, 28, 2.0)
+    sh.note("F. NEEDLE MODE, SET", 423, 28, 2.0)
     fpx = "Connector_JST:JST_XH_B%dB-XH-A_1x0%d_P2.50mm_Vertical"
     # J7: pin 1 UP, pin 2 DOWN, pin 3 common (GND). Centre-off switch: neither closed = FREE.
     sh.place("Connector_Generic:Conn_01x03", "J7", "NEEDLE MODE", fpx % (3, 3), 430.53, 93.98, mirror=True,
              tref=(-3.81, -6.35, "center"), tval=(-3.81, 10.16, "center"))
     q1, q2, q3 = sh.P("J7", 1), sh.P("J7", 2), sh.P("J7", 3)
     sh.note("J7: 1 UP, 2 DOWN, 3 GND. Centre-off switch: centre = FREE.", 423, 36)
-    sh.note("J8: momentary to GND = TEACH.", 423, 40)
+    sh.note("J8: momentary to GND = SET.", 423, 40)
     ex = 459.74
     sh.W(q1, (q1[0] + 2.54, q1[1]), (q1[0] + 2.54, 55.88), (ex, 55.88))
     node_cell(sh, ex, 55.88, "R19", "C17", "MODE_UP")
     sh.W(q2, (q2[0] + 5.08, q2[1]), (q2[0] + 5.08, 81.28), (ex, 81.28))
     node_cell(sh, ex, 81.28, "R20", "C18", "MODE_DOWN")
     sh.pwr([q3, (q3[0] + 3.81, q3[1]), (q3[0] + 3.81, q3[1] + 5.08)], "GND")
-    # J8: momentary teach button to GND
-    sh.place("Connector_Generic:Conn_01x02", "J8", "TEACH button", fpx % (2, 2), 430.53, 124.46, mirror=True,
+    # J8: momentary set button to GND
+    sh.place("Connector_Generic:Conn_01x02", "J8", "SET button", fpx % (2, 2), 430.53, 124.46, mirror=True,
              tref=(-3.81, -6.35, "center"), tval=(-3.81, 7.62, "center"))
     t1, t2 = sh.P("J8", 1), sh.P("J8", 2)
     sh.pwr([t2, (t2[0] + 3.81, t2[1]), (t2[0] + 3.81, t2[1] + 5.08)], "GND")
     sh.W(t1, (ex, t1[1]))
-    node_cell(sh, ex, t1[1], "R21", "C19", "TEACH")
+    node_cell(sh, ex, t1[1], "R21", "C19", "SET")
 
 
 def build(sh):

@@ -29,7 +29,7 @@ bool activity_moving(const activity_t *a, uint32_t now_ms)
     return a->edge_seen && (uint32_t)(now_ms - a->last_edge_ms) < a->still_ms;
 }
 
-bool activity_teach_blocked(const activity_t *a, uint32_t now_ms)
+bool activity_set_blocked(const activity_t *a, uint32_t now_ms)
 {
     return activity_driven(a, now_ms) || activity_moving(a, now_ms);
 }

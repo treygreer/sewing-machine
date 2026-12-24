@@ -31,8 +31,8 @@
 #define PIN_MODE_UP_PIN     8    /* GPIOC */
 #define PIN_MODE_DOWN_PIN   9    /* GPIOC */
 
-/* Teach button (J8, momentary to GND, active low): PC6 (CN10-4) */
-#define PIN_TEACH_PIN       6    /* GPIOC */
+/* Set button (J8, momentary to GND, active low): PC6 (CN10-4) */
+#define PIN_SET_PIN       6    /* GPIOC */
 
 /* Optional: bus voltage PB0 (ADC1_IN15), heatsink NTC PA4 (ADC2_IN17), external break PB12 (TIM1_BKIN) */
 

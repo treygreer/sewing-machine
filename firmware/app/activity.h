@@ -1,7 +1,7 @@
-/* "Is the machine busy?" for the teach button. Teach is accepted only when the machine is quiet:
+/* "Is the machine busy?" for the set button. Set is accepted only when the machine is quiet:
  *   - not driven: pedal up, PWM duty zero, motor current below a threshold (with hysteresis), and a
  *     hold-off after the last activity so the current has decayed and the machine is not mid-release;
- *   - not moving: no tach edge for still_ms. This also blocks teach while the wheel is being hand-turned.
+ *   - not moving: no tach edge for still_ms. This also blocks set while the wheel is being hand-turned.
  * All times are milliseconds from a free-running counter (wrap-safe). */
 #ifndef ACTIVITY_H
 #define ACTIVITY_H
@@ -24,5 +24,5 @@ void activity_edge(activity_t *a, uint32_t now_ms);            /* call on every 
 void activity_update(activity_t *a, uint32_t now_ms, bool pedal_pressed, float duty, float current_a);
 bool activity_driven(const activity_t *a, uint32_t now_ms);     /* drive active, or within the hold-off */
 bool activity_moving(const activity_t *a, uint32_t now_ms);     /* tach edge within still_ms */
-bool activity_teach_blocked(const activity_t *a, uint32_t now_ms);
+bool activity_set_blocked(const activity_t *a, uint32_t now_ms);
 #endif
