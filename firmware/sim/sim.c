@@ -6,13 +6,14 @@
  * ALL MOTOR AND LOAD PARAMETERS BELOW ARE ASSUMPTIONS (a generic 1/3 HP PMDC), not the real wheel.
  * Replace them with measured values (Ra, La, Ke, J) before trusting absolute numbers.
  *
- * Build: gcc -std=c99 -O2 -I app sim/sim.c app/loops.c app/pid.c -lm -o sim.exe
- * Run:   sim.exe [speed_loop_hz] [tach_counts_per_motor_rev] [bus_cap_uF] [load_Nm]
+ * Build: gcc -std=c99 -O2 -I app sim/sim.c app/loops.c app/pid.c app/tach.c -lm -o sim.exe
+ * Run:   sim.exe [speed_loop_hz] [tach_counts_per_motor_rev] [bus_cap_uF] [load_Nm] [estimator 0=window 1=edge-timing] [target_rpm]
  */
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include "loops.h"
+#include "tach.h"
 
 /* ---- Assumed motor and load ---- */
 #define RA        2.0     /* ohm */
@@ -53,6 +54,10 @@ int main(int argc, char **argv)
     double cpr      = argc > 2 ? atof(argv[2]) : 256.0;
     double cap      = (argc > 3 ? atof(argv[3]) : 470.0) * 1e-6;
     double load_nm  = argc > 4 ? atof(argv[4]) : 0.7;
+    int est_mt      = argc > 5 ? atoi(argv[5]) : 0;
+    double target   = argc > 6 ? atof(argv[6]) : 800.0;
+    tach_mt_t tmt; tach_init(&tmt, 1.0f / (float)DT, (float)cpr);
+    double rmin = 1e9, rmax = -1e9;
 
     const double wc_s = 2 * M_PI * 15.0, wc_i = 2 * M_PI * 600.0;
     loop_gains_t g;
@@ -82,7 +87,7 @@ int main(int argc, char **argv)
         t = step * DT;
         if (k == 0) {
             double pedal = t > 0.1 ? 1.0 : 0.0;
-            rpm_cmd = pedal_to_speed_rpm((float)pedal, 800.0f);
+            rpm_cmd = pedal_to_speed_rpm((float)pedal, (float)target);
             /* ADC sample taken mid on-time last period, with 12-bit quantization and noise */
             double v = 1.65 + 0.05 * sample_i + 0.002 * gauss();
             long code = (long)floor(v / 3.3 * 4095.0 + 0.5);
@@ -90,9 +95,13 @@ int main(int argc, char **argv)
             if (code > 4095) code = 4095;
             i_meas = ((double)code * 3.3 / 4095.0 - 1.65) / 0.05;
             if (period % speed_div == 0) {
-                long cnt = (long)floor(theta * cpr / (2 * M_PI));
-                rpm_meas = tach_counts_to_rpm((int32_t)(cnt - cnt_prev), (float)tsp, (float)cpr);
-                cnt_prev = cnt;
+                if (est_mt) {
+                    rpm_meas = tach_update(&tmt, (uint32_t)step);
+                } else {
+                    long cnt = (long)floor(theta * cpr / (2 * M_PI));
+                    rpm_meas = tach_counts_to_rpm((int32_t)(cnt - cnt_prev), (float)tsp, (float)cpr);
+                    cnt_prev = cnt;
+                }
                 i_cmd = speed_loop_step((float)rpm_cmd, (float)rpm_meas, (float)tsp);
             }
             duty = current_loop_step((float)i_cmd, (float)i_meas, (float)TPWM);
@@ -121,13 +130,19 @@ int main(int argc, char **argv)
         if (w < 1.0 && KE * i < tl + 0.0) tl = KE * i;   /* static friction, no reverse */
         w += (KE * i - BVISC * w - tl) / JROT * DT;
         if (w < 0) w = 0;
-        theta += w * DT;
+        {
+            long c0 = (long)floor(theta * cpr / (2 * M_PI));
+            theta += w * DT;
+            long c1 = (long)floor(theta * cpr / (2 * M_PI));
+            for (long c = c0; c < c1; c++) tach_edge(&tmt, (uint32_t)step);
+        }
 
         double rpm = w * 30.0 / M_PI;
         if (rpm > peak_rpm) peak_rpm = rpm;
-        if (t_rise < 0 && rpm >= 720.0) t_rise = t - 0.1;
+        if (t_rise < 0 && rpm >= 0.9 * target) t_rise = t - 0.1;
+        if (t >= 1.2 && t < 1.45) { if (rpm < rmin) rmin = rpm; if (rpm > rmax) rmax = rpm; }
         if (t < 1.0 && i > i_start_pk) i_start_pk = i;
-        if (t > LOAD_STEP_T) { if (rpm < dip_min) dip_min = rpm; if (fabs(rpm - 800.0) > 16.0) t_rec = t - LOAD_STEP_T; }
+        if (t > LOAD_STEP_T) { if (rpm < dip_min) dip_min = rpm; if (fabs(rpm - target) > 0.02 * target) t_rec = t - LOAD_STEP_T; }
 
         win_t *wn[2] = { &ws, &wl };
         for (int j = 0; j < 2; j++) {
@@ -151,8 +166,9 @@ int main(int argc, char **argv)
     printf("Assumed: Ra=%.1f La=%.0f mH Ke=%.2f J=%.3f cap=%.0f uF load=%.2f Nm | speed loop %.0f Hz, tach %.0f counts/motor rev\n",
            RA, LA * 1e3, KE, JROT, cap * 1e6, load_nm, speed_hz, cpr);
     printf("Speed resolution: 1 count per speed-loop interval = %.1f rpm\n", 60.0 / (cpr * tsp));
-    printf("Startup: 90%% of 800 rpm in %.0f ms, overshoot %.1f%%, peak current %.2f A, HW trips %d\n",
-           t_rise * 1e3, (peak_rpm - 800.0) / 8.0, i_start_pk, trips);
+    printf("Estimator: %s | steady speed spread (no load) %.1f rpm p-p of %.0f target\n", est_mt ? "edge timing" : "fixed window count", rmax - rmin, target);
+    printf("Startup: 90%% of target in %.0f ms, overshoot %.1f%%, peak current %.2f A, HW trips %d\n",
+           t_rise * 1e3, (peak_rpm - target) / target * 100.0, i_start_pk, trips);
     win_t *wn[2] = { &ws, &wl }; const char *nm[2] = { "No load", "Loaded" };
     for (int j = 0; j < 2; j++) {
         win_t *a = wn[j];
@@ -164,6 +180,6 @@ int main(int argc, char **argv)
                "          losses: FET cond %.2f W + FET sw %.2f W, diode %.2f W, motor copper %.1f W\n",
                nm[j], iavg, irms, a->ipk, a->rip_sum / a->rip_n, a->vmin, a->vmax, a->vmax - a->vmin, pf, psw, pd, pm);
     }
-    printf("After load step (t>1.5 s): min speed %.0f rpm, last time outside +/-2%% of 800 rpm: %.0f ms after the step\n", dip_min, t_rec < 0 ? 0.0 : t_rec * 1e3);
+    printf("After load step (t>1.5 s): min speed %.0f rpm, last time outside +/-2%% of target: %.0f ms after the step\n", dip_min, t_rec < 0 ? 0.0 : t_rec * 1e3);
     return 0;
 }
