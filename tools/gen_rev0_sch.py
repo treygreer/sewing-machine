@@ -505,7 +505,7 @@ def section_b(sh):
     sh.NC("U3", 6)
     sh.sigpath([sh.P("U3", 7), (sh.P("U3", 7)[0], sh.P("U3", 7)[1] + 7.62)], "ISENSE")
     # freewheel diode and switch
-    sh.place("Device:D", "D1", "C6D10065A SiC 650V 10A", "Package_TO_SOT_THT:TO-220-2_Vertical", sw_x, 124.46, rot=270)
+    sh.place("Device:D", "D1", "STPSC10G065DY SiC 650V 10A", "Package_TO_SOT_THT:TO-220-2_Vertical", sw_x, 124.46, rot=270)
     k, an = sh.P("D1", 1), sh.P("D1", 2)
     sh.pwr([k, (k[0], k[1] - 5.08)], "VBUS")
     sh.W(an, (sw_x, mid))

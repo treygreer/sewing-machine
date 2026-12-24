@@ -45,7 +45,7 @@ The field is fed from a separate bridge off 120 V AC (L1 to neutral, about 106 V
 - **Do not split the Sailrite windings.** Gemini offered splitting the series motor into
   armature and field to use as a 10EE testbed. The conversation moved away from it, so the motor stays a 2-wire series motor.
 - **Power stage:** 120 V AC, fuse, NTC inrush limiter, bridge rectifier, ~165 V DC bus, low-side
-  **IRFB4229PBF** (250 V, 46 A), **C6D10065A** SiC freewheeling diode, 47 k bleeder across the bulk cap.
+  **IRFB4229PBF** (250 V, 46 A), **STPSC10G065DY** (ST, 650 V, 10 A SiC Schottky, TO-220AC; replaces the zero-stock Wolfspeed C6D10065A) freewheeling diode, 47 k bleeder across the bulk cap.
   PWM at 20 kHz, max duty capped at about 65-70% in firmware to avoid overspeeding the universal motor.
 - **Isolation parts:** UCC5350SBDR gate driver + RECOM ROE-0515S 5 V to 15 V brick (originally RB-1215S); TMCS1100A2/A3
   isolated Hall current sensor in series with the motor (sees both on-time and freewheel current).
@@ -219,5 +219,5 @@ an analog SCR phase-angle drive with back-EMF/IR compensation and no tach. The c
 - Order or build Rev 1 (BOM in the conversation, pp. 121-133).
 - Write STM32G474 firmware setup: TIM1 PWM + COMP3 break, ADC1 triggered at PWM midpoint, TIM4 tach and encoder, COMP3/DAC3 (see `hw/rev0/PINMAP.md`).
 - Rev 0 schematic: drawn (see `hw/README.md`). Open choices: bus-cap type and size (about 400 uF equivalent), FET voltage margin (consider 300-400 V parts).
-- Create project symbol/footprint libraries for parts missing from stock KiCad: TMCS1100, UCC5350, DRV5023, IRFB4229, C6D10065A, V150LA20AP, ROE-0515S (footprint).
+- Create project symbol/footprint libraries for parts missing from stock KiCad: TMCS1100, UCC5350, DRV5023, IRFB4229, STPSC10G065DY, V150LA20AP, ROE-0515S (footprint).
 - Count the 10EE spindle-lock teeth; borrow a megger and run the armature tests.
