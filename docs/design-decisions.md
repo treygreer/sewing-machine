@@ -147,7 +147,7 @@ My own engineering judgment, not from the Gemini conversation.
    - It makes **dynamic braking** work: with the field held excited, an armature brake resistor (relay or FET) brakes properly, which a 2-wire series motor cannot do. That is what the planned stop at 220 rpm (about 270 ms, one stitch) may need.
    - It lets the sewing machine rehearse the field-supply and field-loss ideas for the 10EE, whose own design remains separate.
    - Before committing to Rev 0a, measure the natural coast-down at 220 rpm, and open the motor to see whether the field and armature can be separated cleanly.
-   - Rev 0 pin planning: keep a TIM output (for example TIM8_CH1) and an ADC channel free for the field stage.
+   - Rev 0 pin planning (done): PA6 (TIM3_CH1) reserved for field PWM and PA7 (ADC2_IN4 / COMP2_INP) for field current and a field-loss trip; see `hw/rev0/PINMAP.md`.
 2. **Sewing machine, single board spin:** a single **4-layer board with a bare STM32G491RET6 or G474RET6**, replacing the Nucleo.
    The user hand solders well (including 208-pin MQUAD EMCs on PixelFlow rasterizer boards), so the old 30-50 mil rule is relaxed to about **20 mil**.
    Dropping the dev board also removes the connector-longevity concern (see below).
@@ -230,7 +230,7 @@ an analog SCR phase-angle drive with back-EMF/IR compensation and no tach. The c
 
 ## Open questions / next steps
 
-- Measure the actual Sailrite motor winding resistance and confirm its nameplate current (the LS-1 sticker was not photographed).
+- Measure the actual Sailrite motor winding resistance (armature and, if split, field). Nameplate now photographed and confirmed: TS Sewing Motor TM-1150, 2 poles, 110 V, 1.5 A, input 150 W, output 75 W, AC 50/60 Hz, 6600/6000 rpm (50/60 Hz). No manufacturer datasheet found; retailer listings (Sailrite, Solent Sew) give the same figures.
 - Order or build Rev 1 (BOM in the conversation, pp. 121-133).
 - Write STM32G4 firmware setup: TIM1 PWM + COMP3 break, ADC1 triggered at PWM midpoint, TIM4 tach and encoder, COMP3/DAC3 (see `hw/rev0/PINMAP.md`).
 - Rev 0 schematic: drawn (see `hw/README.md`). Open choices: bus-cap type and size (about 400 uF equivalent), FET voltage margin (consider 300-400 V parts).

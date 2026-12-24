@@ -37,6 +37,12 @@ Sources, checked 2026-12-24:
 Power on Morpho: VIN CN7-24 (7-12 V), E5V CN7-6, 3V3 CN7-16, 5V CN7-18, GND CN7-8/19/20/22 and CN10-9/20, AGND CN10-32,
 VREF+ CN10-7, IOREF CN7-12.
 
+## Reserved for the Rev 0a field stage (not used in Rev 0)
+Checked against the G491 datasheet text (the tables extract scrambled, so confirm in CubeMX):
+- **Field PWM:** PA6 (CN10-13), TIM3_CH1 (alternate TIM16_CH1). Use TIM3 so the field chopper is not killed by the TIM1 break that protects the armature; synchronize it to TIM1 through TRGO if needed.
+- **Field current sense:** PA7 (CN10-15), ADC2_IN4 and COMP2_INP, mirroring the armature's PA0 arrangement. COMP2 can feed a field-loss trip into the TIM1 break (BKCMP4E, inverted polarity), so losing field current cuts the armature drive in hardware.
+- Do not use PA6 or PA7 for anything else in Rev 0.
+
 ## Pins to avoid
 - **PA13, PA14** (SWD to ST-LINK), **PB3** (SWO, T_SWO), **PA15** (JTDI; Morpho CN7-17 and shared with PC0/ARD_A5 via solder bridges).
 - **PA5** (LD2 user LED, default on), **PC13** (user button), **PB8** (BOOT0), **PC14/PC15, PF0/PF1** (oscillator pins).

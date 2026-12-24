@@ -706,6 +706,7 @@ def section_e(sh):
     sh.W(("R16", 2), ("D2", 2))
     k = sh.P("D2", 1)
     sh.pwr([k, (k[0] + 5.08, k[1]), (k[0] + 5.08, k[1] + 5.08)], "GND")
+    sh.note("Reserved for Rev 0a field stage: PA6 (CN10-13) field PWM, PA7 (CN10-15) field current.", 351, 216)
     sh.note("Jumpers: JP5 on E5V (5-6),", 351, 220)
     sh.note("JP8 (VREF+) to VDD. Verify.", 351, 224)
     sh.note("Power the 5 V rail before plugging in USB.", 351, 228)
