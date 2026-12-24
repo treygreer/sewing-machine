@@ -1,0 +1,141 @@
+# Motor Controller – Design Decisions
+
+Summarized from the Gemini conversation in
+[gemini-motor-controller-conversation.pdf](gemini-motor-controller-conversation.pdf)
+(138 pp., started 2026-12-01, published 2026-12-24). Gemini wrote most of the technical
+content, so items under "Needs verification" are my own review notes, not settled facts.
+
+## Goal
+
+One microcontroller-based motor-control architecture that scales across three machines:
+
+1. **Sailrite Ultrafeed LS-1** sewing machine – the first prototype. Complaint: poor low-speed control.
+2. **1975 Robert Brent potter's wheel** – gets the same controller once it is solid.
+3. **1956 Monarch 10EE lathe** – long-term target (see "10EE path" below).
+
+## Motors
+
+| Machine | Motor | Rating |
+|---|---|---|
+| Sailrite LS-1 | Series-wound universal, 2-pole (TM-1150) | 110 V, 1.5 A, 150 W in / 75 W out, ~6,000-6,600 RPM |
+| Brent wheel | Permanent-magnet DC | ~100 V, ~3-4 A, 1/3 HP |
+| 10EE | Reliance Type T, frame CT-225, 3 HP, 60-min duty | Armature 230 V / 12 A; shunt field 115 V / 0.97 A; 1150-4000 RPM (field weakening) |
+
+The 10EE motor is stamped "shunt" but also has a light series stabilizing field (S1/S2).
+The lathe's current drive is a Control Techniques Focus 3R (F3R2C, 2 HP, 4-quadrant SCR). It tops out
+at 180 V / 10 A, so the lathe reaches only about half its rated RPM and has no field weakening.
+The field is fed from a separate bridge off 120 V AC (L1 to neutral, about 106 V DC).
+
+## Decisions made
+
+### Architecture
+- **MCU:** STM32G474 on a plug-in **NUCLEO-G474RE**, in female Morpho headers rather than soldered in.
+  Reasons: HRTIM for a future PFC/AFE, hardware BKIN fault shutdown, internal comparators/DACs,
+  hardware quadrature decoding, and no fine-pitch soldering. Keep the ST-LINK attached for USB telemetry and tuning.
+- **Split the boards:** a reusable logic/control section and a swappable power stage, joined by an isolated interface.
+- **Firmware:** cascaded loops (inner current about 20 kHz, speed 200-1000 Hz, outer position stubbed for the 10EE).
+  Build the 10EE-style safety state machine even on the sewing machine.
+- **Isolation:** the power stage is non-isolated and mains-referenced. Isolation sits at the logic boundary
+  (isolated gate driver, isolated Hall current sensor, isolated aux supplies), so the pedal, sensors and debug port stay SELV.
+- **Hardware safety:** hardware overcurrent trip into TIM1 BKIN; 10 k pull-down on the PWM line so the FET is off during reset.
+
+### Sewing machine / wheel board (Rev 1)
+- **Single-quadrant (1Q) chopper only.** No H-bridge, no field channel, no regen. The 10EE-specific
+  parts are deferred. This cut the estimated cost from $158 to $109.
+- **Do not split the Sailrite windings.** Gemini offered splitting the series motor into
+  armature and field to use as a 10EE testbed. The conversation moved away from it, so the motor stays a 2-wire series motor.
+- **Power stage:** 120 V AC, fuse, NTC inrush limiter, bridge rectifier, ~165 V DC bus, low-side
+  **IRFB4229PBF** (250 V, 46 A), **C6D10065A** SiC freewheeling diode, 47 k bleeder across the bulk cap.
+  PWM at 20 kHz, max duty capped at about 65-70% in firmware to avoid overspeeding the universal motor.
+- **Isolation parts:** UCC5350SBDR gate driver + RECOM RB-1215S 12 V to 15 V brick; TMCS1100A2/A3
+  isolated Hall current sensor in series with the motor (sees both on-time and freewheel current).
+- **Overcurrent trip:** STM32 internal comparator (COMP3) + DAC with TIM1 blanking, replacing the earlier
+  LM393 and trimpot. Trip threshold is firmware-set (about 5-6 A Sailrite, 12-15 A Brent) and locked via the comparator LOCK bit before PWM is enabled. Sense on PA0, shared with ADC1.
+- **Layout:** 4 mm isolation moat; only the aux transformer, gate-driver brick, gate driver and current
+  sensor cross it. Tight C2/D1/Q1 switching loop and Kelvin source return.
+- **Assembly:** DIY (0603/0805, SOIC-8 at 50 mil, through-hole power parts). JLCPCB PCBA only makes sense for 2-3+ boards.
+- **Cost:** about $117 for the first version, about $143 after the longevity changes, with spare PCBs left over.
+
+### Speed and position sensing (Sailrite)
+- **Closed-loop speed with a tach.** Sensorless back-EMF does not work on a series motor.
+- **Tach on the black jackshaft pulley (36T), not the balance wheel.** The drivetrain is toothed belts (no slip) and
+  the jackshaft is away from the commutator noise.
+- **Drivetrain:** 10T motor pinion to 36T jackshaft (3.6:1), then jackshaft to balance wheel at **11:1** (user-confirmed).
+  Total **39.6:1**, so about 152 stitches/min at 6,000 RPM (about 167 at 6,600).
+  Correction: the conversation computed 8:1 from 88T / 11T and got 28.8:1 total. The user says the true ratio is 11:1,
+  so the tooth counts used there (88T wheel, 11T pinion) should be re-checked.
+- **Quadrature from day one:** 4 magnets on the jackshaft pulley, two DRV5023AJQLPG Hall switches
+  offset 22.5 degrees, read by TIM4 encoder mode (PB6/PB7). With 11:1, that gives 4 magnets x 4 (quadrature decode) x 11 = about **176 counts per stitch** (about 2 degrees of main-shaft angle), and 44 tach edges per stitch per sensor. The earlier "exact power of two" scaling point no longer applies. This handles the user turning the
+  handwheel backwards by hand.
+- **Index:** a third Hall sensor and one magnet on the balance wheel (PB10) for absolute needle position after power-up.
+- **Needle stop** (needle up, needle down for pivoting, direction change) is done by crawl and coast to a firmware-set angle, with no
+  braking hardware.
+- Epoxy the magnets (not CA glue).
+
+### Foot pedal
+- Reuse the stock SM-032 triac-dimmer pedal. Isolate the slide pot from the triac circuit and wire it as a 3-wire
+  3.3 V pot: 3V3 to the end that reads 0 ohms at full press, GND_ISO to the other end, wiper through a 10 k series resistor to **PA1**.
+- Measured pot: **186 k** end to end, with an intentional open "rest" zone at pedal-up.
+  Keep the 186 k pot to avoid mechanical changes to the pedal.
+- Add a **1 M pull-down** and a 100 nF-1 uF cap at PA1, a long ADC sample time, and a 100-200 Hz poll.
+  The open rest zone then reads 0 V, which is a fail-safe stop.
+- A contactless linear Hall pedal (DRV5055A4) is the long-term alternative. It needs window fault checking in firmware
+  (for example valid range 0.35-2.95 V) so a broken wire cannot command full speed.
+
+### Longevity (40-year goal)
+- Remove all wet electrolytics: film DC-link cap (see the sizing concern below).
+- **Undecided (user is on the fence): 60 Hz transformer vs. potted Mean Well IRM-10-12 for the 12 V logic supply.**
+  Proposed alternative was a Triad FS12-500-C2 + bridge + polymer caps + LM2940-12 linear regulator.
+  - For the transformer: no hidden electrolytics in epoxy, repairable with common parts, high isolation rating (4.2 kVrms).
+  - Against: about 200 g and 41 x 33 mm on the board, about 0.75 W linear-regulator loss needing a heatsink, a larger isolation-moat
+    crossing to lay out, and more parts (about +$10-15). The Mean Well is a certified, UL-listed module, and with the unit unplugged between uses its
+    realistic life is likely 20-30 years.
+  - Middle options: keep the IRM-10-12 and socket it or keep a spare, or defer the choice to a Rev 2 once Rev 1 works.
+- Add a MOV (V150LA20AP) after the fuse.
+- Use gold-plated headers or solder the Nucleo in once tuning is done. Archive the .hex and source.
+
+## 10EE path (deferred)
+
+- **Front end:** a passive 240 V bridge (about 310-340 V DC) plus a **brake chopper and dump resistor** is the recommended
+  starting point. It avoids a grid-tied AFE, keeps peak stress lower on 70-year-old insulation, and the motor only needs 230 V.
+  A boost-PFC chip (UCC28180) or a bidirectional totem-pole AFE stays optional.
+- **Armature stage:** 4-quadrant H-bridge, sized for 12 A continuous and 25-30 A peak.
+- **Field:** a second PWM channel (115 V / 0.97 A, down to about 0.25-0.30 A for 4000 RPM) with a **field-loss interlock** that kills armature PWM if field current falls below about 0.2 A.
+- **Series stabilizing field:** likely bypassed with a fast digital current loop.
+- **Position:** a magnetic Hall sensor pair on the spindle-lock detent ring (about 20 teeth, **count it**) for electronic lead-screw threading stops. Two discrete sensors spaced (k + 1/4) tooth pitch apart give quadrature. Use input-capture (reciprocal period) timing at low speed. Keep the ELSR microswitch as an independent hard stop on BKIN.
+- **Safety:** 2-pole contactor upstream tied to the E-stop; dv/dt output choke and slowed gate edges.
+- **Interim idea:** drive the F3R2C's TB2 analog reference from the STM32 to develop the position and threading logic on the real lathe at low power.
+
+### Motor go/no-go before investing
+1. Visual check of commutator and brushes.
+2. Cold shunt-field resistance, expected about 95-110 ohms.
+3. **Bar-to-bar voltage-drop test** on the armature (1-2 A DC, within about 5% across bar pairs).
+4. **Megger** (borrow from a friend): 500 V on the armature, 250 V on the 115 V field. Above 5 M is acceptable for this age, above 100 M is good. If it reads low, lift the brushes and retest.
+The bar-to-bar and megger tests are the two real showstoppers. None of these has been run yet.
+
+## Brent wheel repair notes (from the start of the conversation)
+
+The wheel was repaired, not replaced. The motor was fine (K224 brushes with plenty of life, clean commutator).
+The problems were the pedal's linear slide pot and its LO/HI trim discs. Fixes were DeoxIT F5 on the carbon track and
+turning the blue LO disc clockwise a few degrees. Belt slip under load was addressed with tensioning and cleaning. The speed control is
+an analog SCR phase-angle drive with back-EMF/IR compensation and no tach. The controller here is the long-term replacement.
+
+## Needs verification (my review, not from the conversation)
+
+- **50 uF film DC-link cap looks too small.** At about 0.9 A average bus current, 120 Hz ripple is roughly
+  I / (2 f C) = 0.9 / (120 x 50 uF), about 150 V. The bus would sag far below the motor's needs each half-cycle, and the Brent at
+  3-4 A is worse. The Gemini claim that the universal motor "doesn't mind" is doubtful. Size it from ripple and peak-current requirements
+  (hundreds of uF) or accept a long-life electrolytic.
+- **Series current sensor placement:** the TMCS1100 sits between motor negative and SW_NODE, so its primary swings with
+  the 20 kHz switch node. Check its isolation and common-mode (CMTI) limits for this location against the datasheet.
+- **Neutral-referenced hot side:** the board's bus is tied to the mains neutral and not isolated from earth. Use an
+  isolation transformer for bring-up, as the conversation advised.
+- Part numbers and prices were generated by the assistant and should be checked against DigiKey/Mouser before ordering.
+- The 10EE "series stabilizing field" and "thyratron-era WiaD" claims come from Gemini and should be confirmed with the motor and the lathe manual.
+
+## Open questions / next steps
+
+- Measure the actual Sailrite motor winding resistance and confirm its nameplate current (the LS-1 sticker was not photographed).
+- Order or build Rev 1 (BOM in the conversation, pp. 121-133).
+- Write STM32G474 firmware setup: TIM1 PWM + BKIN, ADC1 triggered at PWM midpoint, TIM2/TIM4 tach and encoder, COMP3/DAC3.
+- Count the 10EE spindle-lock teeth; borrow a megger and run the armature tests.
