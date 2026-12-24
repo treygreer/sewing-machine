@@ -1,8 +1,11 @@
 # Rev 0 pin map (NUCLEO-G491RE; originally written for the G474RE)
 
 **Board change (2026-12-24):** the target is now the **NUCLEO-G491RE** because the G474RE was unavailable in the US. Everything below was verified for the G474RE.
-Rechecked against the **STM32G491xC/xE datasheet DS13122 Rev 4**: PA8 TIM1_CH1, PA0 COMP3_INP, PB6 TIM4_CH1, PB10 TIM4_CH2/EXTI, PA2/PA3 LPUART1, PC7 GPIO, PB0 ADC1_IN15, PA4 ADC2_IN17, and COMP3 plus DAC3 exist (four comparators, four DAC channels).
-**Still TO VERIFY for the G491RE:** PB7 TIM4_CH2, PA1 ADC1_IN2, PB12 TIM1_BKIN, the TIM1 break-input routing (RM0440 covers the whole family, but recheck the BKCMP row for COMP3), and the Nucleo-64 board's Morpho pin and jumper defaults (the UM2505 on file is the G474RE copy).
+Rechecked against the **STM32G491xC/xE datasheet DS13122 Rev 4** (in `docs/datasheets/`): PA8 TIM1_CH1, PA0 COMP3_INP, PA1 ADC12_IN2, PB6 TIM4_CH1, PB7 TIM4_CH2 (and COMP3_OUT, which stays disabled), PB10 EXTI, PA2/PA3 LPUART1, PC7 GPIO, PB0 ADC1_IN15, PA4 ADC2_IN17, PB12 TIM1_BKIN, and COMP3 plus DAC3 exist (four comparators, four DAC channels).
+The datasheet's pin and alternate-function tables extract with scrambled row alignment, so PB7, PB12 and the ADC-input entries were read from the stacked text and are consistent with the family's standard assignments; confirm with CubeMX when the board arrives.
+**TIM1 break routing:** RM0440 (all-G4 table of timer break inputs) maps comp3_out to **tim_brk_cmp6** for TIM1, so BKCMP6E is still correct on the G491. Table is family-wide.
+**Board:** ST's UM2505 (already in `docs/datasheets/NUCLEO-G474RE_UM2505.pdf`) covers the whole MB1367 family: NUCLEO-G431RB, G474RE and G491RE (STM32G491RET6, 512 KB flash, 96 KB SRAM). The Morpho tables, JP5 (E5V on 5-6) and JP8 notes apply to the G491RE too, so no change to the power or jumper notes.
+**Differences to remember:** the G491RE has no HRTIM and no TIM20, neither of which this design uses.
 
 Sources, checked 2026-12-24:
 - **MCU alternate functions:** KiCad 10.0.6 symbol `STM32G474R_B-C-E_Tx` (pin alternates, ST-derived data).
