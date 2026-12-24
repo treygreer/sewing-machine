@@ -1,5 +1,9 @@
 # Rev 0 pin map (NUCLEO-G491RE; originally written for the G474RE)
 
+**Board change (2026-12-24):** the target is now the **NUCLEO-G491RE** because the G474RE was unavailable in the US. Everything below was verified for the G474RE.
+Rechecked against the **STM32G491xC/xE datasheet DS13122 Rev 4**: PA8 TIM1_CH1, PA0 COMP3_INP, PB6 TIM4_CH1, PB10 TIM4_CH2/EXTI, PA2/PA3 LPUART1, PC7 GPIO, PB0 ADC1_IN15, PA4 ADC2_IN17, and COMP3 plus DAC3 exist (four comparators, four DAC channels).
+**Still TO VERIFY for the G491RE:** PB7 TIM4_CH2, PA1 ADC1_IN2, PB12 TIM1_BKIN, the TIM1 break-input routing (RM0440 covers the whole family, but recheck the BKCMP row for COMP3), and the Nucleo-64 board's Morpho pin and jumper defaults (the UM2505 on file is the G474RE copy).
+
 Sources, checked 2026-12-24:
 - **MCU alternate functions:** KiCad 10.0.6 symbol `STM32G474R_B-C-E_Tx` (pin alternates, ST-derived data).
 - **Morpho pin numbers, solder bridges, jumpers:** ST **UM2505 Rev 7**, Table 16 (Morpho), Table 17 (I/O assignment), Tables 4 and 12.
