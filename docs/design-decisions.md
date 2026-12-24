@@ -113,6 +113,20 @@ joints; obsolescence of the Nucleo, gate driver and current sensor; consumables 
 **Priority by value per dollar:** (1) spares and archive; (2) surge/ESD protection and derated switches; (3) conformal coating and good connectors;
 (4) bus-cap decision; (5) aux supply approach.
 
+#### Conformal coating notes
+
+A thin (about 25-75 um) insulating film over the assembled board; it protects against moisture, conductive dust, lint and salt, not liquids or mechanical damage.
+My own engineering judgment, not from the Gemini conversation.
+
+- **Need:** sewing machine probably not critical (cheap insurance against lint/humidity); potter's wheel worth doing (conductive clay dust) plus an enclosure; lathe sensible (oil mist, swarf) plus an enclosure.
+- **Type:** acrylic (e.g. MG Chemicals 419D) is the default for a repairable board: easy to apply, solvent-strippable, with a UV tracer to check coverage under a blacklight.
+  Urethane is tougher but harder to rework; silicone is flexible but can contaminate surfaces and is hard to recoat; epoxy/parylene is effectively permanent, so avoid.
+- **Application:** clean flux residue first (IPA or flux remover) and bake out moisture; mask connectors, Nucleo headers, test points, trimpots and heatsink contact surfaces;
+  apply 2-3 thin coats from several angles, no pooling; cure per the datasheet.
+- **Cautions:** do not count on coating for creepage/clearance (the 4 mm moat must pass on its own); keep it off hot parts (FET, diode, heatsink area); keep it off Hall sensors and pedal connector contacts.
+- **Scope:** coat the cold side only at first; the hot side has the most heat and rework, so leave it uncoated or coat it carefully once the board is proven.
+- **Plan for Rev 1:** leave it uncoated until debugged, then coat the cold-side logic area and exposed traces with acrylic, and record the masked/keep-out zones in the repair guide.
+
 ## 10EE path (deferred)
 
 - **Front end:** a passive 240 V bridge (about 310-340 V DC) plus a **brake chopper and dump resistor** is the recommended
