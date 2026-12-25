@@ -242,20 +242,19 @@ the PWM line held low at reset; the current-sense zero reading at no load; then 
 Scope: sewing machine only. The wheel and lathe get their own packaging later.
 - **Aluminum box** with the hot parts (Q1, D1, BR1) bolted to a wall as described under "Enclosure and heat removal".
 - **Mains:** IEC inlet module (switch + fuse) on the box; J1 on the board is wired to it.
-- **Two connectors, both on the machine side:**
-  1. **Motor** (J2: M+ / M-, up to about 165 V DC). Locking, shrouded, rated well above 165 V, keyed differently from the detector connector.
-  2. **Detectors** (3.3 V, GND, tach A, tach B, needle index = 5 pins). Cold side, finger-safe.
+- **Motor connector only (existing 4-pin plug and socket, kept; updated 2026-12-25).** The pedal cord is cut and its stock plug goes on a new motor cord (J2: M+ / M-, up to about 165 V DC).
+- **Detectors: no plug-and-socket connector (no M12/M8).** The shielded sensor cable (3.3 V, GND, tach A, tach B, needle index = 5 conductors plus shield) is hard-wired: it goes through a cable gland with strain relief at the box end, and at the machine end through a gland into a slot and ends on terminal blocks (or another removable scheme) so the machine-side wiring can still be disconnected. Saves roughly $30-40 of connectors (unpriced estimate).
 - **Pedal: no connector.** The pedal cable goes through a cable gland with a clamp and is wired to the board terminals inside the box.
 - **Switches and LEDs on the box:** needle-mode switch, SET button, FAULT LED and status LED (windows or panel LEDs). Power switch is part of the inlet module.
 - **USB** (Nucleo ST-LINK) is for programming and telemetry only; use a short service opening or panel-mount extension, not required in normal use.
 - Internals: board on stand-offs with the Nucleo end toward the switch/LED panel; 8 mm hot/cold creepage; cable clamps on the pedal cable.
-- Board connectors for the box: J3 pedal (hard-wired), J5 enable, J7 needle mode, J8 SET, J9 panel LEDs (FAULT on PC7, STATUS on PA12; series resistors R16, R31 on the board); J4 detectors and J2 motor go to the machine.
+- Board connectors for the box: J3 pedal (hard-wired), J5 enable, J7 needle mode, J8 SET, J9 panel LEDs (FAULT on PC7, STATUS on PA12; series resistors R16, R31 on the board); J4 detectors (hard-wired cable) and J2 motor (existing plug) go to the machine.
 - **Separate cords for motor and detectors** (noise: 165 V chopped at 20 kHz would couple onto the tach/index lines; safety: hot vs cold side and 8 mm creepage; keying: the motor plug must not fit the sensor socket).
   - **Motor cord:** M+, M-, and earth to the motor frame. Cable rated at least 300 V, kept short. Shield optional; if used, ground it at the box end only.
-  - **Detector cord:** 3.3 V, GND, tach A, tach B, index (5 conductors). Shielded; twist tach A and B with the ground. Shield to GND at the box end only (no ground loop).
+  - **Detector cord:** 3.3 V, GND, tach A, tach B, index (5 conductors). Shielded; twist tach A and B with the ground. Shield to GND at the box end only (no ground loop). Use flexible multistrand cable, with strain relief at both ends and a small service loop at the machine end.
   - **Routing:** keep the two cords apart by at least a few centimetres where possible; cross at right angles where they must meet.
-  - **Plugs:** for now the motor cord may reuse the stock 4-pin plug cut from the old pedal cord (pins GND, M+, M-, NC per the user's inspection of the machine socket: green, black and white wires visible going to it, fourth pin unconnected; the pin-to-wire mapping is not recorded, so copy the stock pedal plug's color order. The green wire may go to the earth screw beside the socket rather than a pin. The plug is not locking and was not designed for 165 V DC, so treat it as temporary). Later: a locking, shrouded motor connector and a different family (M8/M12 sealed) for the sensors. No part number for the stock plug was found online.
-- Open: connector part numbers for the two machine connectors; whether to reuse the Sailrite 4-pin socket (pin functions not yet measured); confirm PA12 in CubeMX; J3 is a JST XH header (a screw terminal may suit the pedal cable better).
+  - **Plugs:** for now the motor cord may reuse the stock 4-pin plug cut from the old pedal cord (pins GND, M+, M-, NC per the user's inspection of the machine socket: green, black and white wires visible going to it, fourth pin unconnected; the pin-to-wire mapping is not recorded, so copy the stock pedal plug's color order. The green wire may go to the earth screw beside the socket rather than a pin. The plug is not locking and was not designed for 165 V DC, so treat it as temporary). Later: a locking, shrouded motor connector. No part number for the stock plug was found online.
+- Open: whether to reuse the Sailrite 4-pin socket (pin-to-wire mapping not recorded); machine-end terminal block type for the sensor cable; cable gland and slot detail; confirm PA12 in CubeMX; J3 is a JST XH header (a screw terminal may suit the pedal cable better).
 
 ## Rev 0 pin map corrections to the Gemini design (verified 2026-12-24)
 - Telemetry goes over **LPUART1 on PA2/PA3** (the ST-LINK virtual COM port), not USART2.
