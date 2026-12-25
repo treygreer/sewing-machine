@@ -209,6 +209,11 @@ the PWM line held low at reset; the current-sense zero reading at no load; then 
 - The divider is 0.1% (R22-R25) so one gain trim is enough. Check it again after any change of U4, U6 or the divider.
 - Why: at 20 balance-wheel rpm the back-EMF is only about 10 V, so a 1% gain error (1.6 V at 165 V) would be around 15% of it.
 
+**4. Baseline with the stock triac control before swapping it out.**
+- With the machine still on its original triac control at full pedal, measure the balance-wheel rpm (index pulses or a stopwatch on stitches) at nominal line, and note the line voltage. Do the same under a typical sewing load and at the slowest controllable speed.
+- Compare against the new controller at the same pedal positions: top speed, speed sag under load, and the slowest steady speed. The sim says top speed should be within a few percent of the triac with 470 uF; this measures it for real.
+- Also record the stock motor's behavior (no-load rpm and current) so the sim motor values (Ra, La, Ke, J) can be replaced with measured ones.
+
 ## Rev 0 pin map corrections to the Gemini design (verified 2026-12-24)
 - Telemetry goes over **LPUART1 on PA2/PA3** (the ST-LINK virtual COM port), not USART2.
 - The PA15/TIM2 tach input was dropped. PA15 is JTDI and shares Morpho solder bridges. Tach is PB6/PB7 (TIM4) with index on PB10.
