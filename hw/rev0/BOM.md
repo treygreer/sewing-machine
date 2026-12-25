@@ -21,15 +21,15 @@ Generated from the schematic (`hw/rev0/sewing-rev0.kicad_sch`) on 2026-12-24 and
 | C2 | 1 | 2u2 450V film | Box film P15 | B32672P4225K000 | DigiKey 495-4717-ND | — | — | Suggested, not checked | 2.2 uF, 450 V DC, 15 mm pitch, 10%. Alternate Panasonic ECW-FE2W225J (5%). Stock and price not checked. Place next to Q1 and D1 |
 | C3,C4,C6,C8,C10,C14 | 6 | 100n | 0805 | — | DigiKey  | — | — | Suggested, not checked | X7R 16 V or higher, generic |
 | C5 | 1 | 1u | 0805 | — | DigiKey  | — | — | Suggested, not checked | X7R 25 V or higher (gate driver VCC2 supply) |
-| C7 | 1 | 100u 10V | Radial D6.3 P2.5 | — | DigiKey  | — | — | TBD (spec only) | Prefer polymer or long-life 105 C; 10 V rating, 6.3 V working on the 5 V rail |
+| C7 | 1 | 100u 10V | Radial D6.3 P2.5 | EEU-FR1A101 | DigiKey  | — | — | Suggested, not checked | 5000 h at 105 C; 2 mm spacing (EEU-FR1A101B is 5 mm); check against the footprint. Nichicon UVR1A101MED not found |
 | C11,C12,C13 | 3 | 1n | 0805 | — | DigiKey  | — | — | Suggested, not checked | C0G or X7R, generic |
-| C15 | 1 | 4n7 Y2 250VAC | Disc D7 P5 | — | DigiKey  | — | — | TBD (spec only) | Safety-rated Y2 only (GND to PE network) |
+| C15 | 1 | 4n7 Y2 250VAC | Disc D7 P5 | DE2E3SA472MN3AT02F | DigiKey  | — | Search listing: ~14,000 | Suggested, not checked | Safety-rated Y2 only (GND to PE network). Check lead spacing against the footprint |
 | C16 | 1 | 4u7 (input) | 0805 | — | DigiKey  | — | — | Suggested, not checked | X5R/X7R 10 V or higher, on the 5 V input of PS2 |
 | CN7,CN10 | 2 | Nucleo CN7 / CN10 | 2x19 socket 2.54 mm | — | DigiKey  | — | — | Suggested, not checked | 2x19 female header, 2.54 mm. Check board header height |
 | D2 | 1 | FAULT (red) | 0805 | — | DigiKey  | — | — | Suggested, not checked | Red 0805 LED, generic |
 | F1 | 1 | T2A 250V slow-blow | 5x20 fuseholder | — | DigiKey  | — | — | Suggested, not checked | 5x20 mm T2A 250 V fuse; holder per footprint Schurter 0031.8201 |
-| J1 | 1 | AC IN: L / N / PE | Phoenix MKDS 1,5/3-5,08 | MKDS 1,5/3-5,08 | DigiKey  | — | — | Suggested, not checked | 3-position, 5.08 mm |
-| J2 | 1 | MOTOR M+ / M- | Phoenix MKDS 1,5/2-5,08 | MKDS 1,5/2-5,08 | DigiKey  | — | — | Suggested, not checked | 2-position, 5.08 mm; check the current and creepage rating |
+| J1 | 1 | AC IN: L / N / PE | Phoenix MKDS 1,5/3-5,08 | 1715734 | DigiKey  | — | — | Suggested, not checked | MKDS 1,5/3-5,08, 3-position, 5.08 mm; order number from Phoenix, DigiKey number not found |
+| J2 | 1 | MOTOR M+ / M- | Phoenix MKDS 1,5/2-5,08 | (order number not found) | DigiKey  | — | — | Suggested, not checked | MKDS 1,5/2-5,08, 2-position, 5.08 mm; find the Phoenix order number; check the current and creepage rating |
 | J3 | 1 | PEDAL | JST XH 3-pin | B3B-XH-A | DigiKey  | — | — | Suggested, not checked | Plus mating XHP-3 housing and SXH-001T-P0.6 contacts |
 | J4 | 1 | TACH | JST XH 5-pin | B5B-XH-A | DigiKey  | — | — | Suggested, not checked | Plus mating XHP-5 housing and contacts |
 | J5 | 1 | ENABLE switch | JST XH 2-pin | B2B-XH-A | DigiKey  | — | — | Suggested, not checked | Plus mating XHP-2 housing and contacts |
@@ -60,14 +60,14 @@ Generated from the schematic (`hw/rev0/sewing-rev0.kicad_sch`) on 2026-12-24 and
 | R30 | 1 | 100R | 0805 | — | DigiKey  | — | — | Suggested, not checked | ADC input filter |
 | C20 | 1 | 22p | 0805 | — | DigiKey  | — | — | Suggested, not checked | C0G, divider bottom |
 | C21,C22,C24,C25 | 4 | 100n | 0805 | — | DigiKey  | — | — | Suggested, not checked | Decoupling for U4 both sides, U5 output, U6 |
-| C23 | 1 | 330n | 0805 | — | DigiKey  | — | — | Suggested, not checked | U5 input, 25 V or higher |
+| C23 | 1 | 330n | 0805 | GRM21BR71E334KA01L | DigiKey  | — | Search listing: ~66,000 | Suggested, not checked | U5 input, 25 V or higher. Samsung CL21B334KAFNNNE is obsolete; Murata part is NRND. Alternate Kyocera KGM21AR71E334KU |
 | C26 | 1 | 1n | 0805 | — | DigiKey  | — | — | Suggested, not checked | ADC input filter |
 | R18 | 1 | 2k2 min load | 1206 | — | DigiKey  | — | — | Suggested, not checked | Keeps the ROE-0515S above its 10% load minimum |
 | RT1 | 1 | NTC 5R 5A | Disc 15 mm P7.5 | B57237S0509M000 | DigiKey 495-2100-ND | — | — | Suggested, not checked | 5 ohm at 25 C, 5 A steady, 15 mm disc, 7.5 mm pitch, 20%. Datasheet-verified: Imax 5.0 A, Rmin 0.125 ohm, max switchable C 2800 uF at 110 V AC (about 50 J, vs about 8 J needed for 470 uF). Order code ends 00 = bulk. Alternates: Eaton ICL500D13MIC, Cantherm MF72-005D13. Footprint is a disc placeholder. Stock and price not checked |
-| RV1 | 1 | S14K150 MOV | Disc D12 | S14K150 | DigiKey  | — | — | Suggested, not checked | 150 VAC varistor, 14 mm |
+| RV1 | 1 | MOV 150 VAC 14 mm | Disc D15.5 | MOV-14D241K | DigiKey  | $0.33 | Search listing: ~16,500 | Suggested, not checked | 150 VAC max, 240 V varistor, 4.5 kA. Replaces S14K150 (not on DigiKey). Alternate Panasonic ERZ-V14D241. Do NOT use Yageo 151KD14 (95 VAC). Check clamp voltage against the 400 V bus cap; footprint D15.5 mm body, W5.4 mm is an estimate |
 | (off-board) | 3 | DRV5023AJ Hall switch TO-92 | 2 quadrature tach + 1 index | DRV5023AJQLPG | DigiKey  | $1.01 | Search listing: ~140-250 in stock | Suggested, not checked | Unipolar: all magnets same pole facing the sensor; order 6 for spares; not on the PCB |
 
-**Priced subtotal (verified parts only, qty 1 each):** $49.46. Passives, connectors, bridge, fuse, MOV, NTC, bus capacitor and Hall switch are not priced yet.
+**Priced subtotal (verified parts only, qty 1 each):** $49.79. Passives, connectors, bridge, fuse, MOV, NTC, bus capacitor and Hall switch are not priced yet.
 
 **Spares to add:** ROE-0515S, IRM-10-5, SIHP15N50E-GE3, UCC5350SBDR, STPSC10G065DY.
 

@@ -446,7 +446,7 @@ def section_a(sh):
     sh.place("Device:Thermistor_NTC", "RT1", "NTC 5R 5A", "Capacitor_THT:C_Disc_D14.5mm_W5.0mm_P7.50mm",
              104.14, l[1], rot=90)
     jx = 83.82
-    sh.place("Device:Varistor", "RV1", "S14K150 MOV", "Varistor:RV_Disc_D12mm_W4.2mm_P7.5mm", jx, l[1] + 12.7,
+    sh.place("Device:Varistor", "RV1", "MOV-14D241K", "Varistor:RV_Disc_D15.5mm_W5.4mm_P7.5mm", jx, l[1] + 12.7,
              extra={"Note": "Pair with a thermal fuse (longevity plan)"})
     sh.place("Device:D_Bridge_+-AA", "BR1", "GBU8J 600V 8A", "Diode_THT:Diode_Bridge_Vishay_GBU", 142.24, l[1] + 12.7,
              tref=(-12.7, -8.89, "center"), tval=(-12.7, -6.35, "center"))
