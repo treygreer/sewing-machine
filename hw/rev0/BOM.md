@@ -38,7 +38,7 @@ Generated from the schematic (`hw/rev0/sewing-rev0.kicad_sch`) on 2026-12-24 and
 | J8 | 1 | SET button | JST XH 2-pin | B2B-XH-A | DigiKey  | — | — | Suggested, not checked | Momentary normally-open button via XHP-2 housing |
 | R19,R20,R21 | 3 | 10k pullup | 0805 | — | DigiKey  | — | — | Suggested, not checked | Pull-ups on MODE_UP, MODE_DOWN, SET |
 | C17,C18,C19 | 3 | 100n | 0805 | — | DigiKey  | — | — | Suggested, not checked | Debounce/noise caps on MODE_UP, MODE_DOWN, SET |
-| R1 | 1 | 47k 1W bleeder | Axial DIN0309 | — | DigiKey  | — | — | Suggested, not checked | 1 W, 250 V-rated metal film |
+| R1 | 1 | 47k 2W bleeder | Axial 9 x 4.5 mm | FMP200JR-52-47K | DigiKey  | — | — | Suggested, not checked | 2 W flame-proof metal film; about 0.75 W at high line, so 2 W not 1 W |
 | R2 | 1 | 10R turn-on | 0805 | — | DigiKey  | — | — | Suggested, not checked | Tune with a scope at bring-up |
 | R3 | 1 | 4R7 turn-off | 0805 | — | DigiKey  | — | — | Suggested, not checked | Tune with a scope at bring-up |
 | R4 | 1 | 10k gate pulldown | 0805 | — | DigiKey  | — | — | Suggested, not checked | Tune/confirm with a scope at bring-up |
@@ -65,9 +65,9 @@ Generated from the schematic (`hw/rev0/sewing-rev0.kicad_sch`) on 2026-12-24 and
 | R18 | 1 | 2k2 min load | 1206 | — | DigiKey  | — | — | Suggested, not checked | Keeps the ROE-0515S above its 10% load minimum |
 | RT1 | 1 | NTC 5R 5A | Disc 15 mm P7.5 | B57237S0509M000 | DigiKey 495-2100-ND | — | — | Suggested, not checked | 5 ohm at 25 C, 5 A steady, 15 mm disc, 7.5 mm pitch, 20%. Needs about 7 J for 470 uF at 170 V peak: check the datasheet maximum energy. Alternates: Eaton ICL500D13MIC, Cantherm MF72-005D13. Footprint is a disc placeholder. Stock and price not checked |
 | RV1 | 1 | S14K150 MOV | Disc D12 | S14K150 | DigiKey  | — | — | Suggested, not checked | 150 VAC varistor, 14 mm |
-| (off-board) | 1 | DRV5023 Hall switch | tach sensor | DRV5023 | DigiKey  | — | Plenty | Suggested, not checked | Choose a package and variant; not on the PCB |
+| (off-board) | 3 | DRV5023AJ Hall switch TO-92 | 2 quadrature tach + 1 index | DRV5023AJQLPG | DigiKey  | $1.01 | Search listing: ~140-250 in stock | Suggested, not checked | Unipolar: all magnets same pole facing the sensor; order 6 for spares; not on the PCB |
 
-**Priced subtotal (verified parts only, qty 1 each):** $46.43. Passives, connectors, bridge, fuse, MOV, NTC, bus capacitor and Hall switch are not priced yet.
+**Priced subtotal (verified parts only, qty 1 each):** $49.46. Passives, connectors, bridge, fuse, MOV, NTC, bus capacitor and Hall switch are not priced yet.
 
 **Spares to add:** ROE-0515S, IRM-10-5, SIHP15N50E-GE3, UCC5350SBDR, STPSC10G065DY.
 

@@ -31,7 +31,7 @@ rows=[
 ("J8",1,"SET button","JST XH 2-pin","JST","B2B-XH-A","DigiKey","",None,"",S,"Momentary normally-open button via XHP-2 housing"),
 ("R19,R20,R21",3,"10k pullup","0805","Any","","DigiKey","",None,"",S,"Pull-ups on MODE_UP, MODE_DOWN, SET"),
 ("C17,C18,C19",3,"100n","0805","Any","","DigiKey","",None,"",S,"Debounce/noise caps on MODE_UP, MODE_DOWN, SET"),
-("R1",1,"47k 1W bleeder","Axial DIN0309","Any","","DigiKey","",None,"",S,"1 W, 250 V-rated metal film"),
+("R1",1,"47k 2W bleeder","Axial 9 x 4.5 mm","Yageo","FMP200JR-52-47K","DigiKey","",None,"",S,"2 W flame-proof metal film; about 0.75 W at high line, so 2 W not 1 W"),
 ("R2",1,"10R turn-on","0805","Any","","DigiKey","",None,"",S,"Tune with a scope at bring-up"),
 ("R3",1,"4R7 turn-off","0805","Any","","DigiKey","",None,"",S,"Tune with a scope at bring-up"),
 ("R4",1,"10k gate pulldown","0805","Any","","DigiKey","",None,"",S,"Tune/confirm with a scope at bring-up"),
@@ -58,7 +58,7 @@ rows=[
 ("R18",1,"2k2 min load","1206","Any","","DigiKey","",None,"",S,"Keeps the ROE-0515S above its 10% load minimum"),
 ("RT1",1,"NTC 5R 5A","Disc 15 mm P7.5","TDK","B57237S0509M000","DigiKey","495-2100-ND",None,"",S,"5 ohm at 25 C, 5 A steady, 15 mm disc, 7.5 mm pitch, 20%. Needs about 7 J for 470 uF at 170 V peak: check the datasheet maximum energy. Alternates: Eaton ICL500D13MIC, Cantherm MF72-005D13. Footprint is a disc placeholder. Stock and price not checked"),
 ("RV1",1,"S14K150 MOV","Disc D12","TDK / EPCOS","S14K150","DigiKey","",None,"",S,"150 VAC varistor, 14 mm"),
-("(off-board)",1,"DRV5023 Hall switch","tach sensor","Texas Instruments","DRV5023","DigiKey","",None,"Plenty",S,"Choose a package and variant; not on the PCB"),
+("(off-board)",3,"DRV5023AJ Hall switch TO-92","2 quadrature tach + 1 index","Texas Instruments","DRV5023AJQLPG","DigiKey","",1.01,"Search listing: ~140-250 in stock",S,"Unipolar: all magnets same pole facing the sensor; order 6 for spares; not on the PCB"),
 ]
 hdr=["Ref","Qty","Value","Footprint","Manufacturer","MPN","Source","Source part no.","Unit price USD @1","Stock","Status","Notes"]
 with open("hw/rev0/BOM.csv","w",newline="",encoding="utf-8") as f:

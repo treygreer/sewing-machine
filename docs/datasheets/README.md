@@ -3,3 +3,20 @@
 Vendor PDFs used for this design. One large file is not committed:
 
 - **STM32G4_RM0440_reference-manual.pdf** (39 MB): ST RM0440, STM32G4 series reference manual. Download from ST's website and save here under that name.
+
+| File | Part(s) | Notes |
+|---|---|---|
+| STM32G491xx_datasheet.pdf, STM32G474xx_datasheet.pdf | MCU | G491RE is the target |
+| NUCLEO-G474RE_UM2505.pdf | Nucleo-64 board | covers the G491RE board's pin layout |
+| UCC5350_gate-driver.pdf | U1 gate driver | |
+| TMCS1100_current-sensor.pdf | U3 current sensor | A2 = 100 mV/A |
+| AMC1311_isolated-amplifier.pdf | U4 armature voltage amp | |
+| MeanWell_IRM-10_acdc.pdf, RECOM_ROE-0515S_dcdc.pdf | PS1, PS2 | |
+| Vishay_SIHP15N50E_mosfet.pdf | Q1 | |
+| DRV5023_hall-switch_off-board.pdf | tach/index Hall sensors | unipolar switch |
+| TDK_B57237_inrush-ntc.pdf | RT1 B57237S0509M000 | series sheet; max capacitance table covers 470 uF at 110 V AC; check the Imax row for the 5 ohm part |
+| TDK_B32672_film-capacitor.pdf | C2 B32672P4225K000 | B32671Z..B32676Z series sheet (2018) |
+| Rubycon_HXG_bus-capacitor.pdf | C1 400HXG470MEFCSN35X40 | ripple current table |
+| Yageo_FMP_bleeder-resistor.pdf | R1 FMP200JR-52-47K | copy from a distributor mirror, 2020 revision |
+| ST_L78L_3v3-regulator.pdf | U5 L78L33 | |
+| Microchip_MCP6001_op-amp.pdf | U6 MCP6001 | |
