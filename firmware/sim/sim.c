@@ -45,6 +45,9 @@
 #define TRTF      100e-9  /* assumed FET rise+fall time for switching loss */
 #define I_TRIP    9.0     /* cycle-by-cycle hardware trip, amps */
 
+#ifndef DUTY_MAX
+#define DUTY_MAX  0.80    /* leaves 10 us of off-time per 50 us period for the VBUS sample */
+#endif
 #define DT        1e-7
 #define PERIOD    500     /* steps per 20 kHz PWM period */
 #define TPWM      (PERIOD * DT)
@@ -81,7 +84,7 @@ int main(int argc, char **argv)
     g.current_kp = (float)(wc_i * LA / 165.0);
     g.current_ki = g.current_kp * (float)(RA / LA);
     g.current_max_a = 6.0f;
-    g.duty_max = 0.65f;
+    g.duty_max = (float)DUTY_MAX;
     loops_init(&g);
 
     int speed_div = (int)(20000.0 / speed_hz + 0.5);
@@ -120,8 +123,8 @@ int main(int argc, char **argv)
                 i_cmd = speed_loop_step((float)rpm_cmd, (float)rpm_meas, (float)tsp);
             }
             duty = current_loop_step((float)i_cmd, (float)i_meas, (float)TPWM);
-            if (ff) { duty *= 165.0 / vbus; if (duty > 0.65) duty = 0.65; }   /* bus feedforward: loop output is a fraction of 165 V */
-            if (t >= 2.7) { per_n++; if (duty >= 0.649) sat_n++; }
+            if (ff) { duty *= 165.0 / vbus; if (duty > DUTY_MAX) duty = DUTY_MAX; }   /* bus feedforward: loop output is a fraction of 165 V */
+            if (t >= 2.7) { per_n++; if (duty >= DUTY_MAX - 0.001) sat_n++; }
             if (rpm_cmd == 0.0) { loops_reset(); duty = 0; i_cmd = 0; }
             period++;
         }

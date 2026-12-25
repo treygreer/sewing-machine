@@ -32,5 +32,5 @@ The G491 has no EEPROM, so the needle stop positions live in flash. Not written 
 ## Design anchors (from the design doc and pin map)
 - PWM 20 kHz on TIM1_CH1 (PA8). At 170 MHz, edge-aligned, ARR = 8499.
 - Hardware overcurrent trip: COMP3 (PA0 input, DAC3_CH1 threshold, TIM1_OC5 blanking) into the TIM1 break input (BKCMP6E). It must stay independent of firmware.
-- Max duty capped at about 65-70% in firmware (universal-motor overspeed protection on the sewing machine).
+- Max duty about 80% (set by the minimum off-time needed for the VBUS sample, not by overspeed). Overspeed protection: a speed limit plus a cross-check of tach against the back-EMF estimate, and the hardware overcurrent trip.
 - Power-up order on E5V: power the board first, then plug in USB.

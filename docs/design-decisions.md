@@ -46,7 +46,7 @@ The field is fed from a separate bridge off 120 V AC (L1 to neutral, about 106 V
   armature and field to use as a 10EE testbed. Rev 0 keeps the motor as a 2-wire series motor. Splitting is now a candidate for **Rev 0a** (see the staged plan).
 - **Power stage:** 120 V AC, fuse, NTC inrush limiter, bridge rectifier, ~165 V DC bus, low-side
   **SIHP15N50E-GE3** (Vishay, 500 V, 14.5 A, 0.28 ohm, Vgs max 30 V; replaces the 250 V IRFB4229PBF for margin), **STPSC10G065DY** (ST, 650 V, 10 A SiC Schottky, TO-220AC; replaces the zero-stock Wolfspeed C6D10065A) freewheeling diode, 47 k bleeder across the bulk cap.
-  PWM at 20 kHz, max duty capped at about 65-70% in firmware to avoid overspeeding the universal motor.
+  PWM at 20 kHz, max duty about 80% in firmware (revised from 65-70%: the cap is set by the off-time needed to sample VBUS; overspeed is handled by a speed limit and a tach vs back-EMF cross-check).
 - **Isolation parts:** UCC5350SBDR gate driver + RECOM ROE-0515S 5 V to 15 V brick (originally RB-1215S); TMCS1100A2/A3
   isolated Hall current sensor in series with the motor (sees both on-time and freewheel current).
 - **Overcurrent trip:** STM32 internal comparator (COMP3) + DAC with TIM1 blanking, replacing the earlier
