@@ -9,7 +9,7 @@ Quantity,Part Number,Customer Reference
 3,AMC1311BDWVR,U4 isolated amplifier (section G) [MPN not checked]
 3,L78L33ACUTR,"U5 3.3 V regulator, verify SOT-89 pinout [MPN not checked]"
 3,MCP6001T-I/OT,U6 op amp [MPN not checked]
-2,493-3232-ND,C1 470 uF 400 V snap-in Nichicon LGW2G471MELC40 (Rubycon was out of stock) [from search listing]
+2,495-B43548B5477M060-ND,C1 470 uF 450 V snap-in TDK B43548B5477M060 (Nichicon and Rubycon 400 V parts were out of stock) [DigiKey CSV export 2026-12-25: 414 in stock]
 2,495-4717-ND,C2 2u2 450 V film TDK B32672P4225K000 (alternate Panasonic ECW-FE2W225J) [MPN not checked]
 2,GBU8J-E3/45,BR1 bridge rectifier 600 V 8 A [MPN not checked]
 5,0215002.MXP,F1 fuse T2A 250 V 5x20 [MPN not checked]

@@ -31,7 +31,7 @@ Review the sheet in the KiCad GUI: a few text fields still sit close to wires.
 ### Not yet done
 - **PCB:** `rev0/sewing-rev0.kicad_pcb` is still the untouched template. Update it from the schematic in the KiCad GUI (it cannot be done headless) and lay out.
 - **Footprints:** ROE-0515S (PS2) has no footprint yet (blank; SIP4 on 2.54 mm pitch). Several others use stock names that have not been checked for fit (Phoenix terminals, GBU bridge, fuse holder, varistor).
-- **Open design choices** (see `../docs/design-decisions.md`): bus cap (decided: C1 470 uF 400 V snap-in, C2 2.2 uF 450 V film; stock and price unchecked), aux supply (decided: PS1 Mean Well IRM-10-5 plus PS2 RECOM ROE-0515S; the transformer option was dropped),
+- **Open design choices** (see `../docs/design-decisions.md`): bus cap (decided: C1 470 uF 450 V snap-in TDK B43548B5477M060, C2 2.2 uF 450 V film), aux supply (decided: PS1 Mean Well IRM-10-5 plus PS2 RECOM ROE-0515S; the transformer option was dropped),
   FET voltage rating (Q1 is 250 V on a 165 V bus), Nucleo JP8 setting.
 - **Switch-node voltage channel (section G):** divider on the switch node (VSW) into an AMC1311B isolated amplifier, then an op amp (gain 1.5) to PC2. Armature voltage is VBUS minus VSW: sample VSW in the PWM off-time for VBUS and in the on-time for about 0. Not in Rev 0 on purpose: heatsink NTC (PA4).
 - **Safety note:** the bridge makes HOT_GND the bus negative, which floats with the mains and is not tied to neutral or earth. Treat the motor leads, FET tab and heatsink as live. Use an isolation transformer for bring-up.
