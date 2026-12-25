@@ -443,7 +443,7 @@ def section_a(sh):
     l, n, pe = sh.P("J1", 1), sh.P("J1", 2), sh.P("J1", 3)
     sh.place("Device:Fuse", "F1", "T2A 250V slow-blow", "Fuse:Fuseholder_Cylinder-5x20mm_Schurter_0031_8201_Horizontal_Open",
              58.42, l[1], rot=90)
-    sh.place("Device:Thermistor_NTC", "RT1", "NTC 5R 3A", "Resistor_THT:R_Axial_DIN0309_L9.0mm_D3.2mm_P12.70mm_Horizontal",
+    sh.place("Device:Thermistor_NTC", "RT1", "NTC 5R 5A", "Capacitor_THT:C_Disc_D14.5mm_W5.0mm_P7.50mm",
              104.14, l[1], rot=90)
     jx = 83.82
     sh.place("Device:Varistor", "RV1", "S14K150 MOV", "Varistor:RV_Disc_D12mm_W4.2mm_P7.5mm", jx, l[1] + 12.7,
