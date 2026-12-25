@@ -17,7 +17,7 @@ Generated from the schematic (`hw/rev0/sewing-rev0.kicad_sch`) on 2026-12-24 and
 | PS2 | 1 | ROE-0515S | SIP4 (footprint not yet in KiCad) | ROE-0515S | DigiKey ROE-0515S-ND | $4.12 | 3,295 | Verified live 2026-12-24 | 41 wk lead; add a spare |
 | (board) | 1 | NUCLEO-G491RE | Nucleo-64 | NUCLEO-G491RE | DigiKey 497-NUCLEO-G491RE-ND | $20.13 | 415 | Verified live 2026-12-24 | Limit 20 per 30 days; 99 wk lead. Alternate: NUCLEO-G474RE at Newark 17AH9215, $24.26, 1,647 (UK stock) |
 | BR1 | 1 | GBU8J 600V 8A | GBU | GBU8J | DigiKey  | — | — | Suggested, not checked | Search 'GBU8J'; any 600 V 8 A GBU bridge fits |
-| C1 | 1 | 470u 400V snap-in | Snap-in D35 P10 | 400HXG470MEFCSN35X40 | DigiKey  | — | — | Suggested, not checked | 35 x 40 mm, 3000 h at 105 C, 2.85 A at 120 Hz and 3.99 A at 10 kHz (listing). Alternate Nichicon LGW2G471MELC40. Stock and price not checked (DigiKey blocks automated fetch). Do not use the 5000 h Rubycon VXG: only 1.95 A at 120 Hz |
+| C1 | 1 | 470u 400V snap-in | Snap-in D35 P10 | LGW2G471MELC40 | DigiKey 493-3232-ND | — | Search listing: ~375 (regional) | Suggested, not checked | 35 x 40 mm, 10 mm pitch, 3000 h at 105 C, 2.85 A (listing, test frequency not stated). Chosen because the Rubycon 400HXG470MEFCSN35X40 was out of stock (backorder). Alternate: that Rubycon. Do not use the 5000 h Rubycon VXG: only 1.95 A at 120 Hz |
 | C2 | 1 | 2u2 450V film | Box film P15 | B32672P4225K000 | DigiKey 495-4717-ND | — | — | Suggested, not checked | 2.2 uF, 450 V DC, 15 mm pitch, 10%. Alternate Panasonic ECW-FE2W225J (5%). Stock and price not checked. Place next to Q1 and D1 |
 | C3,C4,C6,C8,C10,C14 | 6 | 100n | 0805 | — | DigiKey  | — | — | Suggested, not checked | X7R 16 V or higher, generic |
 | C5 | 1 | 1u | 0805 | — | DigiKey  | — | — | Suggested, not checked | X7R 25 V or higher (gate driver VCC2 supply) |
@@ -65,9 +65,9 @@ Generated from the schematic (`hw/rev0/sewing-rev0.kicad_sch`) on 2026-12-24 and
 | R18 | 1 | 2k2 min load | 1206 | — | DigiKey  | — | — | Suggested, not checked | Keeps the ROE-0515S above its 10% load minimum |
 | RT1 | 1 | NTC 5R 5A | Disc 15 mm P7.5 | B57237S0509M000 | DigiKey 495-2100-ND | — | — | Suggested, not checked | 5 ohm at 25 C, 5 A steady, 15 mm disc, 7.5 mm pitch, 20%. Datasheet-verified: Imax 5.0 A, Rmin 0.125 ohm, max switchable C 2800 uF at 110 V AC (about 50 J, vs about 8 J needed for 470 uF). Order code ends 00 = bulk. Alternates: Eaton ICL500D13MIC, Cantherm MF72-005D13. Footprint is a disc placeholder. Stock and price not checked |
 | RV1 | 1 | MOV 150 VAC 14 mm | Disc D15.5 | MOV-14D241K | DigiKey  | $0.33 | Search listing: ~16,500 | Suggested, not checked | 150 VAC max, 240 V varistor, 4.5 kA. Replaces S14K150 (not on DigiKey). Alternate Panasonic ERZ-V14D241. Do NOT use Yageo 151KD14 (95 VAC). Check clamp voltage against the 400 V bus cap; footprint D15.5 mm body, W5.4 mm is an estimate |
-| (off-board) | 3 | DRV5023AJ Hall switch TO-92 | 2 quadrature tach + 1 index | DRV5023AJQLPG | DigiKey  | $1.01 | Search listing: ~140-250 in stock | Suggested, not checked | Unipolar: all magnets same pole facing the sensor; order 6 for spares; not on the PCB |
+| (off-board) | 3 | DRV5023AJ Hall switch SOT-23 | 2 quadrature tach + 1 index | DRV5023AJQDBZR | DigiKey  | — | Search listing: conflicting, thousands | Suggested, not checked | Unipolar: all magnets same pole facing the sensor; order 6 for spares; not on the PCB. SOT-23 (TO-92 was out of stock): mount on a small breakout PCB with a pull-up and cable pads. Alternate TO-92 DRV5023AJQLPG |
 
-**Priced subtotal (verified parts only, qty 1 each):** $49.79. Passives, connectors, bridge, fuse, MOV, NTC, bus capacitor and Hall switch are not priced yet.
+**Priced subtotal (verified parts only, qty 1 each):** $46.76. Passives, connectors, bridge, fuse, MOV, NTC, bus capacitor and Hall switch are not priced yet.
 
 **Spares to add:** ROE-0515S, IRM-10-5, SIHP15N50E-GE3, UCC5350SBDR, STPSC10G065DY.
 

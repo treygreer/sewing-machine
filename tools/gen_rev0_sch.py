@@ -478,7 +478,7 @@ def section_a(sh):
     bm = sh.P("BR1", 2)
     sh.pwr([bm, (bm[0] - 7.62, bm[1]), (bm[0] - 7.62, bm[1] + 7.62)], "HOT_GND")
     sh.place(CP, "C1", "470u 400V snap-in", "Capacitor_THT:CP_Radial_D35.0mm_P10.00mm_SnapIn", 185.42, 66.04,
-             extra={"Note": "Rubycon 400HXG470MEFCSN35X40 (35 x 40 mm, 2.85 A at 120 Hz, 3000 h at 105 C). Alternate Nichicon LGW2G471MELC40. About 10 V p-p ripple at 1.7 A."})
+             extra={"Note": "Nichicon LGW2G471MELC40 (35 x 40 mm, 2.85 A, 3000 h at 105 C). Alternate Rubycon 400HXG470MEFCSN35X40. About 10 V p-p ripple at 1.7 A."})
     sh.place(R, "R1", "47k 2W bleeder", "Resistor_THT:R_Axial_DIN0414_L11.9mm_D4.5mm_P15.24mm_Horizontal", 215.9, 66.04)
     sh.place(C, "C2", "2u2 450V film", "Capacitor_THT:C_Rect_L18.0mm_W11.0mm_P15.00mm_FKS3_FKP3", 241.3, 66.04,
              extra={"Note": "TDK B32672P4225K000 (15 mm pitch). Verify the footprint against the datasheet. Sits next to Q1/D1 for 20 kHz ripple."})
