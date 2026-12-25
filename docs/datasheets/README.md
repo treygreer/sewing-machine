@@ -14,7 +14,7 @@ Vendor PDFs used for this design. One large file is not committed:
 | MeanWell_IRM-10_acdc.pdf, RECOM_ROE-0515S_dcdc.pdf | PS1, PS2 | |
 | Vishay_SIHP15N50E_mosfet.pdf | Q1 | |
 | DRV5023_hall-switch_off-board.pdf | tach/index Hall sensors | unipolar switch |
-| TDK_B57237_inrush-ntc.pdf | RT1 B57237S0509M000 | series sheet; max capacitance table covers 470 uF at 110 V AC; check the Imax row for the 5 ohm part |
+| TDK_B57237_inrush-ntc.pdf | RT1 B57237S0509M000 | series sheet; max capacitance table covers 470 uF at 110 V AC; 5 ohm row: Imax 5.0 A, 2800 uF at 110 V AC |
 | TDK_B32672_film-capacitor.pdf | C2 B32672P4225K000 | B32671Z..B32676Z series sheet (2018) |
 | Rubycon_HXG_bus-capacitor.pdf | C1 400HXG470MEFCSN35X40 | ripple current table |
 | Yageo_FMP_bleeder-resistor.pdf | R1 FMP200JR-52-47K | copy from a distributor mirror, 2020 revision |
