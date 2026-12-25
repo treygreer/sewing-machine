@@ -29,7 +29,7 @@ Generated from the schematic (`hw/rev0/sewing-rev0.kicad_sch`) on 2026-12-24 and
 | D2 | 1 | FAULT (red) | 0805 | — | DigiKey  | — | — | Suggested, not checked | Red 0805 LED, generic |
 | F1 | 1 | T2A 250V slow-blow | 5x20 fuseholder | — | DigiKey  | — | — | Suggested, not checked | 5x20 mm T2A 250 V fuse; holder per footprint Schurter 0031.8201 |
 | J1 | 1 | AC IN: L / N / PE | Phoenix MKDS 1,5/3-5,08 | 1715734 | DigiKey  | — | — | Suggested, not checked | MKDS 1,5/3-5,08, 3-position, 5.08 mm; order number from Phoenix, DigiKey number not found |
-| J2 | 1 | MOTOR M+ / M- | Phoenix MKDS 1,5/2-5,08 | (order number not found) | DigiKey  | — | — | Suggested, not checked | MKDS 1,5/2-5,08, 2-position, 5.08 mm; find the Phoenix order number; check the current and creepage rating |
+| J2 | 1 | MOTOR 1=M+ 2=M- | Phoenix MKDS 1,5/2-5,08 | (order number not found) | DigiKey  | — | — | Suggested, not checked | MKDS 1,5/2-5,08, 2-position, 5.08 mm; find the Phoenix order number; check the current and creepage rating |
 | J3 | 1 | PEDAL | JST XH 3-pin | B3B-XH-A | DigiKey  | — | — | Suggested, not checked | Plus mating XHP-3 housing and SXH-001T-P0.6 contacts |
 | J4 | 1 | TACH | JST XH 5-pin | B5B-XH-A | DigiKey  | — | — | Suggested, not checked | Plus mating XHP-5 housing and contacts |
 | J5 | 1 | ENABLE switch | JST XH 2-pin | B2B-XH-A | DigiKey  | — | — | Suggested, not checked | Plus mating XHP-2 housing and contacts |
@@ -64,6 +64,9 @@ Generated from the schematic (`hw/rev0/sewing-rev0.kicad_sch`) on 2026-12-24 and
 | C26 | 1 | 1n | 0805 | — | DigiKey  | — | — | Suggested, not checked | ADC input filter |
 | R18 | 1 | 2k2 min load | 1206 | — | DigiKey  | — | — | Suggested, not checked | Keeps the ROE-0515S above its 10% load minimum |
 | RT1 | 1 | NTC 5R 5A | Disc 15 mm P7.5 | B57237S0509M000 | DigiKey 495-2100-ND | — | — | Suggested, not checked | 5 ohm at 25 C, 5 A steady, 15 mm disc, 7.5 mm pitch, 20%. Datasheet-verified: Imax 5.0 A, Rmin 0.125 ohm, max switchable C 2800 uF at 110 V AC (about 50 J, vs about 8 J needed for 470 uF). Order code ends 00 = bulk. Alternates: Eaton ICL500D13MIC, Cantherm MF72-005D13. Footprint is a disc placeholder. Stock and price not checked |
+| RS1 | 1 | 47R 2W DNP | Axial DIN0414 P15.24 | — | DigiKey  | — | — | Suggested, not checked | Optional snubber across D1 with CS1, not fitted. About 0.5 W at 20 kHz for 1 nF |
+| CS1 | 1 | 1n 630V DNP | Film P10 | — | DigiKey  | — | — | Suggested, not checked | Optional snubber capacitor, not fitted. C0G or film, 630 V |
+| C27 | 1 | 1n 630V DNP | Film P10 | — | DigiKey  | — | — | Suggested, not checked | Optional RF cap across J2, not fitted. Costs about C x V^2 x f in the FET; keep it to a few nF at most |
 | RV1 | 1 | MOV 150 VAC 14 mm | Disc D15.5 | MOV-14D241K | DigiKey  | $0.33 | Search listing: ~16,500 | Suggested, not checked | 150 VAC max, 240 V varistor, 4.5 kA. Replaces S14K150 (not on DigiKey). Alternate Panasonic ERZ-V14D241. Do NOT use Yageo 151KD14 (95 VAC). Check clamp voltage against the 400 V bus cap; footprint D15.5 mm body, W5.4 mm is an estimate |
 | (off-board) | 3 | DRV5023AJ Hall switch SOT-23 | 2 quadrature tach + 1 index | DRV5023AJQDBZR | DigiKey  | — | Search listing: conflicting, thousands | Suggested, not checked | Unipolar: all magnets same pole facing the sensor; order 6 for spares; not on the PCB. SOT-23 (TO-92 was out of stock): mount on a small breakout PCB with a pull-up and cable pads. Alternate TO-92 DRV5023AJQLPG |
 

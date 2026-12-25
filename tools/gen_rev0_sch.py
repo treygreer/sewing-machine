@@ -248,12 +248,12 @@ class Sheet:
             y1, y2 = y1 - 1.27, y2 + 1.27
         return x1, y1, x2, y2
 
-    def place(self, libid, ref, value, footprint, x, y, rot=0, mirror=False, extra=None, tref=None, tval=None):
+    def place(self, libid, ref, value, footprint, x, y, rot=0, mirror=False, extra=None, tref=None, tval=None, dnp=False):
         s = self.sym(libid)
         x, y = snap(x), snap(y)
         self.inst[ref] = (s, x, y, rot, mirror)
-        lines = ['\t(symbol (lib_id "%s") (at %s %s %d)%s (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "%s")'
-                 % (libid, fmt(x), fmt(y), rot, " (mirror y)" if mirror else "", uid())]
+        lines = ['\t(symbol (lib_id "%s") (at %s %s %d)%s (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp %s) (uuid "%s")'
+                 % (libid, fmt(x), fmt(y), rot, " (mirror y)" if mirror else "", "yes" if dnp else "no", uid())]
         # default text placement: beside vertical parts, above / below horizontal ones
         bx1, by1, bx2, by2 = self.body_box(s)
         corners = [rotate(cx, cy, rot, mirror) for cx in (bx1, bx2) for cy in (by1, by2)]
@@ -494,10 +494,18 @@ def section_a(sh):
 def section_b(sh):
     sh.box(15, 104, 262, 214)
     sh.note("B. CHOPPER, CURRENT SENSE AND ISOLATED GATE DRIVE", 18, 110, 2.0)
-    sh.place("Connector_Generic:Conn_01x02", "J2", "MOTOR M+ / M-",
+    sh.place("Connector_Generic:Conn_01x02", "J2", "MOTOR 1=M+ 2=M-",
              "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal", 30.48, 127, mirror=True)
     m1, m2 = sh.P("J2", 1), sh.P("J2", 2)
     sh.pwr([m1, (m1[0] + 5.08, m1[1]), (m1[0] + 5.08, m1[1] - 7.62)], "VBUS")
+    sh.note("J2 pin 1 = M+ (VBUS). Pin 2 = M- (through U3 to Q1 / D1).", 18, 139)
+    # optional motor-terminal cap, not fitted: costs about C x V^2 x f in the FET
+    cx = m1[0] + 15.24
+    sh.place(C, "C27", "1n 630V DNP", "Capacitor_THT:C_Rect_L13.0mm_W4.0mm_P10.00mm_FKS3_FKP3_MKS4", cx, m2[1] - 3.81, dnp=True,
+             extra={"Note": "Optional RF cap across the motor terminals. Leave unfitted unless needed; 1 nF costs about 0.5 W (C x V^2 x f). Do not exceed a few nF."})
+    ct, cb = sh.P("C27", 1), sh.P("C27", 2)
+    sh.pwr([ct, (ct[0], ct[1] - G)], "VBUS")
+    sh.J(cb[0], cb[1])
     # current sensor: IN+ left, IN- right
     sh.place(LIB + ":TMCS1100A2", "U3", "TMCS1100A2", "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm", 88.9, 134.62,
              tref=(-17.78, 12.7, "left"), tval=(-17.78, 15.24, "left"))
@@ -527,6 +535,18 @@ def section_b(sh):
     sh.W(an, (sw_x, mid))
     sh.sigpath([(sw_x, mid), (sw_x + 7.62, mid)], "VSW")
     sh.J(sw_x, mid)
+    # optional RC snubber across the freewheel diode (VBUS to VSW), not fitted
+    nx2 = sw_x + 30.48
+    sh.place(R, "RS1", "47R 2W DNP", "Resistor_THT:R_Axial_DIN0414_L11.9mm_D4.5mm_P15.24mm_Horizontal", nx2, 119.38, dnp=True,
+             extra={"Note": "Optional snubber with CS1. Start 47 R / 1 nF; about 0.5 W at 20 kHz. Not fitted."})
+    sh.place(C, "CS1", "1n 630V DNP", "Capacitor_THT:C_Rect_L13.0mm_W4.0mm_P10.00mm_FKS3_FKP3_MKS4", nx2, 129.54, dnp=True)
+    rt2, rb2 = sh.P("RS1", 1), sh.P("RS1", 2)
+    ct2, cb2 = sh.P("CS1", 1), sh.P("CS1", 2)
+    sh.pwr([rt2, (rt2[0], rt2[1] - G)], "VBUS")
+    sh.W(rb2, ct2)
+    sh.sigpath([cb2, (cb2[0], cb2[1] + 7.62)], "VSW")
+    sh.note("RS1 + CS1: optional RC snubber across D1.", 175, 142)
+    sh.note("C27: optional cap across J2. Not fitted.", 175, 145)
     sh.place(LIB + ":SIHP15N50E", "Q1", "SIHP15N50E-GE3 500V", "Package_TO_SOT_THT:TO-220-3_Vertical", sw_x, 149.86,
              extra={"Note": "250 V part on a 165 V bus is thin margin. Consider 300-400 V parts."})
     sh.W((sw_x, mid), ("Q1", 2))
@@ -803,31 +823,34 @@ def section_g(sh):
     sh.pwr([(xg, pin_g1[1]), (xg, pin_g1[1] + 5.08)], "HOT_GND")
     v2, op, on, g2 = (sh.P("U4", i) for i in (8, 7, 6, 5))
     sh.pwr([v2, (v2[0] + 5.08, v2[1]), (v2[0] + 5.08, v2[1] - 5.08)], "+3V3")
-    decoupling(sh, "C22", "100n", v2[0] + 12.7, v2[1] - 3.81, "+3V3", "GND")
+    decoupling(sh, "C22", "100n", v2[0] + 12.7, v2[1] - 14.0, "+3V3", "GND")
     sh.pwr([g2, (g2[0] + 5.08, g2[1]), (g2[0] + 5.08, g2[1] + 5.08)], "GND")
-    sh.sigpath([op, (op[0] + 5.08, op[1])], "AMC_OUTP")
-    sh.sigpath([on, (on[0] + 5.08, on[1])], "AMC_OUTN")
     # differential to single ended, gain 1.5: 2 V in -> 3.0 V out
     sh.place(LIB + ":MCP6001", "U6", "MCP6001T-I/OT", "Package_TO_SOT_SMD:SOT-23-5", 165.1, 345.44)
     mi, pi_, oo = sh.P("U6", 4), sh.P("U6", 3), sh.P("U6", 1)
     vp, vm = sh.P("U6", 5), sh.P("U6", 2)
     sh.pwr([vp, (vp[0], vp[1] - 5.08)], "+3V3")
     sh.pwr([vm, (vm[0], vm[1] + 5.08)], "GND")
-    decoupling(sh, "C25", "100n", vp[0] + 12.7, vp[1] + 1.27, "+3V3", "GND")
+    decoupling(sh, "C25", "100n", vp[0] - 15.24, vp[1] - 6.35, "+3V3", "GND")
     nm = mi[0] - 12.7
     npx = pi_[0] - 8.89
     sh.place(R, "R27", "10k", FPR, nm - 15.24, mi[1], rot=90)
     sh.place(R, "R26", "10k", FPR, nm - 15.24, pi_[1] + 10.16, rot=90)
+    lpin = {}
     for ref, y, net in (("R27", mi[1], "AMC_OUTN"), ("R26", pi_[1] + 10.16, "AMC_OUTP")):
         a, b = sh.P(ref, 1), sh.P(ref, 2)
         l_, r_ = (a, b) if a[0] < b[0] else (b, a)
-        sh.sigpath([l_, (l_[0] - 5.08, l_[1])], net)
+        lpin[ref] = l_
         if ref == "R27":
             sh.W(r_, (nm, r_[1]))
         else:
             sh.W(r_, (npx, r_[1]))
     sh.J(nm, mi[1])
     sh.W((nm, mi[1]), mi)
+    # AMC1311B outputs wired to the diff amp input resistors (the two wires cross once, no junction)
+    xb, xa = op[0] + 15.24, op[0] + 25.4
+    sh.W(on, (xb, on[1]), (xb, lpin["R27"][1]), lpin["R27"])
+    sh.W(op, (xa, op[1]), (xa, lpin["R26"][1]), lpin["R26"])
     sh.W((npx, pi_[1] + 10.16), (npx, pi_[1]), pi_)
     sh.place(R, "R29", "15k", FPR, npx, pi_[1] + 10.16 + 3.81)
     sh.J(npx, pi_[1] + 10.16)
@@ -835,7 +858,7 @@ def section_g(sh):
     sh.pwr([b, (b[0], b[1] + 3.81)], "GND")
     # feedback
     xo = oo[0] + 5.08
-    yf = snap(mi[1] - 14.0)
+    yf = snap(mi[1] - 28.0)
     sh.W(oo, (xo, oo[1]))
     sh.J(xo, oo[1])
     sh.place(R, "R28", "15k", FPR, (nm + xo) / 2, yf, rot=90)
