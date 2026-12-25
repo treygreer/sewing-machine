@@ -46,6 +46,6 @@ Quantity,Part Number,Customer Reference
 10,RT1206BRD07330KL,R22-R24 330k 0.1% 1206 [MPN not checked]
 10,RT0805BRD0710KL,R25-R27 10k 0.1% 0805 [MPN not checked]
 10,RT0805BRD0715KL,"R28, R29 15k 0.1% 0805 [MPN not checked]"
-2,495-2100-ND,RT1 NTC 5 ohm 5 A inrush limiter TDK B57237S0509M000 (alternates Eaton ICL500D13MIC or Cantherm MF72-005D13) [MPN not checked]
+2,495-2100-ND,RT1 NTC 5 ohm 5 A inrush limiter TDK B57237S0509M000 (alternates Eaton ICL500D13MIC or Cantherm MF72-005D13) [specs verified in datasheet; DigiKey number from search listing]
 2,FMP200JR-52-47K,R1 47k 2W bleeder Yageo [MPN not checked]
 6,DRV5023AJQLPG,Hall switch TO-92 (3 needed + spares) [search listing only]

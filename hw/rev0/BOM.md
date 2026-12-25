@@ -63,7 +63,7 @@ Generated from the schematic (`hw/rev0/sewing-rev0.kicad_sch`) on 2026-12-24 and
 | C23 | 1 | 330n | 0805 | — | DigiKey  | — | — | Suggested, not checked | U5 input, 25 V or higher |
 | C26 | 1 | 1n | 0805 | — | DigiKey  | — | — | Suggested, not checked | ADC input filter |
 | R18 | 1 | 2k2 min load | 1206 | — | DigiKey  | — | — | Suggested, not checked | Keeps the ROE-0515S above its 10% load minimum |
-| RT1 | 1 | NTC 5R 5A | Disc 15 mm P7.5 | B57237S0509M000 | DigiKey 495-2100-ND | — | — | Suggested, not checked | 5 ohm at 25 C, 5 A steady, 15 mm disc, 7.5 mm pitch, 20%. Needs about 7 J for 470 uF at 170 V peak: check the datasheet maximum energy. Alternates: Eaton ICL500D13MIC, Cantherm MF72-005D13. Footprint is a disc placeholder. Stock and price not checked |
+| RT1 | 1 | NTC 5R 5A | Disc 15 mm P7.5 | B57237S0509M000 | DigiKey 495-2100-ND | — | — | Suggested, not checked | 5 ohm at 25 C, 5 A steady, 15 mm disc, 7.5 mm pitch, 20%. Datasheet-verified: Imax 5.0 A, Rmin 0.125 ohm, max switchable C 2800 uF at 110 V AC (about 50 J, vs about 8 J needed for 470 uF). Order code ends 00 = bulk. Alternates: Eaton ICL500D13MIC, Cantherm MF72-005D13. Footprint is a disc placeholder. Stock and price not checked |
 | RV1 | 1 | S14K150 MOV | Disc D12 | S14K150 | DigiKey  | — | — | Suggested, not checked | 150 VAC varistor, 14 mm |
 | (off-board) | 3 | DRV5023AJ Hall switch TO-92 | 2 quadrature tach + 1 index | DRV5023AJQLPG | DigiKey  | $1.01 | Search listing: ~140-250 in stock | Suggested, not checked | Unipolar: all magnets same pole facing the sensor; order 6 for spares; not on the PCB |
 
