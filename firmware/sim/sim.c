@@ -74,6 +74,7 @@ int main(int argc, char **argv)
     double target   = argc > 6 ? atof(argv[6]) : 800.0;
     int ff          = argc > 7 ? atoi(argv[7]) : 0;
     double rl_min = 1e9, rl_max = -1e9, rl_sum = 0; long rl_n = 0, sat_n = 0, per_n = 0;
+    double pv_sum = 0, pi_sum = 0, pv_min = 1e9, pv_max = -1e9, pi_min = 1e9, pi_max = -1e9;
     tach_mt_t tmt; tach_init(&tmt, 1.0f / (float)DT, (float)cpr);
     double rmin = 1e9, rmax = -1e9;
 
@@ -143,6 +144,15 @@ int main(int argc, char **argv)
 
         /* motor: on = bus applied; off = freewheel through diode */
         double v = on ? vbus : (i > 0 ? -VF_D : 0);
+        pv_sum += v; pi_sum += i;
+        if (k == PERIOD - 1) {   /* per-PWM-period averages of armature voltage and current: what the motor sees at 120 Hz */
+            double pv = pv_sum / PERIOD, pa = pi_sum / PERIOD; pv_sum = pi_sum = 0;
+            /* 20-period (1 ms) boxcar: removes period-to-period dither, keeps the 120 Hz component (about 2% attenuation) */
+            static double bv[20], ba[20]; static int bi = 0, bn = 0;
+            bv[bi] = pv; ba[bi] = pa; bi = (bi + 1) % 20; if (bn < 20) bn++;
+            if (bn == 20) { double sv = 0, sa = 0; for (int q = 0; q < 20; q++) { sv += bv[q]; sa += ba[q]; } pv = sv / 20; pa = sa / 20; } else { pv = 0; pa = 0; }
+            if (t >= 2.7 && bn == 20) { if (pv < pv_min) pv_min = pv; if (pv > pv_max) pv_max = pv; if (pa < pi_min) pi_min = pa; if (pa > pi_max) pi_max = pa; }
+        }
         double di = (v - RA * i - KE * w) / LA * DT;
         if (!on && i + di < 0) { i = 0; di = 0; }
         i += di;
@@ -203,6 +213,7 @@ int main(int argc, char **argv)
     }
     printf("Loaded window (t>2.7 s): rpm mean %.0f, min %.0f, max %.0f (p-p %.0f), duty at cap %.1f%% of PWM periods, feedforward %s\n",
            rl_sum / rl_n, rl_min, rl_max, rl_max - rl_min, 100.0 * sat_n / per_n, ff ? "on" : "off");
+    printf("Armature (1 ms average, so 120 Hz content only, t>2.7 s): voltage %.1f-%.1f V (ripple %.1f V p-p), current %.2f-%.2f A (ripple %.2f A p-p)\n", pv_min, pv_max, pv_max - pv_min, pi_min, pi_max, pi_max - pi_min);
     printf("After load step (t>1.5 s): min speed %.0f rpm, last time outside +/-2%% of target: %.0f ms after the step\n", dip_min, t_rec < 0 ? 0.0 : t_rec * 1e3);
     return 0;
 }
