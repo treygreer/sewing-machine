@@ -24,7 +24,7 @@ Quantity,Part Number,Customer Reference
 3,XHP-3,mating XH 3-pin housing [MPN not checked]
 2,XHP-5,mating XH 5-pin housing [MPN not checked]
 3,XHP-2,mating XH 2-pin housing [MPN not checked]
-30,455-1135-1-ND,XH crimp contacts SXH-001T-P0.6 (15 needed) [from search listing]
+30,455-1135CT-ND,XH crimp contacts SXH-001T-P0.6 CUT TAPE not reel (15 needed) [number from search listing; confirm it shows cut tape]
 5,LTST-C171KRKT,D2 red 0805 LED [MPN not checked]
 2,EEU-FR1A101,C7 100 uF 10 V Panasonic 5000 h 105 C (check lead spacing: -B is 5 mm) [from search listing]
 2,DE2E3SA472MN3AT02F,C15 4n7 Y2 Murata (check lead spacing) [from search listing]
@@ -32,7 +32,7 @@ Quantity,Part Number,Customer Reference
 10,CL21B105KAFNNNE,C5 1u 0805 [MPN not checked]
 10,CL21B102KBANNNC,1n 0805 (4 needed) [MPN not checked]
 10,CL21C220JBANNNC,C20 22p 0805 C0G [MPN not checked]
-10,GRM21BR71E334KA01L,C23 330n 25V X7R 0805 Murata (replaces obsolete Samsung) [from search listing]
+10,KGM21AR71E334KU,C23 330n 25V X7R 0805 Kyocera AVX (Samsung obsolete; Murata alternate is Last Time Buy) [MPN from search listing; stock not checked]
 10,CL21A475KPFNNNE,C16 4u7 0805 [MPN not checked]
 25,RC0805FR-0710KL,10k 1% 0805 (10 needed) [MPN not checked]
 10,RC0805FR-07100RL,"R6, R30 100R [MPN not checked]"

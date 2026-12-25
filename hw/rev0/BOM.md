@@ -30,7 +30,7 @@ Generated from the schematic (`hw/rev0/sewing-rev0.kicad_sch`) on 2026-12-24 and
 | F1 | 1 | T2A 250V slow-blow | 5x20 fuseholder | — | DigiKey  | — | — | Suggested, not checked | 5x20 mm T2A 250 V fuse; holder per footprint Schurter 0031.8201 |
 | J1 | 1 | AC IN: L / N / PE | Phoenix MKDS 1,5/3-5,08 | 1715734 | DigiKey  | — | — | Suggested, not checked | MKDS 1,5/3-5,08, 3-position, 5.08 mm; order number from Phoenix, DigiKey number not found |
 | J2 | 1 | MOTOR 1=M+ 2=M- | Phoenix MKDS 1,5/2-5,08 | (order number not found) | DigiKey  | — | — | Suggested, not checked | MKDS 1,5/2-5,08, 2-position, 5.08 mm; find the Phoenix order number; check the current and creepage rating |
-| J3 | 1 | PEDAL | JST XH 3-pin | B3B-XH-A | DigiKey  | — | — | Suggested, not checked | Plus mating XHP-3 housing and SXH-001T-P0.6 contacts |
+| J3 | 1 | PEDAL | JST XH 3-pin | B3B-XH-A | DigiKey  | — | — | Suggested, not checked | Plus mating XHP-3 housing and SXH-001T-P0.6 contacts (order cut tape, not the 8000-piece reel) |
 | J4 | 1 | TACH | JST XH 5-pin | B5B-XH-A | DigiKey  | — | — | Suggested, not checked | Plus mating XHP-5 housing and contacts |
 | J5 | 1 | ENABLE switch | JST XH 2-pin | B2B-XH-A | DigiKey  | — | — | Suggested, not checked | Plus mating XHP-2 housing and contacts |
 | J6 | 1 | PE lug | 1x1 pin header pad | — | DigiKey  | — | — | TBD (spec only) | Real PE connection should be a chassis stud or ring lug, not a header pin |
@@ -60,7 +60,7 @@ Generated from the schematic (`hw/rev0/sewing-rev0.kicad_sch`) on 2026-12-24 and
 | R30 | 1 | 100R | 0805 | — | DigiKey  | — | — | Suggested, not checked | ADC input filter |
 | C20 | 1 | 22p | 0805 | — | DigiKey  | — | — | Suggested, not checked | C0G, divider bottom |
 | C21,C22,C24,C25 | 4 | 100n | 0805 | — | DigiKey  | — | — | Suggested, not checked | Decoupling for U4 both sides, U5 output, U6 |
-| C23 | 1 | 330n | 0805 | GRM21BR71E334KA01L | DigiKey  | — | Search listing: ~66,000 | Suggested, not checked | U5 input, 25 V or higher. Samsung CL21B334KAFNNNE is obsolete; Murata part is NRND. Alternate Kyocera KGM21AR71E334KU |
+| C23 | 1 | 330n | 0805 | KGM21AR71E334KU | DigiKey  | — | — | Suggested, not checked | U5 input, 25 V or higher. Samsung CL21B334KAFNNNE is obsolete; Murata GRM21BR71E334KA01L is Last Time Buy (47,505 in stock 2026-12-25). Kyocera stock not checked |
 | C26 | 1 | 1n | 0805 | — | DigiKey  | — | — | Suggested, not checked | ADC input filter |
 | R18 | 1 | 2k2 min load | 1206 | — | DigiKey  | — | — | Suggested, not checked | Keeps the ROE-0515S above its 10% load minimum |
 | RT1 | 1 | NTC 5R 5A | Disc 15 mm P7.5 | B57237S0509M000 | DigiKey 495-2100-ND | — | — | Suggested, not checked | 5 ohm at 25 C, 5 A steady, 15 mm disc, 7.5 mm pitch, 20%. Datasheet-verified: Imax 5.0 A, Rmin 0.125 ohm, max switchable C 2800 uF at 110 V AC (about 50 J, vs about 8 J needed for 470 uF). Order code ends 00 = bulk. Alternates: Eaton ICL500D13MIC, Cantherm MF72-005D13. Footprint is a disc placeholder. Stock and price not checked |
