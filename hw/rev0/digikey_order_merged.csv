@@ -11,8 +11,8 @@ Quantity,Part Number,Customer Reference
 2,495-B43548B5477M060-ND,C1 470 uF 450 V snap-in TDK B43548B5477M060 (Nichicon and Rubycon 400 V parts were out of stock) [DigiKey CSV export 2026-12-25: 414 in stock]
 2,495-4717-ND,C2 2u2 450 V film TDK B32672P4225K000 (alternate Panasonic ECW-FE2W225J) [MPN not checked]
 2,GBU8J-E3/45,BR1 bridge rectifier 600 V 8 A [MPN not checked]
-5,0215002.MXP,F1 fuse T2A 250 V 5x20 [MPN not checked]
-2,0031.8201,"F1 fuse holder, Schurter (matches footprint) [MPN not checked]"
+5,0215002.MXP,T2A 250 V 5x20 fuse for the inlet module [verified in DigiKey export 2026-12-25]
+2,DD12-9321-111,IEC C14 inlet module Schurter DD12.9321.111 with switch and filter; fuse drawer may be a separate line [PROVISIONAL, search listing only]
 2,MOV-14D241K,RV1 MOV 150 VAC 14 mm Bourns (replaces S14K150) [from search listing]
 4,PPPC192LFBN-RC,"CN7/CN10 2x19 female headers, 2 per board [MPN not checked]"
 2,1715734,J1 AC in Phoenix MKDS 1.5/3-5.08 order number [from search listing]

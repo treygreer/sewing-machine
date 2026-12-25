@@ -441,8 +441,6 @@ def section_a(sh):
     sh.place("Connector_Generic:Conn_01x03", "J1", "AC IN: L / N / PE",
              "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal", 30.48, 55.88, mirror=True)
     l, n, pe = sh.P("J1", 1), sh.P("J1", 2), sh.P("J1", 3)
-    sh.place("Device:Fuse", "F1", "T2A 250V slow-blow", "Fuse:Fuseholder_Cylinder-5x20mm_Schurter_0031_8201_Horizontal_Open",
-             58.42, l[1], rot=90)
     sh.place("Device:Thermistor_NTC", "RT1", "NTC 5R 5A", "Capacitor_THT:C_Disc_D14.5mm_W5.0mm_P7.50mm",
              104.14, l[1], rot=90)
     jx = 83.82
@@ -451,8 +449,8 @@ def section_a(sh):
     sh.place("Device:D_Bridge_+-AA", "BR1", "GBU8J 600V 8A", "Diode_THT:Diode_Bridge_Vishay_GBU", 142.24, l[1] + 12.7,
              tref=(-12.7, -8.89, "center"), tval=(-12.7, -6.35, "center"))
     # L path
-    sh.W(l, ("F1", 1))
-    sh.W(("F1", 2), (jx, l[1]), ("RT1", 1))
+    sh.W(l, (jx, l[1]), ("RT1", 1))
+    sh.note("Fuse and switch are in the IEC inlet module (off-board); J1 is wired to it.", 18, 94)
     sh.J(jx, l[1])
     sh.W(("RV1", 1), (jx, l[1]))
     sh.W(("RT1", 2), (142.24, l[1]), ("BR1", 3))

@@ -20,7 +20,7 @@ rows=[
 ("C16",1,"4u7 (input)","0805","Any","","DigiKey","",None,"",S,"X5R/X7R 10 V or higher, on the 5 V input of PS2"),
 ("CN7,CN10",2,"Nucleo CN7 / CN10","2x19 socket 2.54 mm","Any","","DigiKey","",None,"",S,"2x19 female header, 2.54 mm. Check board header height"),
 ("D2",1,"FAULT (red)","0805","Any","","DigiKey","",None,"",S,"Red 0805 LED, generic"),
-("F1",1,"T2A 250V slow-blow","5x20 fuseholder","Littelfuse / Schurter","","DigiKey","",None,"",S,"5x20 mm T2A 250 V fuse; holder per footprint Schurter 0031.8201"),
+("(panel)",1,"IEC C14 inlet: fuse, 2-pole switch, line filter","Panel mount, 6.3 mm tabs","Schurter","DD12.9321.111","DigiKey","DD12-9321-111",None,"Search listing: ~1,400 (UK site)",S,"PROVISIONAL, from search results only. Filtered C14 inlet, 2-pole switch, 5x20 mm fuse holder, 10 A 250 V (8 A UL), 6.3 x 0.8 mm quick-connect tabs, flange (screw) mount. The fuse drawer is ordered separately (check the Schurter datasheet). Replaces on-board F1 and holder. Fuse stays 0215002.MXP T2A 250 V 5x20 (3.15 A for the wheel). Wire to J1 with 6.3 mm female crimps; earth tab to chassis and PE lug. Confirm on DigiKey"),
 ("J1",1,"AC IN: L / N / PE","Phoenix MKDS 1,5/3-5,08","Phoenix Contact","1715734","DigiKey","",None,"",S,"MKDS 1,5/3-5,08, 3-position, 5.08 mm; order number from Phoenix, DigiKey number not found"),
 ("J2",1,"MOTOR 1=M+ 2=M-","Phoenix MKDS 1,5/2-5,08","Phoenix Contact","(order number not found)","DigiKey","",None,"",S,"MKDS 1,5/2-5,08, 2-position, 5.08 mm; find the Phoenix order number; check the current and creepage rating"),
 ("J3",1,"PEDAL","JST XH 3-pin","JST","B3B-XH-A","DigiKey","",None,"",S,"Plus mating XHP-3 housing and SXH-001T-P0.6 contacts (order cut tape, not the 8000-piece reel)"),
