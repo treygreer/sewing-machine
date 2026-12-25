@@ -181,7 +181,7 @@ My own engineering judgment, not from the Gemini conversation.
 - **Inrush limiter (RT1, TDK B57237S0509M000, 5 ohm, S237 series; datasheet in `docs/datasheets/TDK_B57237_inrush-ntc.pdf`):** switch-on energy is about 7 J (0.5 x 470 uF x 170 V^2), about 8 J at the 187 V high-line peak. The datasheet's maximum switchable capacitance (application notes 1.6, IEC 60539-1 test: capacitor discharged through 1 ohm plus the NTC, starting at 375 V across the NTC) is 700 uF at 230 V AC and 2800 uF at 110 V AC for the 5 ohm row (confirmed from the table image; the 33 and 60 ohm rows differ). That is about 50 J per switch-on (my reading of the test conditions, not a figure TDK states), roughly 6x our energy. Cold peak current is about 187 V / 5 ohm = 37 A, below the test's roughly 62 A. Confirmed from the table: the 5 ohm row has Imax 5.0 A and Rmin 0.125 ohm at Imax. Not resolved: hot restarts (a hot NTC limits little, and the bus only bleeds down with tau = 47 k x 470 uF, about 22 s), so try quick power cycles at bring-up and watch the fuse.
 
 ### Enclosure and heat removal (decided 2026-12-25)
-- **Aluminum box as the heatsink:** Q1 (TO-220), D1 (TO-220) and BR1 (GBU) mount to one wall through insulating pads. Q1's tab is the switching node (VSW) and D1's tab is the bus, both far from earth, so nothing may touch the box directly. Use silicone or mica pads with shoulder washers on the screws, thermal compound, and hipot the finished insulation.
+- **Aluminum box as the heatsink:** Q1 (TO-220), D1 (TO-220) and BR1 (GBU) mount to one wall through insulating pads. Q1's tab is the switching node (VSW) and D1's tab is the bus, both far from earth, so nothing may touch the box directly. Use silicone or mica pads with shoulder washers on the screws, thermal compound, and megger-test the finished insulation (bring-up item 0).
 - **Mains entry:** IEC C14 inlet module with fuse and two-pole switch on a panel (provisional part Schurter DD12.9321.111, to be confirmed); J1 on the board is wired to it. The box is bonded to PE at the inlet's earth tab.
 - **Layout consequences:** put Q1, D1 and BR1 in a row along one board edge, with the board standing off the wall on spacers; use horizontal (lay-down) TO-220 footprints or bend the leads so the tabs face the wall. Keep M3 screw holes, washers and the clearance around each tab in the board outline. The tabs touch a surface at earth potential, so keep 8 mm creepage from the tab to any board trace at a different potential.
 - **Noise:** the Q1 tab swings 165 V at 20 kHz against a grounded wall, a few tens of pF through the pad. That is common-mode noise into PE. A thicker pad lowers it but raises thermal resistance; isolated-tab packages (TO-220F style) avoid the pad at the cost of worse thermal performance. Check at bring-up.
@@ -206,6 +206,13 @@ My own engineering judgment, not from the Gemini conversation.
 
 ### Bring-up checklist
 
+**0. Insulation checks with a megger, before any mains power (do these with the controller board disconnected).**
+- **Never connect the board:** 500 V across the semiconductors, the Y capacitor (C15) or the isolated parts can destroy them. Disconnect the motor and cord from the board first. Discharge anything you tested before touching it.
+- **Motors:** each winding to the frame at 500 V DC (500-1000 V for the 240 V lathe motor): the wheel motor, the Sailrite motor and the 10EE motor. Armature and field separately, brushes lifted if you can. Aim for hundreds of megohms or more; a reading that is only a few megohms, or that falls while the voltage is applied, means damp or carbon-tracked insulation. Do the 10EE motor before anything else on the lathe.
+- **Cord, inlet and box:** with the switch on, L and N to PE (the box) at 500 V. Check that the inlet's earth tab really is bonded to the box (continuity, not megohms).
+- **Insulating pads on the heatsink wall (Q1, D1, BR1):** tab to box at 500 V with the leads shorted together and the part not yet connected to the board, or before soldering. This is the safety-critical one, since the tabs sit at switching-node and bus potential.
+- **Record:** reading, voltage, date, temperature and humidity for each item, in `docs/`, so a later drop is visible. A formal hipot test is not needed for a one-off build.
+
 **1. MUST DO: tune the gate drive resistors with a scope (R2, R3, R4) before running the motor at real bus voltage.**
 The values on the schematic (R2 10 ohm turn-on, R3 4.7 ohm turn-off, R4 10 k pull-down) came from the Gemini design and were never simulated or measured.
 They are starting points only. Do not treat them as final, and do not skip this step because the board "works".
@@ -217,7 +224,7 @@ They are starting points only. Do not treat them as final, and do not skip this 
 - **Record:** the final values and a scope capture in `docs/`, then update the schematic script and this file.
 - **Layout dependency:** the results depend on gate-loop length. Repeat the check on the real PCB, not just the prototype wiring.
 
-**2. Other first-power checks (in order):** continuity and isolation between `HOT_GND` and `GND`; the aux rails (+5 V, +15 V isolated, +3.3 V) with the bridge unpowered, including the 15 V brick output at its real light load (expect near 15 V, not high);
+**2. Other first-power checks (in order, after item 0):** continuity and isolation between `HOT_GND` and `GND`; the aux rails (+5 V, +15 V isolated, +3.3 V) with the bridge unpowered, including the 15 V brick output at its real light load (expect near 15 V, not high);
 the PWM line held low at reset; the current-sense zero reading at no load; then the overcurrent trip (COMP3) with the threshold set low.
 
 **3. Calibrate the armature voltage channel (VSW_SENSE, section G) once the bus is up.**
