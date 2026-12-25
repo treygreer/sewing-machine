@@ -50,8 +50,8 @@ Generated from the schematic (`hw/rev0/sewing-rev0.kicad_sch`) on 2026-12-24 and
 | R12,R13,R14,R15 | 4 | 10k pullup | 0805 | — | DigiKey  | — | — | Suggested, not checked | generic |
 | R16 | 1 | 1k | 0805 | — | DigiKey  | — | — | Suggested, not checked | LED series resistor |
 | R17 | 1 | 1M GND-PE bleed | 1206 | — | DigiKey  | — | — | Suggested, not checked | Voltage rating at least 200 V |
-| U4 | 1 | AMC1311B | DWV wide SOIC-8 | AMC1311BDWVR | DigiKey  | — | — | Suggested, not checked | Isolated amplifier, 0-2 V input, 3.0-5.5 V high side. Price and stock not checked. Footprint in KiCad is a placeholder |
-| U5 | 1 | L78L33ACUTR | SOT-89 | L78L33ACUTR | DigiKey  | — | — | Suggested, not checked | 3.3 V for U4 high side from +15V_ISO. Verify SOT-89 pinout |
+| U4 | 1 | AMC1311-Q1 | DWV wide SOIC-8 | AMC1311QDWVRQ1 | DigiKey 296-50940-1-ND | $6.78 | 1,006 (DigiKey export 2026-12-25) | Suggested, not checked | Isolated amplifier, 0-2 V input, 4.5-5.5 V high side, AEC-Q100. No-B version: gain error 1% max (calibrated out at bring-up), drift 40 ppm/C max. Replaces AMC1311BDWVR (0 stock, 26 wk). Footprint in KiCad is a placeholder |
+| U5 | 1 | L78L05ACUTR | SOT-89 | L78L05ACUTR | DigiKey  | — | — | Suggested, not checked | 5 V for U4 high side from +15V_ISO. Verify SOT-89 pinout; stock not checked |
 | U6 | 1 | MCP6001T-I/OT | SOT-23-5 | MCP6001T-I/OT | DigiKey  | — | — | Suggested, not checked | Diff to single-ended, gain 1.5. 0.6 V/us slew: sample 10 us or more after a PWM edge, or use a faster op amp |
 | R22,R23,R24 | 3 | 330k | 1206 | — | DigiKey  | — | — | Suggested, not checked | Switch-node divider top, 0.1%, 200 V rated. Ratio accuracy sets the back-EMF accuracy |
 | R25 | 1 | 10k | 0805 | — | DigiKey  | — | — | Suggested, not checked | Divider bottom, 0.1%. Ratio 100:1 |
@@ -70,7 +70,7 @@ Generated from the schematic (`hw/rev0/sewing-rev0.kicad_sch`) on 2026-12-24 and
 | RV1 | 1 | MOV 150 VAC 14 mm | Disc D15.5 | MOV-14D241K | DigiKey  | $0.33 | Search listing: ~16,500 | Suggested, not checked | 150 VAC max, 240 V varistor, 4.5 kA. Replaces S14K150 (not on DigiKey). Alternate Panasonic ERZ-V14D241. Do NOT use Yageo 151KD14 (95 VAC). Check clamp voltage against the 400 V bus cap; footprint D15.5 mm body, W5.4 mm is an estimate |
 | (off-board) | 3 | DRV5023AJ Hall switch SOT-23 | 2 quadrature tach + 1 index | DRV5023AJQDBZR | DigiKey  | — | Search listing: conflicting, thousands | Suggested, not checked | Unipolar: all magnets same pole facing the sensor; order 6 for spares; not on the PCB. SOT-23 (TO-92 was out of stock): mount on a small breakout PCB with a pull-up and cable pads. Alternate TO-92 DRV5023AJQLPG |
 
-**Priced subtotal (verified parts only, qty 1 each):** $61.77. Passives, connectors, bridge, fuse, MOV, NTC, bus capacitor and Hall switch are not priced yet.
+**Priced subtotal (verified parts only, qty 1 each):** $68.55. Passives, connectors, bridge, fuse, MOV, NTC, bus capacitor and Hall switch are not priced yet.
 
 **Spares to add:** ROE-0515S, IRM-10-5, SIHP15N50E-GE3, UCC5350SBDR, STPSC10G065DY.
 

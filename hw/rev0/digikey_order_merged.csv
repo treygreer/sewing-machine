@@ -6,8 +6,8 @@ Quantity,Part Number,Customer Reference
 3,497-STPSC10G065DY-ND,D1 SiC freewheel diode [verified]
 2,1866-3032-ND,PS1 IRM-10-5 AC-DC module [verified]
 3,ROE-0515S-ND,PS2 ROE-0515S isolated 15 V brick [verified]
-3,AMC1311BDWVR,U4 isolated amplifier (section G) [MPN not checked]
-3,L78L33ACUTR,"U5 3.3 V regulator, verify SOT-89 pinout [MPN not checked]"
+3,296-50940-1-ND,U4 isolated amplifier AMC1311QDWVRQ1 cut tape (section G) [DigiKey CSV export 2026-12-25: 1006 in stock]
+3,L78L05ACUTR,"U5 5 V regulator, verify SOT-89 pinout [MPN not checked]"
 3,MCP6001T-I/OT,U6 op amp [MPN not checked]
 2,495-B43548B5477M060-ND,C1 470 uF 450 V snap-in TDK B43548B5477M060 (Nichicon and Rubycon 400 V parts were out of stock) [DigiKey CSV export 2026-12-25: 414 in stock]
 2,495-4717-ND,C2 2u2 450 V film TDK B32672P4225K000 (alternate Panasonic ECW-FE2W225J) [MPN not checked]

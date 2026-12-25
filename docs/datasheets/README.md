@@ -10,7 +10,8 @@ Vendor PDFs used for this design. One large file is not committed:
 | NUCLEO-G474RE_UM2505.pdf | Nucleo-64 board | covers the G491RE board's pin layout |
 | UCC5350_gate-driver.pdf | U1 gate driver | |
 | TMCS1100_current-sensor.pdf | U3 current sensor | A2 = 100 mV/A |
-| AMC1311_isolated-amplifier.pdf | U4 armature voltage amp | |
+| AMC1311_isolated-amplifier.pdf | AMC1311 and AMC1311B | |
+| TI_AMC1311-Q1_isolated-amplifier.pdf | U4 AMC1311QDWVRQ1 | high side 4.5-5.5 V, gain error 1% max |
 | MeanWell_IRM-10_acdc.pdf, RECOM_ROE-0515S_dcdc.pdf | PS1, PS2 | |
 | Vishay_SIHP15N50E_mosfet.pdf | Q1 | |
 | DRV5023_hall-switch_off-board.pdf | tach/index Hall sensors | unipolar switch |
@@ -19,5 +20,5 @@ Vendor PDFs used for this design. One large file is not committed:
 | TDK_B43548_bus-capacitor.pdf | C1 B43548B5477M060 | ripple 3.38 A at 105 C (IAC,R), case 35 x 45 |
 | Rubycon_HXG_bus-capacitor.pdf | former C1 400HXG470MEFCSN35X40 (out of stock) | ripple current table |
 | Yageo_FMP_bleeder-resistor.pdf | R1 FMP200JR-52-47K | copy from a distributor mirror, 2020 revision |
-| ST_L78L_3v3-regulator.pdf | U5 L78L33 | |
+| ST_L78L_3v3-regulator.pdf | U5 L78L05ACUTR | L78L family sheet |
 | Microchip_MCP6001_op-amp.pdf | U6 MCP6001 | |

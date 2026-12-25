@@ -210,19 +210,19 @@
 			(pin passive line (at 0 -10.16 90) (length 5.08) (name "S" (effects (font (size 1.0 1.0)))) (number "3" (effects (font (size 1.0 1.0)))))
 		)
 	)
-	(symbol "AMC1311B"
+	(symbol "AMC1311"
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(property "Reference" "U" (at 0 7.62 0) (effects (font (size 1.27 1.27))))
-		(property "Value" "AMC1311B" (at 0 -7.62 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "AMC1311-Q1" (at 0 -7.62 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/amc1311.pdf" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "Description" "Reinforced isolated amplifier, 0-2 V single-ended input, differential output, 3.0-5.5 V high side (DWV wide SOIC-8)" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(symbol "AMC1311B_0_1"
+		(property "Description" "Reinforced isolated amplifier, 0-2 V single-ended input, differential output, 4.5-5.5 V high side (DWV wide SOIC-8); the B variant also does 3.3 V" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(symbol "AMC1311_0_1"
 			(rectangle (start -7.62 6.35) (end 7.62 -6.35) (stroke (width 0.254) (type default)) (fill (type background)))
 		)
-		(symbol "AMC1311B_1_1"
+		(symbol "AMC1311_1_1"
 			(pin power_in line (at -12.7 3.81 0) (length 5.08) (name "VDD1" (effects (font (size 1.0 1.0)))) (number "1" (effects (font (size 1.0 1.0)))))
 			(pin input line (at -12.7 1.27 0) (length 5.08) (name "IN" (effects (font (size 1.0 1.0)))) (number "2" (effects (font (size 1.0 1.0)))))
 			(pin input line (at -12.7 -1.27 0) (length 5.08) (name "SHTDN" (effects (font (size 1.0 1.0)))) (number "3" (effects (font (size 1.0 1.0)))))
@@ -233,19 +233,19 @@
 			(pin power_in line (at 12.7 -3.81 180) (length 5.08) (name "GND2" (effects (font (size 1.0 1.0)))) (number "5" (effects (font (size 1.0 1.0)))))
 		)
 	)
-	(symbol "L78L33"
+	(symbol "L78L05"
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(property "Reference" "U" (at 0 6.35 0) (effects (font (size 1.27 1.27))))
-		(property "Value" "L78L33ACUTR" (at 0 -11.43 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "L78L05ACUTR" (at 0 -11.43 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-89-3" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "https://www.st.com/resource/en/datasheet/l78l.pdf" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "Description" "3.3 V 100 mA linear regulator, SOT-89 (verify pinout: 1 OUT, 2 GND, 3 IN)" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(symbol "L78L33_0_1"
+		(property "Description" "5 V 100 mA linear regulator, SOT-89 (verify pinout: 1 OUT, 2 GND, 3 IN)" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(symbol "L78L05_0_1"
 			(rectangle (start -5.08 5.08) (end 5.08 -5.08) (stroke (width 0.254) (type default)) (fill (type background)))
 		)
-		(symbol "L78L33_1_1"
+		(symbol "L78L05_1_1"
 			(pin power_in line (at -10.16 2.54 0) (length 5.08) (name "IN" (effects (font (size 1.0 1.0)))) (number "3" (effects (font (size 1.0 1.0)))))
 			(pin power_out line (at 10.16 2.54 180) (length 5.08) (name "OUT" (effects (font (size 1.0 1.0)))) (number "1" (effects (font (size 1.0 1.0)))))
 			(pin power_in line (at 0 -10.16 90) (length 5.08) (name "GND" (effects (font (size 1.0 1.0)))) (number "2" (effects (font (size 1.0 1.0)))))
