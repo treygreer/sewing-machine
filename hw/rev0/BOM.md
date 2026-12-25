@@ -31,7 +31,8 @@ Generated from the schematic (`hw/rev0/sewing-rev0.kicad_sch`) on 2026-12-24 and
 | J1 | 1 | AC IN: L / N / PE | Phoenix MKDS 1,5/3-5,08 | 1715734 | DigiKey  | — | — | Suggested, not checked | MKDS 1,5/3-5,08, 3-position, 5.08 mm; order number from Phoenix, DigiKey number not found |
 | J2 | 1 | MOTOR 1=M+ 2=M- | Phoenix MKDS 1,5/2-5,08 | (order number not found) | DigiKey  | — | — | Suggested, not checked | MKDS 1,5/2-5,08, 2-position, 5.08 mm; find the Phoenix order number; check the current and creepage rating |
 | J3 | 1 | PEDAL | JST XH 3-pin | B3B-XH-A | DigiKey  | — | — | Suggested, not checked | Plus mating XHP-3 housing and SXH-001T-P0.6 contacts (order cut tape, not the 8000-piece reel) |
-| J4 | 1 | TACH | JST XH 5-pin | B5B-XH-A | DigiKey  | — | — | Suggested, not checked | Plus mating XHP-5 housing and contacts |
+| J4 | 1 | TACH + SHIELD | JST XH 6-pin | B6B-XH-A | DigiKey  | — | — | Suggested, not checked | Plus mating XHP-6 housing and contacts; pin 6 = cable shield to GND (box end only) |
+| (box) cable gland | 1 | Sensor cable gland | PG7 nylon, 3-6.5 mm | 50.007 PABSSW | DigiKey  | — | — | TBD (spec only) | Strain relief for the shielded sensor cable (alternate M12x1.5: Jacob 50007M12BSSW). Pick thread from the box hole; locknut inclusion and stock not verified |
 | J5 | 1 | ENABLE switch | JST XH 2-pin | B2B-XH-A | DigiKey  | — | — | Suggested, not checked | Plus mating XHP-2 housing and contacts |
 | J6 | 1 | PE lug | 1x1 pin header pad | — | DigiKey  | — | — | TBD (spec only) | Real PE connection should be a chassis stud or ring lug, not a header pin |
 | J7 | 1 | NEEDLE MODE | JST XH 3-pin | B3B-XH-A | DigiKey  | — | — | Suggested, not checked | 3-position centre-off switch (UP / FREE / DOWN) via XHP-3 housing; pick a toggle or rotary switch |

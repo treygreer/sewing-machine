@@ -676,11 +676,14 @@ def section_d(sh):
     sh.sigpath([(nx + 15.24, p2[1]), (nx + 20.32, p2[1])], "PEDAL")
     sh.J(nx + 15.24, p2[1])
     # tach: three channels fanned out so no wires cross
-    sh.place("Connector_Generic:Conn_01x05", "J4", "TACH", fpx % (5, 5), 275.59, 91.44, mirror=True,
-             tref=(-3.81, -11.43, "center"), tval=(-3.81, 15.24, "center"))
-    q = [sh.P("J4", i) for i in range(1, 6)]
+    sh.place("Connector_Generic:Conn_01x06", "J4", "TACH + SHIELD", fpx % (6, 6), 275.59, 91.44, mirror=True,
+             tref=(-3.81, -12.7, "center"), tval=(-3.81, 16.51, "center"))
+    q = [sh.P("J4", i) for i in range(1, 7)]
     sh.pwr([q[0], (q[0][0] + 3.81, q[0][1]), (q[0][0] + 3.81, q[0][1] - 5.08)], "+3V3")
     sh.pwr([q[4], (q[4][0] + 3.81, q[4][1]), (q[4][0] + 3.81, q[4][1] + 5.08)], "GND")
+    sh.W(q[5], (q[5][0] + 3.81, q[5][1]))
+    sh.J(q[5][0] + 3.81, q[5][1])
+    sh.note("J4: 1 3V3, 2 A, 3 B, 4 INDEX, 5 GND, 6 SHIELD.", 271, 36)
     turn = {4: 292.1, 3: 297.18, 2: 302.26}
     rows = {2: 124.46, 3: 160.02, 4: 195.58}
     names = {2: ("R9", "R12", "C11", "TACH_A"), 3: ("R10", "R13", "C12", "TACH_B"), 4: ("R11", "R14", "C13", "INDEX")}

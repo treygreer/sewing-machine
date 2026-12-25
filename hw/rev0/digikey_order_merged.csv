@@ -18,10 +18,10 @@ Quantity,Part Number,Customer Reference
 2,1715734,J1 AC in Phoenix MKDS 1.5/3-5.08 order number [from search listing]
 2,MKDS 1.5/2-5.08,J2 motor Phoenix 2-pos: ORDER NUMBER NOT FOUND [unmatched]
 3,B3B-XH-A,"J3, J7, J9 JST XH 3-pin headers [MPN not checked]"
-1,B5B-XH-A,J4 JST XH 5-pin header [MPN not checked]
+1,B6B-XH-A,J4 JST XH 6-pin header [MPN not checked]
 2,B2B-XH-A,"J5, J8 JST XH 2-pin headers [MPN not checked]"
 4,XHP-3,mating XH 3-pin housing [MPN not checked]
-2,XHP-5,mating XH 5-pin housing [MPN not checked]
+2,XHP-6,mating XH 6-pin housing [MPN not checked]
 3,XHP-2,mating XH 2-pin housing [MPN not checked]
 30,455-1135CT-ND,XH crimp contacts SXH-001T-P0.6 CUT TAPE not reel (15 needed) [number from search listing; confirm it shows cut tape]
 5,LTST-C171KRKT,D2 red 0805 LED [MPN not checked]
@@ -47,3 +47,4 @@ Quantity,Part Number,Customer Reference
 2,495-2100-ND,RT1 NTC 5 ohm 5 A inrush limiter TDK B57237S0509M000 (alternates Eaton ICL500D13MIC or Cantherm MF72-005D13) [specs verified in datasheet; DigiKey number from search listing]
 2,FMP200JR-52-47K,R1 47k 2W bleeder Yageo [MPN not checked]
 6,DRV5023AJQDBZR,Hall switch SOT-23 (3 needed + spares; TO-92 was out of stock) [from search listing]
+1,50.007 PABSSW,Jacob PG7 nylon cable gland 3-6.5 mm for the sensor cable [DigiKey number not confirmed; stock varies by region]

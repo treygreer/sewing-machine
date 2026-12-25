@@ -22,7 +22,7 @@ Net labels appear only where a signal crosses between blocks (PWM, ISENSE, PEDAL
 
 **Earth reference:** R17 (1 M) in parallel with C15 (4.7 nF Y2) ties the isolated `GND` to the PE lug through net label `PE`. Not a hard bond, so the cold side stays isolated. Check leakage and touch-current limits if this ever becomes a product.
 
-**J4 tach connector pinout:** 1 +3V3, 2 HALL_A, 3 HALL_B, 4 HALL_INDEX, 5 GND (power on the ends so the signals fan out without crossing).
+**J4 tach connector pinout:** 1 +3V3, 2 HALL_A, 3 HALL_B, 4 HALL_INDEX, 5 GND, 6 cable shield (tied to GND; power on the ends so the signals fan out without crossing).
 
 Part pinouts were checked against datasheets: UCC5350SB (SLLSER8J Table 5-1), TMCS1100 (D package), RECOM ROE (SIP4: 1 -Vin, 2 +Vin, 3 -Vout, 4 +Vout), Mean Well IRM-10 (1 AC/N, 2 AC/L, 3 -Vo, 4 +Vo, as KiCad's IRM-10 symbol).
 The MOSFET, regulator and Mean Well symbols are simple project symbols; check their pin numbers against datasheets before layout.
