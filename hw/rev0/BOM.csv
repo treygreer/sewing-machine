@@ -40,16 +40,13 @@ R8,1,1M pulldown,0805,Any,,DigiKey,,,,"Suggested, not checked",generic
 "R12,R13,R14,R15",4,10k pullup,0805,Any,,DigiKey,,,,"Suggested, not checked",generic
 R16,1,1k,0805,Any,,DigiKey,,,,"Suggested, not checked",LED series resistor
 R17,1,1M GND-PE bleed,1206,Any,,DigiKey,,,,"Suggested, not checked",Voltage rating at least 200 V
-U4,1,AMC1311-Q1,DWV wide SOIC-8,Texas Instruments,AMC1311QDWVRQ1,DigiKey,296-50940-1-ND,6.78,"1,006 (DigiKey export 2026-12-25)","Suggested, not checked","Isolated amplifier, 0-2 V input, 4.5-5.5 V high side, AEC-Q100. No-B version: gain error 1% max (calibrated out at bring-up), drift 40 ppm/C max. Replaces AMC1311BDWVR (0 stock, 26 wk). Footprint in KiCad is a placeholder"
-U5,1,L78L05ACUTR,SOT-89,STMicroelectronics,L78L05ACUTR,DigiKey,,,,"Suggested, not checked",5 V for U4 high side from +15V_ISO. Verify SOT-89 pinout; stock not checked
-U6,1,MCP6001T-I/OT,SOT-23-5,Microchip,MCP6001T-I/OT,DigiKey,,,,"Suggested, not checked","Diff to single-ended, gain 1.5. 0.6 V/us slew: sample 10 us or more after a PWM edge, or use a faster op amp"
+U4,1,AMC0311R-Q1,DWV wide SOIC-8,Texas Instruments,AMC0311RQDWVRQ1,DigiKey,296-AMC0311RQDWVRQ1CT-ND,7.29,792 (DigiKey export 2026-12-25),"Suggested, not checked","Reinforced isolated amplifier, 2.25 V input, single-ended output ratiometric to REFIN (tied to 3.3 V), 3.0-5.5 V both sides, gain error 0.25% max, AEC-Q100. Input below about 0.12 V is not linear. Replaces AMC1311 (0 stock) and removes the diff amp. Footprint in KiCad is a placeholder"
+U5,1,L78L33ACUTR,SOT-89,STMicroelectronics,L78L33ACUTR,DigiKey,,,,"Suggested, not checked",3.3 V for U4 high side from +15V_ISO. Verify SOT-89 pinout; stock not checked
 "R22,R23,R24",3,330k,1206,Any,,DigiKey,,,,"Suggested, not checked","Switch-node divider top, 0.1%, 200 V rated. Ratio accuracy sets the back-EMF accuracy"
 R25,1,10k,0805,Any,,DigiKey,,,,"Suggested, not checked","Divider bottom, 0.1%. Ratio 100:1"
-"R26,R27",2,10k,0805,Any,,DigiKey,,,,"Suggested, not checked",0.1% preferred (diff amp matching)
-"R28,R29",2,15k,0805,Any,,DigiKey,,,,"Suggested, not checked",0.1% preferred (diff amp matching)
 R30,1,100R,0805,Any,,DigiKey,,,,"Suggested, not checked",ADC input filter
 C20,1,22p,0805,Any,,DigiKey,,,,"Suggested, not checked","C0G, divider bottom"
-"C21,C22,C24,C25",4,100n,0805,Any,,DigiKey,,,,"Suggested, not checked","Decoupling for U4 both sides, U5 output, U6"
+"C21,C22,C24",3,100n,0805,Any,,DigiKey,,,,"Suggested, not checked",Decoupling for U4 both sides and the U5 output
 C23,1,330n,0805,Kyocera AVX,KGM21AR71E334KU,DigiKey,,,,"Suggested, not checked","U5 input, 25 V or higher. Samsung CL21B334KAFNNNE is obsolete; Murata GRM21BR71E334KA01L is Last Time Buy (47,505 in stock 2026-12-25). Kyocera stock not checked"
 C26,1,1n,0805,Any,,DigiKey,,,,"Suggested, not checked",ADC input filter
 R18,1,2k2 min load,1206,Any,,DigiKey,,,,"Suggested, not checked",Keeps the ROE-0515S above its 10% load minimum

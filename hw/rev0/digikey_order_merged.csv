@@ -6,9 +6,8 @@ Quantity,Part Number,Customer Reference
 3,497-STPSC10G065DY-ND,D1 SiC freewheel diode [verified]
 2,1866-3032-ND,PS1 IRM-10-5 AC-DC module [verified]
 3,ROE-0515S-ND,PS2 ROE-0515S isolated 15 V brick [verified]
-3,296-50940-1-ND,U4 isolated amplifier AMC1311QDWVRQ1 cut tape (section G) [DigiKey CSV export 2026-12-25: 1006 in stock]
-3,L78L05ACUTR,"U5 5 V regulator, verify SOT-89 pinout [MPN not checked]"
-3,MCP6001T-I/OT,U6 op amp [MPN not checked]
+3,296-AMC0311RQDWVRQ1CT-ND,U4 isolated amplifier AMC0311RQDWVRQ1 cut tape (section G) [DigiKey CSV export 2026-12-25: 792 in stock; confirm CT number]
+3,L78L33ACUTR,"U5 3.3 V regulator, verify SOT-89 pinout [MPN not checked]"
 2,495-B43548B5477M060-ND,C1 470 uF 450 V snap-in TDK B43548B5477M060 (Nichicon and Rubycon 400 V parts were out of stock) [DigiKey CSV export 2026-12-25: 414 in stock]
 2,495-4717-ND,C2 2u2 450 V film TDK B32672P4225K000 (alternate Panasonic ECW-FE2W225J) [MPN not checked]
 2,GBU8J-E3/45,BR1 bridge rectifier 600 V 8 A [MPN not checked]
@@ -44,8 +43,7 @@ Quantity,Part Number,Customer Reference
 10,RC1206FR-072K2L,R18 2k2 1206 [MPN not checked]
 10,RC1206FR-071ML,R17 1M 1206 [MPN not checked]
 10,RT1206BRD07330KL,R22-R24 330k 0.1% 1206 [MPN not checked]
-10,RT0805BRD0710KL,R25-R27 10k 0.1% 0805 [MPN not checked]
-10,RT0805BRD0715KL,"R28, R29 15k 0.1% 0805 [MPN not checked]"
+10,RT0805BRD0710KL,R25 10k 0.1% 0805 [MPN not checked]
 2,495-2100-ND,RT1 NTC 5 ohm 5 A inrush limiter TDK B57237S0509M000 (alternates Eaton ICL500D13MIC or Cantherm MF72-005D13) [specs verified in datasheet; DigiKey number from search listing]
 2,FMP200JR-52-47K,R1 47k 2W bleeder Yageo [MPN not checked]
 6,DRV5023AJQDBZR,Hall switch SOT-23 (3 needed + spares; TO-92 was out of stock) [from search listing]
