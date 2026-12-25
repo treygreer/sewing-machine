@@ -173,6 +173,12 @@ My own engineering judgment, not from the Gemini conversation.
 - **Cost:** about $8-10 in parts (AMC1311B, small LDO, op amp, 1206 divider resistors and passives). Prices not yet checked for U4, U5, U6. The KiCad footprint for U4 is a placeholder; the real part is the wide-body DWV SOIC-8 and the creepage across it matters.
 - **Field stage (Rev 0a):** field current is already reserved (PA7, own TMCS1100). Field voltage needs no new hardware: it is duty times the VBUS sample, and field voltage divided by field current gives the winding resistance (a field temperature proxy). A true field-terminal measurement would be one more AMC1311 channel, about $5, populated later.
 
+### Bus capacitor sizing (decided 2026-12-24, sewing machine only)
+- **Choice:** C1 470 uF 400 V snap-in (Rubycon 400HXG470MEFCSN35X40), C2 2.2 uF 450 V film next to Q1/D1. 400 V because the S14K150 varistor clamps near 390 V. Ripple current about 2 A rms, so the part needs 2.8 A or more at 120 Hz.
+- **Sim with bus feedforward** (`duty = loop output x 165 / Vbus`, sim argument 7; assumed Sailrite-like motor Ra 8, La 30 mH, Ke 0.16, J 0.002, load 0.05 N.m; build flags in the sim header): below the duty cap the speed ripple is 0 rpm p-p at 4000, 2000 and 600 rpm for 100, 220 and 470 uF, with and without feedforward. The loops already reject the 120 Hz ripple, so feedforward changes nothing visible here. The 100 uF bus ripple is 52-58 V p-p at 1.3 A load, 10 V p-p at 0.5 A.
+- **What the cap does change:** the top speed with the 65% duty cap (target 6000 rpm, the loop saturates): nominal line 4757 / 5308 / 5525 rpm for 100 / 220 / 470 uF; low line (108 V AC) 4262 / 4762 / 4960 rpm. Even 470 uF cannot reach 6000 rpm on this assumed motor: the duty cap, not the capacitor, is the main limit. Revisit DUTY_MAX_PERMILLE if full motor speed matters (the wheel and the machine's 220 balance-wheel rpm need about 6000 motor rpm).
+- **Conclusion:** a smaller cap (about 220 uF) would cost little at the speeds a sewing machine normally uses, but costs top speed and adds mains-side peak current. Staying with 470 uF. Feedforward is still a good firmware feature; it needs the VBUS sample from section G. Motor values are assumptions, so repeat with measured Ra, La, Ke and J.
+
 ### Dev-environment continuity for the lathe
 - Same STM32G4 family, so peripherals (TIM1/HRTIM, COMP/DAC, ADC) carry over.
 - Keep a portable control core separate from board-specific code. Planned layout: `firmware/common`, `firmware/sewing`, `hw/`, `docs/`, `tools/`.

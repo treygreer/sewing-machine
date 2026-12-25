@@ -7,7 +7,8 @@
  * Replace them with measured values (Ra, La, Ke, J) before trusting absolute numbers.
  *
  * Build: gcc -std=c99 -O2 -I app sim/sim.c app/loops.c app/pid.c app/tach.c -lm -o sim.exe
- * Run:   sim.exe [speed_loop_hz] [tach_counts_per_motor_rev] [bus_cap_uF] [load_Nm] [estimator 0=window 1=edge-timing] [target_rpm]
+ * Run:   sim.exe [speed_loop_hz] [tach_counts_per_motor_rev] [bus_cap_uF] [load_Nm] [estimator 0=window 1=edge-timing] [target_rpm] [bus feedforward 0/1]
+ *        Motor and line can be overridden at build time, e.g. -DRA=8 -DLA=0.03 -DKE=0.16 -DJROT=0.002 -DVAC_PK=152.7
  */
 #include <math.h>
 #include <stdio.h>
@@ -16,15 +17,27 @@
 #include "tach.h"
 
 /* ---- Assumed motor and load ---- */
-#define RA        2.0     /* ohm */
-#define LA        0.010   /* H */
-#define KE        0.5     /* V.s/rad (= N.m/A) */
-#define JROT      0.02    /* kg.m^2 */
-#define BVISC     0.002   /* N.m.s/rad */
+#ifndef RA
+#define RA 2.0   /* ohm */
+#endif
+#ifndef LA
+#define LA 0.010   /* H */
+#endif
+#ifndef KE
+#define KE 0.5   /* V.s/rad (= N.m/A) */
+#endif
+#ifndef JROT
+#define JROT 0.02   /* kg.m^2 */
+#endif
+#ifndef BVISC
+#define BVISC 0.002   /* N.m.s/rad */
+#endif
 #define LOAD_STEP_T 1.5   /* s */
 
 /* ---- Power stage ---- */
-#define VAC_PK    169.7   /* 120 V RMS nominal; set 186.7 for 132 V high line */
+#ifndef VAC_PK
+#define VAC_PK 169.7   /* 120 V RMS nominal; 186.7 = 132 V high line; 152.7 = 108 V low line */
+#endif
 #define RSRC      1.5     /* ohm: fuse + hot NTC + line */
 #define VBR       1.8     /* two bridge diodes */
 #define VF_D      1.4     /* SiC diode Vf */
@@ -56,6 +69,8 @@ int main(int argc, char **argv)
     double load_nm  = argc > 4 ? atof(argv[4]) : 0.7;
     int est_mt      = argc > 5 ? atoi(argv[5]) : 0;
     double target   = argc > 6 ? atof(argv[6]) : 800.0;
+    int ff          = argc > 7 ? atoi(argv[7]) : 0;
+    double rl_min = 1e9, rl_max = -1e9, rl_sum = 0; long rl_n = 0, sat_n = 0, per_n = 0;
     tach_mt_t tmt; tach_init(&tmt, 1.0f / (float)DT, (float)cpr);
     double rmin = 1e9, rmax = -1e9;
 
@@ -105,6 +120,8 @@ int main(int argc, char **argv)
                 i_cmd = speed_loop_step((float)rpm_cmd, (float)rpm_meas, (float)tsp);
             }
             duty = current_loop_step((float)i_cmd, (float)i_meas, (float)TPWM);
+            if (ff) { duty *= 165.0 / vbus; if (duty > 0.65) duty = 0.65; }   /* bus feedforward: loop output is a fraction of 165 V */
+            if (t >= 2.7) { per_n++; if (duty >= 0.649) sat_n++; }
             if (rpm_cmd == 0.0) { loops_reset(); duty = 0; i_cmd = 0; }
             period++;
         }
@@ -140,6 +157,7 @@ int main(int argc, char **argv)
         double rpm = w * 30.0 / M_PI;
         if (rpm > peak_rpm) peak_rpm = rpm;
         if (t_rise < 0 && rpm >= 0.9 * target) t_rise = t - 0.1;
+        if (t >= 2.7) { if (rpm < rl_min) rl_min = rpm; if (rpm > rl_max) rl_max = rpm; rl_sum += rpm; rl_n++; }
         if (t >= 1.2 && t < 1.45) { if (rpm < rmin) rmin = rpm; if (rpm > rmax) rmax = rpm; }
         if (t < 1.0 && i > i_start_pk) i_start_pk = i;
         if (t > LOAD_STEP_T) { if (rpm < dip_min) dip_min = rpm; if (fabs(rpm - target) > 0.02 * target) t_rec = t - LOAD_STEP_T; }
@@ -180,6 +198,8 @@ int main(int argc, char **argv)
                "          losses: FET cond %.2f W + FET sw %.2f W, diode %.2f W, motor copper %.1f W\n",
                nm[j], iavg, irms, a->ipk, a->rip_sum / a->rip_n, a->vmin, a->vmax, a->vmax - a->vmin, pf, psw, pd, pm);
     }
+    printf("Loaded window (t>2.7 s): rpm mean %.0f, min %.0f, max %.0f (p-p %.0f), duty at cap %.1f%% of PWM periods, feedforward %s\n",
+           rl_sum / rl_n, rl_min, rl_max, rl_max - rl_min, 100.0 * sat_n / per_n, ff ? "on" : "off");
     printf("After load step (t>1.5 s): min speed %.0f rpm, last time outside +/-2%% of target: %.0f ms after the step\n", dip_min, t_rec < 0 ? 0.0 : t_rec * 1e3);
     return 0;
 }
