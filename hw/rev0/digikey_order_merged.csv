@@ -1,0 +1,48 @@
+Quantity,Part Number,Customer Reference
+2,497-NUCLEO-G491RE-ND,Nucleo (1 + 1 spare; limit 20 per 30 days) [verified]
+3,296-50190-1-ND,U1 UCC5350SBDR gate driver [verified]
+3,296-TMCS1100A2QDRCT-ND,U3 TMCS1100A2QDR current sensor [verified]
+3,SIHP15N50E-GE3-ND,Q1 500 V MOSFET [verified]
+3,497-STPSC10G065DY-ND,D1 SiC freewheel diode [verified]
+2,1866-3032-ND,PS1 IRM-10-5 AC-DC module [verified]
+3,ROE-0515S-ND,PS2 ROE-0515S isolated 15 V brick [verified]
+3,AMC1311BDWVR,U4 isolated amplifier (section G) [MPN not checked]
+3,L78L33ACUTR,"U5 3.3 V regulator, verify SOT-89 pinout [MPN not checked]"
+3,MCP6001T-I/OT,U6 op amp [MPN not checked]
+2,400HXG470MEFCSN35X40,C1 470 uF 400 V snap-in (alternate Nichicon LGW2G471MELC40) [MPN not checked]
+2,495-4717-ND,C2 2u2 450 V film TDK B32672P4225K000 (alternate Panasonic ECW-FE2W225J) [MPN not checked]
+2,GBU8J-E3/45,BR1 bridge rectifier 600 V 8 A [MPN not checked]
+5,0215002.MXP,F1 fuse T2A 250 V 5x20 [MPN not checked]
+2,0031.8201,"F1 fuse holder, Schurter (matches footprint) [MPN not checked]"
+2,S14K150,RV1 MOV 150 VAC [MPN not checked]
+4,PPPC192LFBN-RC,"CN7/CN10 2x19 female headers, 2 per board [MPN not checked]"
+2,"MKDS 1,5/3-5,08","J1 AC in, Phoenix 3-pos [MPN not checked]"
+2,"MKDS 1,5/2-5,08","J2 motor, Phoenix 2-pos [MPN not checked]"
+2,B3B-XH-A,"J3, J7 JST XH 3-pin headers [MPN not checked]"
+1,B5B-XH-A,J4 JST XH 5-pin header [MPN not checked]
+2,B2B-XH-A,"J5, J8 JST XH 2-pin headers [MPN not checked]"
+3,XHP-3,mating XH 3-pin housing [MPN not checked]
+2,XHP-5,mating XH 5-pin housing [MPN not checked]
+3,XHP-2,mating XH 2-pin housing [MPN not checked]
+30,SXH-001T-P0.6,XH crimp contacts (15 needed) [MPN not checked]
+5,LTST-C171KRKT,D2 red 0805 LED [MPN not checked]
+2,UVR1A101MED,"C7 100 uF 10 V electrolytic, replace with polymer or long-life if preferred [MPN not checked]"
+2,VY2472M63Y5UQ63V0,C15 4n7 Y2 safety capacitor [MPN not checked]
+25,CL21B104KBCNNNC,100n 0805 X7R (13 needed) [MPN not checked]
+10,CL21B105KAFNNNE,C5 1u 0805 [MPN not checked]
+10,CL21B102KBANNNC,1n 0805 (4 needed) [MPN not checked]
+10,CL21C220JBANNNC,C20 22p 0805 C0G [MPN not checked]
+10,CL21B334KAFNNNE,C23 330n 0805 [MPN not checked]
+10,CL21A475KPFNNNE,C16 4u7 0805 [MPN not checked]
+25,RC0805FR-0710KL,10k 1% 0805 (10 needed) [MPN not checked]
+10,RC0805FR-07100RL,"R6, R30 100R [MPN not checked]"
+10,RC0805FR-07470RL,R9-R11 470R [MPN not checked]
+10,RC0805FR-071ML,R8 1M [MPN not checked]
+10,RC0805FR-071KL,R16 1k [MPN not checked]
+10,RC0805FR-0710RL,R2 10R [MPN not checked]
+10,RC0805FR-074R7L,R3 4R7 [MPN not checked]
+10,RC1206FR-072K2L,R18 2k2 1206 [MPN not checked]
+10,RC1206FR-071ML,R17 1M 1206 [MPN not checked]
+10,RT1206BRD07330KL,R22-R24 330k 0.1% 1206 [MPN not checked]
+10,RT0805BRD0710KL,R25-R27 10k 0.1% 0805 [MPN not checked]
+10,RT0805BRD0715KL,"R28, R29 15k 0.1% 0805 [MPN not checked]"
