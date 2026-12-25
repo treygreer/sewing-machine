@@ -114,7 +114,7 @@ def morpho_tables():
     used7 = {6: "power_in", 16: "power_out", 19: "passive", 20: "passive", 22: "passive",
              28: "passive", 30: "passive", 21: "passive", 35: "passive"}
     used10 = {9: "passive", 20: "passive", 23: "passive", 17: "passive", 25: "passive",
-              29: "passive", 19: "passive", 1: "passive", 2: "passive", 4: "passive"}
+              29: "passive", 19: "passive", 1: "passive", 2: "passive", 4: "passive", 12: "passive"}
     return cn7, used7, cn10, used10
 
 
@@ -714,7 +714,7 @@ def section_e(sh):
                "CN10": {9: "GND", 20: "GND"}}
     sigpins = {"CN7": {28: "ISENSE", 30: "PEDAL", 21: "TACH_B", 35: "VSW_SENSE"},
                "CN10": {23: "PWM", 17: "TACH_A", 25: "INDEX", 29: "ENABLE", 19: "FAULT_LED",
-                       2: "MODE_UP", 1: "MODE_DOWN", 4: "SET"}}
+                       2: "MODE_UP", 1: "MODE_DOWN", 4: "SET", 12: "STATUS_LED"}}
     merged = {"CN7": [(20, 22)], "CN10": []}
     skip = {"CN7": {20, 22}, "CN10": set()}
     for ref in ("CN7", "CN10"):
@@ -734,13 +734,21 @@ def section_e(sh):
             sh.pwr([(xm, ym), (xm + 3.81, ym)], "GND")
         for num, net in sigpins[ref].items():
             sh.sig(ref, num, net)
-    # fault LED driver
-    sh.place(R, "R16", "1k", FPR, 372.7, 208.28, rot=90)
+    # panel LEDs: FAULT and STATUS are on the box, wired to J9 (series resistors stay on the board)
+    sh.place(R, "R16", "1k", FPR, 372.7, 190.5, rot=90)
     sh.sig("R16", 1, "FAULT_LED")
-    sh.place("Device:LED", "D2", "FAULT (red)", "LED_SMD:LED_0805_2012Metric", 393.7, 208.28, rot=180)
-    sh.W(("R16", 2), ("D2", 2))
-    k = sh.P("D2", 1)
-    sh.pwr([k, (k[0] + 5.08, k[1]), (k[0] + 5.08, k[1] + 5.08)], "GND")
+    sh.sig("R16", 2, "LED_F_A")
+    sh.place(R, "R31", "1k", FPR, 372.7, 200.66, rot=90)
+    sh.sig("R31", 1, "STATUS_LED")
+    sh.sig("R31", 2, "LED_S_A")
+    sh.place("Connector_Generic:Conn_01x03", "J9", "PANEL LEDS", "Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical",
+             405.0, 195.58, mirror=True, tref=(-3.81, -10.16, "center"), tval=(-3.81, -7.0, "center"))
+    sh.note("J9: 1 FAULT anode, 2 STATUS anode,", 351, 207)
+    sh.note("3 GND. LEDs are on the box.", 351, 210.5)
+    j1_, j2_, j3_ = sh.P("J9", 1), sh.P("J9", 2), sh.P("J9", 3)
+    sh.sigpath([j1_, (j1_[0] + 3.81, j1_[1])], "LED_F_A")
+    sh.sigpath([j2_, (j2_[0] + 3.81, j2_[1])], "LED_S_A")
+    sh.pwr([j3_, (j3_[0] + 3.81, j3_[1]), (j3_[0] + 3.81, j3_[1] + 5.08)], "GND")
     sh.note("Reserved for Rev 0a field stage: PA6 (CN10-13) field PWM, PA7 (CN10-15) field current.", 351, 216)
     sh.note("Jumpers: JP5 on E5V (5-6),", 351, 220)
     sh.note("JP8 (VREF+) to VDD. Verify.", 351, 224)

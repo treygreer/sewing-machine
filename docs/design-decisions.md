@@ -249,7 +249,8 @@ Scope: sewing machine only. The wheel and lathe get their own packaging later.
 - **Switches and LEDs on the box:** needle-mode switch, SET button, FAULT LED and status LED (windows or panel LEDs). Power switch is part of the inlet module.
 - **USB** (Nucleo ST-LINK) is for programming and telemetry only; use a short service opening or panel-mount extension, not required in normal use.
 - Internals: board on stand-offs with the Nucleo end toward the switch/LED panel; 8 mm hot/cold creepage; cable clamps on the pedal cable.
-- Open: connector part numbers; whether to reuse the Sailrite 4-pin socket (pin functions not yet measured); pedal terminal block on the board (J-pedal) not yet in the schematic; panel switch/LED wiring to Nucleo pins not yet documented.
+- Board connectors for the box: J3 pedal (hard-wired), J5 enable, J7 needle mode, J8 SET, J9 panel LEDs (FAULT on PC7, STATUS on PA12; series resistors R16, R31 on the board); J4 detectors and J2 motor go to the machine.
+- Open: connector part numbers for the two machine connectors; whether to reuse the Sailrite 4-pin socket (pin functions not yet measured); confirm PA12 in CubeMX; J3 is a JST XH header (a screw terminal may suit the pedal cable better).
 
 ## Rev 0 pin map corrections to the Gemini design (verified 2026-12-24)
 - Telemetry goes over **LPUART1 on PA2/PA3** (the ST-LINK virtual COM port), not USART2.

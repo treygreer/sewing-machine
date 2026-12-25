@@ -25,7 +25,8 @@ Sources, checked 2026-12-24:
 | Tach / quadrature B | PB7 | CN7-21 | TIM4_CH2 | Verified |
 | Needle index | PB10 | CN10-25 | EXTI10 (also TIM2_CH3) | Verified |
 | Run / enable switch | PB5 | CN10-29 | GPIO in, pull-up | Verified (no special function) |
-| Fault LED (external) | PC7 | CN10-19 | GPIO out | Verified |
+| Fault LED (external, via J9 pin 1) | PC7 | CN10-19 | GPIO out | Verified |
+| Status LED (external, via J9 pin 2) | PA12 | CN10-12 | GPIO out | Morpho table lists PA12; check in CubeMX that nothing else claims it (USB D+ is unused on this Nucleo) |
 | Armature (switch-node) voltage sense, section G | PC2 | CN7-35 | ADC12_IN8 (ADC2 can sample it at the same instant as ADC1 reads current on PA0) | Verified (datasheet lists PC2 ADC12_IN8) |
 | Heatsink NTC (optional, reserve) | PA4 | CN7-32 | ADC2_IN17 | Verified |
 | Telemetry (leave to ST-LINK) | PA2 / PA3 | CN10-35 / CN10-37 | LPUART1 TX/RX via ST-LINK VCP | Verified (see corrections) |

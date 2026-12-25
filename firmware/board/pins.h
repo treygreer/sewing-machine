@@ -27,6 +27,9 @@
 /* Fault LED (external): PC7, output (CN10-19) */
 #define PIN_FAULT_LED_PIN   7
 
+/* Status LED (external, J9 pin 2): PA12, output (CN10-12) */
+#define PIN_STATUS_LED_PIN  12   /* GPIOA */
+
 /* Needle mode switch (J7, centre-off, active low, external 10k pull-ups): PC8 = UP (CN10-2), PC9 = DOWN (CN10-1); both high = FREE */
 #define PIN_MODE_UP_PIN     8    /* GPIOC */
 #define PIN_MODE_DOWN_PIN   9    /* GPIOC */

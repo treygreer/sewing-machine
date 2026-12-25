@@ -16,7 +16,7 @@ C7,1,100u 10V,Radial D6.3 P2.5,Panasonic,EEU-FR1A101,DigiKey,,,,"Suggested, not 
 C15,1,4n7 Y2 250VAC,Disc D7 P5,Murata,DE2E3SA472MN3AT02F,DigiKey,,,"Search listing: ~14,000","Suggested, not checked",Safety-rated Y2 only (GND to PE network). Check lead spacing against the footprint
 C16,1,4u7 (input),0805,Any,,DigiKey,,,,"Suggested, not checked","X5R/X7R 10 V or higher, on the 5 V input of PS2"
 "CN7,CN10",2,Nucleo CN7 / CN10,2x19 socket 2.54 mm,Any,,DigiKey,,,,"Suggested, not checked","2x19 female header, 2.54 mm. Check board header height"
-D2,1,FAULT (red),0805,Any,,DigiKey,,,,"Suggested, not checked","Red 0805 LED, generic"
+D2,2,"FAULT (red), STATUS (any colour)",panel,Any,,DigiKey,,,,"Suggested, not checked","Off-board panel LEDs on the box, 3.3 V drive, 1k series resistor (about 1 mA); pick high-efficiency panel LEDs with bezels"
 (panel),1,"IEC C14 inlet: fuse, 2-pole switch, line filter","Panel mount, 6.3 mm tabs",Schurter,DD12.9321.111,DigiKey,DD12-9321-111,,"Search listing: ~1,400 (UK site)","Suggested, not checked","PROVISIONAL, from search results only. Filtered C14 inlet, 2-pole switch, 5x20 mm fuse holder, 10 A 250 V (8 A UL), 6.3 x 0.8 mm quick-connect tabs, flange (screw) mount. The fuse drawer is ordered separately (check the Schurter datasheet). Replaces on-board F1 and holder. Fuse stays 0215002.MXP T2A 250 V 5x20 (3.15 A for the wheel). Wire to J1 with 6.3 mm female crimps; earth tab to chassis and PE lug. Confirm on DigiKey"
 J1,1,AC IN: L / N / PE,"Phoenix MKDS 1,5/3-5,08",Phoenix Contact,1715734,DigiKey,,,,"Suggested, not checked","MKDS 1,5/3-5,08, 3-position, 5.08 mm; order number from Phoenix, DigiKey number not found"
 J2,1,MOTOR 1=M+ 2=M-,"Phoenix MKDS 1,5/2-5,08",Phoenix Contact,(order number not found),DigiKey,,,,"Suggested, not checked","MKDS 1,5/2-5,08, 2-position, 5.08 mm; find the Phoenix order number; check the current and creepage rating"
@@ -25,6 +25,7 @@ J4,1,TACH,JST XH 5-pin,JST,B5B-XH-A,DigiKey,,,,"Suggested, not checked",Plus mat
 J5,1,ENABLE switch,JST XH 2-pin,JST,B2B-XH-A,DigiKey,,,,"Suggested, not checked",Plus mating XHP-2 housing and contacts
 J6,1,PE lug,1x1 pin header pad,TBD,,DigiKey,,,,TBD (spec only),"Real PE connection should be a chassis stud or ring lug, not a header pin"
 J7,1,NEEDLE MODE,JST XH 3-pin,JST,B3B-XH-A,DigiKey,,,,"Suggested, not checked",3-position centre-off switch (UP / FREE / DOWN) via XHP-3 housing; pick a toggle or rotary switch
+J9,1,PANEL LEDS,JST XH 3-pin,JST,B3B-XH-A,DigiKey,,,,"Suggested, not checked","1 FAULT anode, 2 STATUS anode, 3 GND; XHP-3 housing to the box LEDs"
 J8,1,SET button,JST XH 2-pin,JST,B2B-XH-A,DigiKey,,,,"Suggested, not checked",Momentary normally-open button via XHP-2 housing
 "R19,R20,R21",3,10k pullup,0805,Any,,DigiKey,,,,"Suggested, not checked","Pull-ups on MODE_UP, MODE_DOWN, SET"
 "C17,C18,C19",3,100n,0805,Any,,DigiKey,,,,"Suggested, not checked","Debounce/noise caps on MODE_UP, MODE_DOWN, SET"
@@ -38,7 +39,7 @@ R7,1,10k,0805,Any,,DigiKey,,,,"Suggested, not checked",generic
 R8,1,1M pulldown,0805,Any,,DigiKey,,,,"Suggested, not checked",generic
 "R9,R10,R11",3,470R,0805,Any,,DigiKey,,,,"Suggested, not checked",generic
 "R12,R13,R14,R15",4,10k pullup,0805,Any,,DigiKey,,,,"Suggested, not checked",generic
-R16,1,1k,0805,Any,,DigiKey,,,,"Suggested, not checked",LED series resistor
+"R16, R31",2,1k,0805,Any,,DigiKey,,,,"Suggested, not checked","LED series resistors (FAULT, STATUS)"
 R17,1,1M GND-PE bleed,1206,Any,,DigiKey,,,,"Suggested, not checked",Voltage rating at least 200 V
 U4,1,AMC0311R-Q1,DWV wide SOIC-8,Texas Instruments,AMC0311RQDWVRQ1,DigiKey,296-AMC0311RQDWVRQ1CT-ND,7.29,792 (DigiKey export 2026-12-25),"Suggested, not checked","Reinforced isolated amplifier, 2.25 V input, single-ended output ratiometric to REFIN (tied to 3.3 V), 3.0-5.5 V both sides, gain error 0.25% max, AEC-Q100. Input below about 0.12 V is not linear. Replaces AMC1311 (0 stock) and removes the diff amp. Footprint in KiCad is a placeholder"
 U5,1,L78L33ACUTR,SOT-89,STMicroelectronics,L78L33ACUTR,DigiKey,,,,"Suggested, not checked",3.3 V for U4 high side from +15V_ISO. Verify SOT-89 pinout; stock not checked
