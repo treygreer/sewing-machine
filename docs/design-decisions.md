@@ -238,6 +238,19 @@ the PWM line held low at reset; the current-sense zero reading at no load; then 
 - Compare against the new controller at the same pedal positions: top speed, speed sag under load, and the slowest steady speed. The sim says top speed should be within a few percent of the triac with 470 uF; this measures it for real.
 - Also record the stock motor's behavior (no-load rpm and current) so the sim motor values (Ra, La, Ke, J) can be replaced with measured ones.
 
+## Sewing-machine packaging and connectors (decided 2026-12-25)
+Scope: sewing machine only. The wheel and lathe get their own packaging later.
+- **Aluminum box** with the hot parts (Q1, D1, BR1) bolted to a wall as described under "Enclosure and heat removal".
+- **Mains:** IEC inlet module (switch + fuse) on the box; J1 on the board is wired to it.
+- **Two connectors, both on the machine side:**
+  1. **Motor** (J2: M+ / M-, up to about 165 V DC). Locking, shrouded, rated well above 165 V, keyed differently from the detector connector.
+  2. **Detectors** (3.3 V, GND, tach A, tach B, needle index = 5 pins). Cold side, finger-safe.
+- **Pedal: no connector.** The pedal cable goes through a cable gland with a clamp and is wired to the board terminals inside the box.
+- **Switches and LEDs on the box:** needle-mode switch, SET button, FAULT LED and status LED (windows or panel LEDs). Power switch is part of the inlet module.
+- **USB** (Nucleo ST-LINK) is for programming and telemetry only; use a short service opening or panel-mount extension, not required in normal use.
+- Internals: board on stand-offs with the Nucleo end toward the switch/LED panel; 8 mm hot/cold creepage; cable clamps on the pedal cable.
+- Open: connector part numbers; whether to reuse the Sailrite 4-pin socket (pin functions not yet measured); pedal terminal block on the board (J-pedal) not yet in the schematic; panel switch/LED wiring to Nucleo pins not yet documented.
+
 ## Rev 0 pin map corrections to the Gemini design (verified 2026-12-24)
 - Telemetry goes over **LPUART1 on PA2/PA3** (the ST-LINK virtual COM port), not USART2.
 - The PA15/TIM2 tach input was dropped. PA15 is JTDI and shares Morpho solder bridges. Tach is PB6/PB7 (TIM4) with index on PB10.
