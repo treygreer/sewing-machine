@@ -1,0 +1,293 @@
+"""Generate hw/rev0/sewing-rev0.kicad_pcb: board outline, isolation moat, and a first-pass PLACEMENT (no routing).
+
+KiCad cannot "update PCB from schematic" headless, so this script does the same job: it exports the netlist with
+kicad-cli, loads each footprint from KiCad's libraries, assigns pad nets, and places the parts by block.
+
+Run with KiCad's bundled Python (after regenerating the schematic if it changed):
+    "<KiCad>/bin/python.exe" -I tools/gen_rev0_pcb.py
+
+Edit PLACE below, not the .kicad_pcb, or your changes are lost the next time this runs. Once you start hand-editing
+the board in KiCad, stop running this script (it overwrites the file).
+
+Board frame: x to the right, y down, origin at the board's top-left corner (mm). The whole thing is shifted by
+SHEET_OFFSET when written so it sits inside the A4 page.
+"""
+import os
+import subprocess
+import sys
+import tempfile
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from kisexp import parse, find  # noqa: E402
+import pcbnew  # noqa: E402
+
+KICAD = os.environ.get("KICAD_DIR", r"C:\Users\tgreer\AppData\Local\Programs\KiCad\10.0")
+FPDIR = os.path.join(KICAD, "share", "kicad", "footprints")
+ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+HW = os.path.join(ROOT, "hw", "rev0")
+SCH = os.path.join(HW, "sewing-rev0.kicad_sch")
+PCB = os.path.join(HW, "sewing-rev0.kicad_pcb")
+
+MM = pcbnew.FromMM
+SHEET_OFFSET = (40.0, 30.0)
+
+# ---- board frame ---------------------------------------------------------------------------------------------
+W, H = 202.0, 122.0
+MOAT_X = 98.0           # centre of the hot/cold moat
+MOAT_W = 8.0            # keep copper out of this band except where a part straddles it
+NUC_X0 = W - 75.0       # left edge of the Nucleo-64 plate (70 wide)
+NUC_Y0 = 4.0            # top of the Nucleo plate (USB end, toward the front panel)
+# Nucleo-64 Morpho geometry, taken from KiCad's STM32 Nucleo-64 template (shield outline 70 x 57.5, plate 70 x 82.5)
+CN7_X = NUC_X0 + 3.25
+CN10_X = NUC_X0 + 64.21
+MORPHO_Y0 = NUC_Y0 + 25.0 + 6.74
+NUC_HOLES = [(NUC_X0 + 10.87, NUC_Y0 + 25 + 2.93), (NUC_X0 + 59.13, NUC_Y0 + 25 + 4.2), (NUC_X0 + 43.89, NUC_Y0 + 25 + 54.9)]
+BOARD_HOLES = [(5, 5), (W - 5, 5), (5, H - 5), (W - 5, H - 5), (MOAT_X - 21, 60)]
+
+# ref -> (x, y, rotation) : the CENTRE of the footprint's courtyard goes at (x, y).
+# Block A, mains and bus (hot)
+PLACE = {
+    "J1": (8.5, 18, 90), "J6": (8, 38, 0),
+    "RV1": (31, 12, 0), "RT1": (54, 11, 0),
+    "C15": (MOAT_X, 47, 0), "R17": (MOAT_X + 10, 47, 0),
+    "C1": (24, 62, 0), "C2": (62, 56, 0), "R1": (62, 72, 0),
+    # heat-sink row along the bottom edge: tabs face the wall, M3 hole inside the outline
+    "BR1": (28, 100, 180), "D1": (55, 100, 180), "Q1": (79, 100, 180),
+    "CS1": (47, 86, 0), "RS1": (84, 84, 0), "C27": (28, 90, 0),
+    # Block B, gate drive and current sense
+    "U1": (MOAT_X, 100, 180), "U3": (MOAT_X, 77, 0), "J2": (8.5, 86, 90),
+    "R2": (86, 111.5, 0), "R3": (86, 114.5, 0), "R4": (90, 108, 0),
+    # Block C, aux power
+    "PS1": (MOAT_X + 1.2, 18, 0), "PS2": (MOAT_X, 37, 180),
+    # Block G, switch-node voltage channel (hot): divider, isolated amp, 3V3 regulator
+    "R22": (86, 52, 90), "R23": (86, 58.5, 90), "R24": (86, 65, 90), "R25": (86, 71.5, 90),
+    "U4": (MOAT_X, 62, 0), "U5": (80, 40, 0),
+}
+
+# small parts placed in rows: (refs, x0, y0, dx, dy, rotation)
+ROWS = [
+    # hot side: aux rails and gate drive decoupling
+    (["C5", "C6", "C23", "R18"], 89, 40, 0, 5.5, 90),
+    (["C21", "C24"], 74, 36, 0, 5.0, 90),
+    (["C20"], 91, 68, 0, 0, 90),
+    # cold side near the aux supply and Nucleo 3V3 / 5V
+    (["C16", "C8", "C3", "C4", "C22"], MOAT_X + 10, 34, 4.6, 0, 90),
+    (["C7"], MOAT_X + 15, 42, 0, 0, 0),
+    (["R5", "R6"], MOAT_X + 12, 90, 0, 5.0, 90),
+    (["C26", "R30"], MOAT_X + 12, 70, 5.0, 0, 90),
+    # cold bottom strip: tach, pedal, switch filters
+    (["R9", "R10", "R11", "R12", "R13", "R14"], MOAT_X + 14, 104, 4.6, 0, 90),
+    (["C11", "C12", "C13"], MOAT_X + 14, 110, 4.6, 0, 90),
+    (["R7", "R8", "C10"], MOAT_X + 44, 104, 4.6, 0, 90),
+    (["R19", "R20", "R21", "C17", "C18", "C19"], MOAT_X + 62, 104, 4.6, 0, 90),
+    (["R16", "R31"], MOAT_X + 94, 104, 4.6, 0, 90),
+]
+CONNECTORS_COLD = {"J3": (MOAT_X + 55, 116, 0), "J4": (MOAT_X + 24, 116, 0), "J7": (MOAT_X + 82, 116, 0)}
+PLACE.update(CONNECTORS_COLD)
+# Nucleo sockets: fixed by the Nucleo, rotation 180 as in the template
+NUCLEO = {"CN7": (CN7_X, MORPHO_Y0), "CN10": (CN10_X, MORPHO_Y0)}
+DNP = {"CS1", "RS1", "C27"}
+HOT_NETS = {"VBUS", "HOT_GND", "/VSW", "/N", "/L_F", "HOT_3V3", "+15V_ISO"}
+
+
+def net_export():
+    out = os.path.join(tempfile.gettempdir(), "sewing-rev0.net")
+    cli = os.path.join(KICAD, "bin", "kicad-cli.exe")
+    subprocess.run([cli, "sch", "export", "netlist", "-o", out, SCH], check=True, capture_output=True)
+    t = parse(open(out, encoding="utf8").read())
+    comps = {}
+    for c in find(find(t, "components")[0], "comp"):
+        d = {str(x[0]): x[1] for x in c if isinstance(x, list) and len(x) > 1}
+        comps[d["ref"]] = (d.get("value", ""), d.get("footprint", ""))
+    padnet = {}
+    for n in find(find(t, "nets")[0], "net"):
+        name = str([x for x in n if isinstance(x, list) and x[0] == "name"][0][1])
+        for nd in find(n, "node"):
+            d = {str(x[0]): x[1] for x in nd if isinstance(x, list) and len(x) > 1}
+            padnet[(d["ref"], d["pin"])] = name
+    return comps, padnet
+
+
+def roe_footprint():
+    """RECOM ROE SIP4 (no KiCad footprint exists). Pins 1,2 (input) then 3,4 (output) from the datasheet drawing:
+    2.54 pitch within a pair, 7.62 from pin 1 to pin 3. Body 11.5 x 6.0. CHECK against the datasheet before ordering."""
+    fp = pcbnew.FOOTPRINT(pcbnew.BOARD())
+    fp.SetReference("PS2")
+    xs = [0.0, 2.54, 7.62, 10.16]
+    for i, x in enumerate(xs):
+        p = pcbnew.PAD(fp)
+        p.SetNumber(str(i + 1))
+        p.SetShape(pcbnew.PAD_SHAPE_RECT if i == 0 else pcbnew.PAD_SHAPE_CIRCLE)
+        p.SetAttribute(pcbnew.PAD_ATTRIB_PTH)
+        p.SetSize(pcbnew.VECTOR2I(MM(1.7), MM(1.7)))
+        p.SetDrillSize(pcbnew.VECTOR2I(MM(1.0), MM(1.0)))
+        p.SetLayerSet(pcbnew.PAD.PTHMask())
+        p.SetPosition(pcbnew.VECTOR2I(MM(x), 0))
+        fp.Add(p)
+    for layer, x0, y0, x1, y1, w in [(pcbnew.F_SilkS, -0.7, -3.0, 10.8, 3.0, 0.12), (pcbnew.F_CrtYd, -1.0, -3.4, 11.2, 3.4, 0.05)]:
+        r = pcbnew.PCB_SHAPE(fp)
+        r.SetShape(pcbnew.SHAPE_T_RECT)
+        r.SetStart(pcbnew.VECTOR2I(MM(x0), MM(y0)))
+        r.SetEnd(pcbnew.VECTOR2I(MM(x1), MM(y1)))
+        r.SetLayer(layer)
+        r.SetWidth(MM(w))
+        fp.Add(r)
+    return fp
+
+
+def load_fp(libname):
+    if not libname or libname == "None":
+        return roe_footprint()
+    lib, name = libname.split(":")
+    return pcbnew.FootprintLoad(os.path.join(FPDIR, lib + ".pretty"), name)
+
+
+def courtyard_bbox(fp):
+    cy = fp.GetCourtyard(pcbnew.F_CrtYd).BBox()
+    if cy.GetWidth() == 0:
+        cy = fp.GetBoundingBox(False)
+    return cy
+
+
+def place(fp, cx, cy, rot):
+    fp.SetPosition(pcbnew.VECTOR2I(0, 0))
+    fp.SetOrientationDegrees(rot)
+    bb = courtyard_bbox(fp)
+    mx = (bb.GetLeft() + bb.GetRight()) // 2
+    my = (bb.GetTop() + bb.GetBottom()) // 2
+    fp.SetPosition(pcbnew.VECTOR2I(MM(cx + SHEET_OFFSET[0]) - mx, MM(cy + SHEET_OFFSET[1]) - my))
+
+
+def line(board, layer, x0, y0, x1, y1, width=0.1):
+    s = pcbnew.PCB_SHAPE(board)
+    s.SetShape(pcbnew.SHAPE_T_SEGMENT)
+    s.SetStart(pcbnew.VECTOR2I(MM(x0 + SHEET_OFFSET[0]), MM(y0 + SHEET_OFFSET[1])))
+    s.SetEnd(pcbnew.VECTOR2I(MM(x1 + SHEET_OFFSET[0]), MM(y1 + SHEET_OFFSET[1])))
+    s.SetLayer(layer)
+    s.SetWidth(MM(width))
+    board.Add(s)
+
+
+def rect(board, layer, x0, y0, x1, y1, width=0.1):
+    line(board, layer, x0, y0, x1, y0, width)
+    line(board, layer, x1, y0, x1, y1, width)
+    line(board, layer, x1, y1, x0, y1, width)
+    line(board, layer, x0, y1, x0, y0, width)
+
+
+def text(board, layer, s, x, y, size=1.5, rot=0):
+    t = pcbnew.PCB_TEXT(board)
+    t.SetText(s)
+    t.SetLayer(layer)
+    t.SetPosition(pcbnew.VECTOR2I(MM(x + SHEET_OFFSET[0]), MM(y + SHEET_OFFSET[1])))
+    t.SetTextSize(pcbnew.VECTOR2I(MM(size), MM(size)))
+    t.SetTextThickness(MM(size / 7))
+    t.SetTextAngleDegrees(rot)
+    board.Add(t)
+
+
+def hole(board, x, y):
+    fp = pcbnew.FootprintLoad(os.path.join(FPDIR, "MountingHole.pretty"), "MountingHole_3.2mm_M3")
+    fp.SetPosition(pcbnew.VECTOR2I(MM(x + SHEET_OFFSET[0]), MM(y + SHEET_OFFSET[1])))
+    for item in fp.GraphicalItems():
+        pass
+    fp.Reference().SetVisible(False)
+    board.Add(fp)
+    return fp
+
+
+def main():
+    comps, padnet = net_export()
+    board = pcbnew.BOARD()
+    board.SetCopperLayerCount(2)
+    tb = board.GetTitleBlock()
+    tb.SetTitle("Sewing machine motor controller, Rev 0")
+    tb.SetRevision("0")
+    tb.SetComment(0, "Generated by tools/gen_rev0_pcb.py: placement only, NOT routed")
+
+    nets = {}
+    for name in sorted(set(padnet.values())):
+        ni = pcbnew.NETINFO_ITEM(board, name)
+        board.Add(ni)
+        nets[name] = ni
+
+    placed = {}
+    missing = []
+    for ref, (val, fpname) in sorted(comps.items()):
+        fp = load_fp(fpname)
+        fp.SetReference(ref)
+        fp.SetValue(val)
+        if ref in NUCLEO:
+            # The Nucleo plugs in from the BACK (as in KiCad's template), so the top side above it stays usable.
+            board.Add(fp)
+            x, y = NUCLEO[ref]
+            fp.SetPosition(pcbnew.VECTOR2I(0, 0))
+            fp.Flip(pcbnew.VECTOR2I(0, 0), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
+            fp.SetOrientationDegrees(180)
+            fp.SetPosition(pcbnew.VECTOR2I(MM(x + SHEET_OFFSET[0]), MM(y + SHEET_OFFSET[1])))
+        elif ref in PLACE:
+            place(fp, *PLACE[ref])
+        else:
+            placed[ref] = fp  # row part, positioned below
+        if ref in DNP:
+            fp.SetDNP(True)
+        for pad in fp.Pads():
+            n = padnet.get((ref, pad.GetNumber()))
+            if n in nets:
+                pad.SetNet(nets[n])
+        if ref not in NUCLEO:
+            board.Add(fp)
+        if ref not in placed:
+            placed[ref] = fp
+    # row parts
+    rowed = set()
+    for refs, x0, y0, dx, dy, rot in ROWS:
+        for i, ref in enumerate(refs):
+            if ref not in placed:
+                missing.append(ref)
+                continue
+            place(placed[ref], x0 + i * dx, y0 + i * dy, rot)
+            rowed.add(ref)
+    for ref in comps:
+        if ref not in PLACE and ref not in NUCLEO and ref not in rowed:
+            print("UNPLACED:", ref)
+    if missing:
+        print("ROW REFS NOT IN NETLIST:", missing)
+
+    # outline
+    rect(board, pcbnew.Edge_Cuts, 0, 0, W, H, 0.1)
+    for x, y in BOARD_HOLES + NUC_HOLES:
+        hole(board, x, y)
+    # moat, Nucleo plate and block labels on the User drawing layer / silkscreen
+    rect(board, pcbnew.Dwgs_User, MOAT_X - MOAT_W / 2, 0, MOAT_X + MOAT_W / 2, H, 0.15)
+    rect(board, pcbnew.Dwgs_User, NUC_X0, NUC_Y0, NUC_X0 + 70, NUC_Y0 + 82.5, 0.15)
+    text(board, pcbnew.Dwgs_User, "Nucleo-64 plate (70 x 82.5), USB end up", NUC_X0 + 3, NUC_Y0 + 3, 1.2)
+    text(board, pcbnew.Dwgs_User, "ISOLATION MOAT: only PS1 PS2 U1 U3 U4 C15 cross", MOAT_X, 58, 1.0, 90)
+    text(board, pcbnew.F_SilkS, "HOT / MAINS-REFERENCED", 30, 3.5, 1.5)
+    text(board, pcbnew.F_SilkS, "COLD / SELV", MOAT_X + 8, 3.5, 1.5)
+    text(board, pcbnew.F_SilkS, "WALL (heat sink) ->", 50, H - 2.0, 1.2)
+
+    board.Save(PCB)
+    print("wrote", PCB, "-", len(comps), "parts")
+
+    # sanity: off-board parts and courtyard overlaps
+    bx0, by0 = SHEET_OFFSET
+    out = pcbnew.BOX2I(pcbnew.VECTOR2I(MM(bx0), MM(by0)), pcbnew.VECTOR2I(MM(W), MM(H)))
+    fps = list(board.GetFootprints())
+    for fp in fps:
+        if fp.GetReference() in ("REF**", "") or fp.GetReference() in NUCLEO:
+            continue
+        bb = courtyard_bbox(fp)
+        if not out.Contains(bb):
+            print("OFF BOARD:", fp.GetReference())
+    for i, a in enumerate(fps):
+        for b in fps[i + 1:]:
+            ra, rb = a.GetReference(), b.GetReference()
+            if ra in ("REF**", "") or rb in ("REF**", "") or ra in NUCLEO or rb in NUCLEO:
+                continue
+            if courtyard_bbox(a).Intersects(courtyard_bbox(b)):
+                print("OVERLAP:", ra, rb)
+
+
+if __name__ == "__main__":
+    main()
