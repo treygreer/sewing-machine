@@ -17,13 +17,11 @@ Quantity,Part Number,Customer Reference
 4,PPPC192LFBN-RC,"CN7/CN10 2x19 female headers, 2 per board [MPN not checked]"
 2,1715734,J1 AC in Phoenix MKDS 1.5/3-5.08 order number [from search listing]
 2,MKDS 1.5/2-5.08,J2 motor Phoenix 2-pos: ORDER NUMBER NOT FOUND [unmatched]
-3,B3B-XH-A,"J3, J7, J9 JST XH 3-pin headers [MPN not checked]"
-1,B6B-XH-A,J4 JST XH 6-pin header [MPN not checked]
-1,B2B-XH-A,"J8 JST XH 2-pin header [MPN not checked]"
-4,XHP-3,mating XH 3-pin housing [MPN not checked]
-2,XHP-6,mating XH 6-pin housing [MPN not checked]
-2,XHP-2,mating XH 2-pin housing [MPN not checked]
-30,455-1135CT-ND,XH crimp contacts SXH-001T-P0.6 CUT TAPE not reel (15 needed) [number from search listing; confirm it shows cut tape]
+2,B3B-XH-A,"J3 JST XH 3-pin header (1 spare) [MPN not checked]"
+3,B6B-XH-A,"J4, J7 JST XH 6-pin headers (1 spare) [MPN not checked]"
+2,XHP-3,mating XH 3-pin housing [MPN not checked]
+3,XHP-6,mating XH 6-pin housing [MPN not checked]
+30,455-1135CT-ND,XH crimp contacts SXH-001T-P0.6 CUT TAPE not reel (about 15 needed) [number from search listing; confirm it shows cut tape]
 2,EEU-FR1A101,C7 100 uF 10 V Panasonic 5000 h 105 C (check lead spacing: -B is 5 mm) [from search listing]
 2,DE2E3SA472MN3AT02F,C15 4n7 Y2 Murata (check lead spacing) [from search listing]
 25,CL21B104KBCNNNC,100n 0805 X7R (13 needed) [MPN not checked]

@@ -729,21 +729,14 @@ def section_e(sh):
             sh.pwr([(xm, ym), (xm + 3.81, ym)], "GND")
         for num, net in sigpins[ref].items():
             sh.sig(ref, num, net)
-    # panel LEDs: FAULT and STATUS are on the box, wired to J9 (series resistors stay on the board)
+    # panel LEDs: FAULT and STATUS are on the box, wired through the front-panel header J7 (series resistors stay on the board)
     sh.place(R, "R16", "1k", FPR, 372.7, 190.5, rot=90)
     sh.sig("R16", 1, "FAULT_LED")
     sh.sig("R16", 2, "LED_F_A")
     sh.place(R, "R31", "1k", FPR, 372.7, 200.66, rot=90)
     sh.sig("R31", 1, "STATUS_LED")
     sh.sig("R31", 2, "LED_S_A")
-    sh.place("Connector_Generic:Conn_01x03", "J9", "PANEL LEDS", "Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical",
-             405.0, 195.58, mirror=True, tref=(-3.81, -10.16, "center"), tval=(-3.81, -7.0, "center"))
-    sh.note("J9: 1 FAULT anode, 2 STATUS anode,", 351, 207)
-    sh.note("3 GND. LEDs are on the box.", 351, 210.5)
-    j1_, j2_, j3_ = sh.P("J9", 1), sh.P("J9", 2), sh.P("J9", 3)
-    sh.sigpath([j1_, (j1_[0] + 3.81, j1_[1])], "LED_F_A")
-    sh.sigpath([j2_, (j2_[0] + 3.81, j2_[1])], "LED_S_A")
-    sh.pwr([j3_, (j3_[0] + 3.81, j3_[1]), (j3_[0] + 3.81, j3_[1] + 5.08)], "GND")
+    sh.note("LED_F_A / LED_S_A go to the front-panel header J7 (section F).", 351, 207)
     sh.note("Reserved for Rev 0a field stage: PA6 (CN10-13) field PWM, PA7 (CN10-15) field current.", 351, 216)
     sh.note("Jumpers: JP5 on E5V (5-6),", 351, 220)
     sh.note("JP8 (VREF+) to VDD. Verify.", 351, 224)
@@ -751,29 +744,28 @@ def section_e(sh):
 
 
 def section_f(sh):
-    """Needle mode switch (3-position, centre = FREE) and set button. Placed right of section E on the A2 sheet."""
+    """One front-panel header for all box switches and LEDs. Placed right of section E on the A2 sheet."""
     sh.box(420, 22, 495, 150)
-    sh.note("F. NEEDLE MODE, SET", 423, 28, 2.0)
+    sh.note("F. FRONT PANEL (switches and LEDs)", 423, 28, 2.0)
     fpx = "Connector_JST:JST_XH_B%dB-XH-A_1x0%d_P2.50mm_Vertical"
-    # J7: pin 1 UP, pin 2 DOWN, pin 3 common (GND). Centre-off switch: neither closed = FREE.
-    sh.place("Connector_Generic:Conn_01x03", "J7", "NEEDLE MODE", fpx % (3, 3), 430.53, 93.98, mirror=True,
-             tref=(-3.81, -6.35, "center"), tval=(-3.81, 10.16, "center"))
-    q1, q2, q3 = sh.P("J7", 1), sh.P("J7", 2), sh.P("J7", 3)
-    sh.note("J7: 1 UP, 2 DOWN, 3 GND. Centre-off switch: centre = FREE.", 423, 36)
-    sh.note("J8: momentary to GND = SET.", 423, 40)
+    # J7: 1 UP, 2 DOWN, 3 SET, 4 FAULT LED anode, 5 STATUS LED anode, 6 GND (switch common and LED cathodes)
+    sh.place("Connector_Generic:Conn_01x06", "J7", "FRONT PANEL", fpx % (6, 6), 430.53, 132.08, mirror=True,
+             tref=(-3.81, -12.7, "center"), tval=(-3.81, 16.51, "center"))
+    q = [sh.P("J7", i) for i in range(1, 7)]
+    sh.note("J7: 1 UP, 2 DOWN, 3 SET, 4 FAULT anode, 5 STATUS anode, 6 GND.", 423, 36)
+    sh.note("Switch centre = FREE; SET to GND.", 423, 40)
     ex = 459.74
-    sh.W(q1, (q1[0] + 2.54, q1[1]), (q1[0] + 2.54, 55.88), (ex, 55.88))
-    node_cell(sh, ex, 55.88, "R19", "C17", "MODE_UP")
-    sh.W(q2, (q2[0] + 5.08, q2[1]), (q2[0] + 5.08, 81.28), (ex, 81.28))
-    node_cell(sh, ex, 81.28, "R20", "C18", "MODE_DOWN")
-    sh.pwr([q3, (q3[0] + 3.81, q3[1]), (q3[0] + 3.81, q3[1] + 5.08)], "GND")
-    # J8: momentary set button to GND
-    sh.place("Connector_Generic:Conn_01x02", "J8", "SET button", fpx % (2, 2), 430.53, 124.46, mirror=True,
-             tref=(-3.81, -6.35, "center"), tval=(-3.81, 7.62, "center"))
-    t1, t2 = sh.P("J8", 1), sh.P("J8", 2)
-    sh.pwr([t2, (t2[0] + 3.81, t2[1]), (t2[0] + 3.81, t2[1] + 5.08)], "GND")
-    sh.W(t1, (ex, t1[1]))
-    node_cell(sh, ex, t1[1], "R21", "C19", "SET")
+    rows = {1: 55.88, 2: 81.28, 3: 106.68}
+    names = {1: ("R19", "C17", "MODE_UP"), 2: ("R20", "C18", "MODE_DOWN"), 3: ("R21", "C19", "SET")}
+    for pin in (1, 2, 3):
+        pt = q[pin - 1]
+        off = 2.54 * pin
+        sh.W(pt, (pt[0] + off, pt[1]), (pt[0] + off, rows[pin]), (ex, rows[pin]))
+        pull, cap, net = names[pin]
+        node_cell(sh, ex, rows[pin], pull, cap, net)
+    sh.sigpath([q[3], (q[3][0] + 3.81, q[3][1])], "LED_F_A")
+    sh.sigpath([q[4], (q[4][0] + 3.81, q[4][1])], "LED_S_A")
+    sh.pwr([q[5], (q[5][0] + 3.81, q[5][1]), (q[5][0] + 3.81, q[5][1] + 5.08)], "GND")
 
 
 def section_g(sh):

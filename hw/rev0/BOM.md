@@ -37,9 +37,7 @@ Generated from the schematic (`hw/rev0/sewing-rev0.kicad_sch`) on 2026-12-24 and
 | J4 | 1 | TACH + SHIELD | JST XH 6-pin | B6B-XH-A | DigiKey  | — | — | Suggested, not checked | Plus mating XHP-6 housing and contacts; pin 6 = cable shield to GND (box end only) |
 | (box) cable gland | 2 | Cable glands (sensor cable, pedal cable) | PG7 nylon, 3-6.5 mm | 50.007 PABSSW | DigiKey 2291-50.007PABSSW-ND | $1.40 | 424 (DigiKey page, user screenshot 2026-12-25) | Suggested, not checked | Strain relief for the shielded sensor cable. PG7 thread, thread length 8 mm (check wall thickness), bag price $1.40 each (qty 1). Alternate M12x1.5: Jacob 50007M12BSSW. Locknut inclusion not confirmed |
 | J6 | 1 | PE lug | 1x1 pin header pad | — | DigiKey  | — | — | TBD (spec only) | Real PE connection should be a chassis stud or ring lug, not a header pin |
-| J7 | 1 | NEEDLE MODE | JST XH 3-pin | B3B-XH-A | DigiKey  | — | — | Suggested, not checked | 3-position centre-off switch (UP / FREE / DOWN) via XHP-3 housing; pick a toggle or rotary switch |
-| J9 | 1 | PANEL LEDS | JST XH 3-pin | B3B-XH-A | DigiKey  | — | — | Suggested, not checked | 1 FAULT anode, 2 STATUS anode, 3 GND; XHP-3 housing to the box LEDs |
-| J8 | 1 | SET button | JST XH 2-pin | B2B-XH-A | DigiKey  | — | — | Suggested, not checked | Momentary normally-open button via XHP-2 housing |
+| J7 | 1 | FRONT PANEL | JST XH 6-pin | B6B-XH-A | DigiKey  | — | — | Suggested, not checked | One header for all box switches and LEDs: 1 UP, 2 DOWN, 3 SET, 4 FAULT LED anode, 5 STATUS LED anode, 6 GND; plus mating XHP-6 housing and contacts |
 | R19,R20,R21 | 3 | 10k pullup | 0805 | — | DigiKey  | — | — | Suggested, not checked | Pull-ups on MODE_UP, MODE_DOWN, SET |
 | C17,C18,C19 | 3 | 100n | 0805 | — | DigiKey  | — | — | Suggested, not checked | Debounce/noise caps on MODE_UP, MODE_DOWN, SET |
 | R1 | 1 | 47k 2W bleeder | Axial 9 x 4.5 mm | FMP200JR-52-47K | DigiKey  | — | — | Suggested, not checked | 2 W flame-proof metal film; about 0.75 W at high line, so 2 W not 1 W |

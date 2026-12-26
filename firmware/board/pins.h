@@ -24,14 +24,14 @@
 /* Fault LED (external): PC7, output (CN10-19) */
 #define PIN_FAULT_LED_PIN   7
 
-/* Status LED (external, J9 pin 2): PA12, output (CN10-12) */
+/* Status LED (external, J7 pin 5): PA12, output (CN10-12) */
 #define PIN_STATUS_LED_PIN  12   /* GPIOA */
 
-/* Needle mode switch (J7, centre-off, active low, external 10k pull-ups): PC8 = UP (CN10-2), PC9 = DOWN (CN10-1); both high = FREE */
+/* Needle mode switch (J7 pins 1-2, centre-off, active low, external 10k pull-ups): PC8 = UP (CN10-2), PC9 = DOWN (CN10-1); both high = FREE */
 #define PIN_MODE_UP_PIN     8    /* GPIOC */
 #define PIN_MODE_DOWN_PIN   9    /* GPIOC */
 
-/* Set button (J8, momentary to GND, active low): PC6 (CN10-4) */
+/* Set button (J7 pin 3, momentary to GND, active low): PC6 (CN10-4) */
 #define PIN_SET_PIN       6    /* GPIOC */
 
 /* Armature (switch-node) voltage PC2 (ADC12_IN8, net VSW_SENSE, 0-2.58 V for 0-200 V; AMC0311R, ratiometric to 3V3). Optional: heatsink NTC PA4 (ADC2_IN17), external break PB12 (TIM1_BKIN) */

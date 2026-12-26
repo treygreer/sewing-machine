@@ -24,14 +24,14 @@ Sources, checked 2026-12-24:
 | Tach / quadrature A | PB6 | CN10-17 | TIM4_CH1 | Verified |
 | Tach / quadrature B | PB7 | CN7-21 | TIM4_CH2 | Verified |
 | Needle index | PB10 | CN10-25 | EXTI10 (also TIM2_CH3) | Verified |
-| Fault LED (external, via J9 pin 1) | PC7 | CN10-19 | GPIO out | Verified |
-| Status LED (external, via J9 pin 2) | PA12 | CN10-12 | GPIO out | Morpho table lists PA12; check in CubeMX that nothing else claims it (USB D+ is unused on this Nucleo) |
+| Fault LED (external, via J7 pin 4) | PC7 | CN10-19 | GPIO out | Verified |
+| Status LED (external, via J7 pin 5) | PA12 | CN10-12 | GPIO out | Morpho table lists PA12; check in CubeMX that nothing else claims it (USB D+ is unused on this Nucleo) |
 | Armature (switch-node) voltage sense, section G | PC2 | CN7-35 | ADC12_IN8 (ADC2 can sample it at the same instant as ADC1 reads current on PA0) | Verified (datasheet lists PC2 ADC12_IN8) |
 | Heatsink NTC (optional, reserve) | PA4 | CN7-32 | ADC2_IN17 | Verified |
 | Telemetry (leave to ST-LINK) | PA2 / PA3 | CN10-35 / CN10-37 | LPUART1 TX/RX via ST-LINK VCP | Verified (see corrections) |
-| Needle mode UP (J7, active low) | PC8 | CN10-2 | GPIO in | Verified (Morpho table; plain GPIO) |
-| Needle mode DOWN (J7, active low) | PC9 | CN10-1 | GPIO in | Verified (Morpho table; plain GPIO) |
-| Set button (J8, active low) | PC6 | CN10-4 | GPIO in | Verified (Morpho table; plain GPIO) |
+| Needle mode UP (J7 pin 1, active low) | PC8 | CN10-2 | GPIO in | Verified (Morpho table; plain GPIO) |
+| Needle mode DOWN (J7 pin 2, active low) | PC9 | CN10-1 | GPIO in | Verified (Morpho table; plain GPIO) |
+| Set button (J7 pin 3, active low) | PC6 | CN10-4 | GPIO in | Verified (Morpho table; plain GPIO) |
 | Spare external hardware break | PB12 | CN10-16 | TIM1_BKIN | Verified (optional) |
 
 Power on Morpho: VIN CN7-24 (7-12 V), E5V CN7-6, 3V3 CN7-16, 5V CN7-18, GND CN7-8/19/20/22 and CN10-9/20, AGND CN10-32,
