@@ -280,6 +280,18 @@ All of this is cold side (3.3 V logic). All front-panel parts share one short ha
 - Nucleo power: a 12 V rail would exceed VIN's 7-12 V limit. Resolved by feeding **E5V from the 5 V rail** (set JP5 to E5V, pins 5-6; power the board before plugging in USB).
 - The Nucleo's ADC reference (JP8) may default to its on-board ~3.25 V reference. Set it to VDD for ratiometric pedal and current readings. Check on the physical board.
 
+## Potter's wheel (Brent, 1/3 hp PMDC): parts that differ from the sewing machine (note 2026-12-25)
+The sewing-machine parts are sized for about 1-2 A at the line. The wheel is a separate build; do not carry these over. Figures are estimates: read the motor nameplate (voltage, amps) first.
+- **Line current at full load:** about 4-5 A rms (about 250 W shaft, roughly 360 W in at 70% efficiency, power factor 0.6-0.7 with the bus capacitor).
+- **Fuse:** 2 A is too small; the 3.15 A noted earlier is borderline. Likely a 6.3 A slow-blow (T), chosen from the nameplate current.
+- **Inrush NTC:** the sewing machine part (RT1, TDK B57237S0509M000) is 5 A max, too small for 4-5 A continuous. Use a larger NTC, or a relay that bypasses it after start-up.
+- **Bridge (GBU8J-E3/45, 8 A):** adequate, but check heat sinking at 4-5 A.
+- **Inlet module (10 A, 120 VAC):** adequate.
+- **Q1 / D1 heat:** more loss at 4-5 A than at 1-2 A, so recheck the aluminum box heat sinking.
+- **Firmware current trip:** 12-15 A (the Brent value); fuse and trip do different jobs (wiring vs motor).
+- **Wet environment:** sealed box with gaskets and glands, no vent holes on top, mounted off the floor, drip loops, GFCI outlet. Check the inlet module's filter leakage current (Y capacitors) against the GFCI trip threshold.
+- **Open:** nameplate current and voltage, motor Ra/La/Ke/J, and whether the existing connector and cord suit the wheel's motor current.
+
 ## 10EE path (deferred)
 
 - **Front end:** a passive 240 V bridge (about 310-340 V DC) plus a **brake chopper and dump resistor** is the recommended
