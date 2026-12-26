@@ -154,7 +154,7 @@ def build_custom_lib():
         left=[("2", "AC/L", "power_in"), ("1", "AC/N", "power_in")],
         right=[("4", "+Vo", "power_out"), ("3", "-Vo", "power_out")]))
     s.append(make_symbol(
-        "SIHP15N50E", "Q", "SIHP15N50E-GE3", "Package_TO_SOT_THT:TO-220-3_Vertical",
+        "SIHP15N50E", "Q", "SIHP15N50E-GE3", "Package_TO_SOT_THT:TO-220-3_Horizontal_TabDown",
         "https://www.vishay.com/docs/91629/sihp15n50e.pdf", "500 V 14.5 A N-channel MOSFET, TO-220",
         left=[("1", "G", "input")], top=[("2", "D", "passive")], bottom=[("3", "S", "passive")], width=10.16))
     s.append(make_symbol(
@@ -527,7 +527,7 @@ def section_b(sh):
     sh.NC("U3", 6)
     sh.sigpath([sh.P("U3", 7), (sh.P("U3", 7)[0], sh.P("U3", 7)[1] + 7.62)], "ISENSE")
     # freewheel diode and switch
-    sh.place("Device:D", "D1", "STPSC10G065DY SiC 650V 10A", "Package_TO_SOT_THT:TO-220-2_Vertical", sw_x, 124.46, rot=270)
+    sh.place("Device:D", "D1", "STPSC10G065DY SiC 650V 10A", "Package_TO_SOT_THT:TO-220-2_Horizontal_TabDown", sw_x, 124.46, rot=270)
     k, an = sh.P("D1", 1), sh.P("D1", 2)
     sh.pwr([k, (k[0], k[1] - 5.08)], "VBUS")
     sh.W(an, (sw_x, mid))
@@ -545,7 +545,7 @@ def section_b(sh):
     sh.sigpath([cb2, (cb2[0], cb2[1] + 7.62)], "VSW")
     sh.note("RS1 + CS1: optional RC snubber across D1.", 175, 142)
     sh.note("C27: optional cap across J2. Not fitted.", 175, 145)
-    sh.place(LIB + ":SIHP15N50E", "Q1", "SIHP15N50E-GE3 500V", "Package_TO_SOT_THT:TO-220-3_Vertical", sw_x, 149.86,
+    sh.place(LIB + ":SIHP15N50E", "Q1", "SIHP15N50E-GE3 500V", "Package_TO_SOT_THT:TO-220-3_Horizontal_TabDown", sw_x, 149.86,
              extra={"Note": "250 V part on a 165 V bus is thin margin. Consider 300-400 V parts."})
     sh.W((sw_x, mid), ("Q1", 2))
     s = sh.P("Q1", 3)

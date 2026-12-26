@@ -49,26 +49,25 @@ BOARD_HOLES = [(5, 5), (W - 5, 5), (5, H - 5), (W - 5, H - 5), (MOAT_X - 21, 60)
 PLACE = {
     "J1": (8.5, 18, 90), "J6": (8, 38, 0),
     "RV1": (31, 12, 0), "RT1": (54, 11, 0),
-    "C15": (MOAT_X, 47, 0), "R17": (MOAT_X + 10, 47, 0),
+    "C15": (MOAT_X, 47, 0), "R17": (MOAT_X, 53, 0),
     "C1": (24, 62, 0), "C2": (62, 56, 0), "R1": (62, 72, 0),
     # heat-sink row along the bottom edge: tabs face the wall, M3 hole inside the outline
     "BR1": (28, 100, 180), "D1": (55, 100, 180), "Q1": (79, 100, 180),
     "CS1": (47, 86, 0), "RS1": (84, 84, 0), "C27": (28, 90, 0),
     # Block B, gate drive and current sense
     "U1": (MOAT_X, 100, 180), "U3": (MOAT_X, 77, 0), "J2": (8.5, 86, 90),
-    "R2": (86, 111.5, 0), "R3": (86, 114.5, 0), "R4": (90, 108, 0),
+    "R2": (91, 104, 90), "R3": (91, 109, 90), "R4": (91, 114, 90),
     # Block C, aux power
     "PS1": (MOAT_X + 1.2, 18, 0), "PS2": (MOAT_X, 37, 180),
     # Block G, switch-node voltage channel (hot): divider, isolated amp, 3V3 regulator
     "R22": (86, 52, 90), "R23": (86, 58.5, 90), "R24": (86, 65, 90), "R25": (86, 71.5, 90),
-    "U4": (MOAT_X, 62, 0), "U5": (80, 40, 0),
+    "U4": (MOAT_X, 62, 0), "U5": (66, 15, 0), "C21": (66, 24, 90), "C24": (72, 24, 90),
 }
 
 # small parts placed in rows: (refs, x0, y0, dx, dy, rotation)
 ROWS = [
     # hot side: aux rails and gate drive decoupling
     (["C5", "C6", "C23", "R18"], 89, 40, 0, 5.5, 90),
-    (["C21", "C24"], 74, 36, 0, 5.0, 90),
     (["C20"], 91, 68, 0, 0, 90),
     # cold side near the aux supply and Nucleo 3V3 / 5V
     (["C16", "C8", "C3", "C4", "C22"], MOAT_X + 10, 34, 4.6, 0, 90),
@@ -186,14 +185,64 @@ def text(board, layer, s, x, y, size=1.5, rot=0):
     board.Add(t)
 
 
+_HOLES = [0]
+
+
 def hole(board, x, y):
     fp = pcbnew.FootprintLoad(os.path.join(FPDIR, "MountingHole.pretty"), "MountingHole_3.2mm_M3")
     fp.SetPosition(pcbnew.VECTOR2I(MM(x + SHEET_OFFSET[0]), MM(y + SHEET_OFFSET[1])))
-    for item in fp.GraphicalItems():
-        pass
+    _HOLES[0] += 1
+    fp.SetReference("H%d" % _HOLES[0])
     fp.Reference().SetVisible(False)
     board.Add(fp)
     return fp
+
+
+def keepout(board, x0, y0, x1, y1):
+    z = pcbnew.ZONE(board)
+    z.SetIsRuleArea(True)
+    z.SetDoNotAllowTracks(True)
+    z.SetDoNotAllowVias(True)
+    z.SetDoNotAllowZoneFills(True)
+    z.SetDoNotAllowPads(False)
+    z.SetDoNotAllowFootprints(False)
+    z.SetLayerSet(pcbnew.LSET.AllCuMask())
+    o = pcbnew.VECTOR2I(MM(SHEET_OFFSET[0]), MM(SHEET_OFFSET[1]))
+    ol = z.Outline()
+    ol.NewOutline()
+    for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1)):
+        ol.Append(MM(x) + o.x, MM(y) + o.y)
+    z.SetZoneName("moat")
+    board.Add(z)
+
+
+def moat_keepouts(board):
+    """No tracks, vias or fills across the moat. Straddling parts keep their pad columns; the gap between the pad
+    columns (the part's own isolation barrier) stays keepout over the full height."""
+    lo, hi = MOAT_X - MOAT_W / 2, MOAT_X + MOAT_W / 2
+    keepout(board, MOAT_X - 0.6, 0, MOAT_X + 0.6, H)
+    spans = []
+    for ref in STRADDLERS:
+        fp = board.FindFootprintByReference(ref)
+        bb = courtyard_bbox(fp)
+        spans.append((pcbnew.ToMM(bb.GetTop()) - SHEET_OFFSET[1] - 1.0, pcbnew.ToMM(bb.GetBottom()) - SHEET_OFFSET[1] + 1.0))
+    spans.sort()
+    merged = []
+    for a, b in spans:
+        if merged and a <= merged[-1][1]:
+            merged[-1][1] = max(merged[-1][1], b)
+        else:
+            merged.append([a, b])
+    y = 0.0
+    for a, b in merged:
+        if a > y:
+            keepout(board, lo, y, hi, a)
+        y = b
+    if y < H:
+        keepout(board, lo, y, hi, H)
+
+
+STRADDLERS = ["U1", "U3", "U4", "PS2", "C15", "R17"]
 
 
 def main():
@@ -267,6 +316,7 @@ def main():
     text(board, pcbnew.F_SilkS, "COLD / SELV", MOAT_X + 8, 3.5, 1.5)
     text(board, pcbnew.F_SilkS, "WALL (heat sink) ->", 50, H - 2.0, 1.2)
 
+    moat_keepouts(board)
     board.Save(PCB)
     print("wrote", PCB, "-", len(comps), "parts")
 
