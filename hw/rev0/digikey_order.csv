@@ -16,7 +16,7 @@ Quantity,Part Number,Customer Reference
 2,MOV-14D241K,RV1 MOV 150 VAC 14 mm Bourns (replaces S14K150) [from search listing]
 4,PPPC192LFBN-RC,"CN7/CN10 2x19 female headers, 2 per board [MPN not checked]"
 2,1715734,J1 AC in Phoenix MKDS 1.5/3-5.08 order number [from search listing]
-2,MKDS 1.5/2-5.08,J2 motor Phoenix 2-pos: ORDER NUMBER NOT FOUND [unmatched]
+2,277-1247-ND,J2 motor Phoenix MKDSN 1.5/2-5.08 2-position 5.08 mm [25796 in stock; $0.95; same pitch as J1; check the footprint drawing]
 2,B3B-XH-A,"J3 JST XH 3-pin header (1 spare) [MPN not checked]"
 3,B6B-XH-A,"J4, J7 JST XH 6-pin headers (1 spare) [MPN not checked]"
 2,XHP-3,mating XH 3-pin housing [MPN not checked]
