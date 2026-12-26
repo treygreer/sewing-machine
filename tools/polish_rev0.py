@@ -3,7 +3,9 @@
 These are tied to the current routing and refuse to run if the expected copper is not found.
  1. VBUS link between the bridge/C1/J2 side and the C2/D1 side was a 13.5 mm run at 1.0 mm (it carries the whole motor
     current). Rerouted as 3 mm on B.Cu, going around D1's VSW pad instead of squeezing past it.
- 2. U3 (TMCS1100): the fan-out stubs were 0.75 to 1.5 mm. Replaced by small solid F.Cu pours over pins 1-2 (motor
+ 2. VSW run Q1 to D1 was 24 mm at 1.5 mm, squeezed against the Q1 source and D1 VBUS pads. Moved below the pad row
+    (y = 95.5) as 3 mm, with a 2.5 mm stub out of Q1 (the widest that fits between its pads).
+ 3. U3 (TMCS1100): the fan-out stubs were 0.75 to 1.5 mm. Replaced by small solid F.Cu pours over pins 1-2 (motor
     net) and pins 3-4 (VSW) so each pin pair is joined by wide copper.
 
     "<KiCad>/bin/python.exe" -I tools/polish_rev0.py
@@ -52,6 +54,25 @@ def vbus_link(b):
     b.Add(mid)
 
 
+def vsw_run(b):
+    a = run = d = None
+    for t in b.Tracks():
+        if t.Type() == pcbnew.PCB_VIA_T or t.GetNetname() != "/VSW" or t.GetLayer() != pcbnew.F_Cu:
+            continue
+        ends = (t.GetStart(), t.GetEnd())
+        has = lambda x, y: any(near(e, x, y) for e in ends)
+        if has(79.0, 90.8) and has(79.0, 92.9):
+            a = t
+        if has(79.0, 92.9) and has(54.56, 92.87):
+            run = t
+        if has(52.5, 90.8) and has(54.6, 92.9):
+            d = t
+    if not (a and run and d):
+        sys.exit("VSW run not found as expected; the routing changed, adjust tools/polish_rev0.py")
+    for t, p0, p1, w in ((a, (79.0, 90.8), (79.0, 95.5), 2.5), (run, (79.0, 95.5), (52.5, 95.5), 3.0), (d, (52.5, 90.8), (52.5, 95.5), 3.0)):
+        t.SetStart(pt(*p0)); t.SetEnd(pt(*p1)); t.SetWidth(MM(w))
+
+
 def u3_pours(b):
     u3 = b.FindFootprintByReference("U3")
     pads = {p.GetNumber(): p for p in u3.Pads()}
@@ -75,10 +96,14 @@ def u3_pours(b):
 
 def main():
     b = pcbnew.LoadBoard(PCB)
-    if any(z.GetZoneName() == "U3_motor" for z in b.Zones()):
+    done = any(z.GetZoneName() == "U3_motor" for z in b.Zones())
+    if not done:
+        vbus_link(b)
+        u3_pours(b)
+    if not any(t.Type() != pcbnew.PCB_VIA_T and t.GetNetname() == "/VSW" and abs(mm(t.GetStart().y) - OFF[1] - 95.5) < 0.05 for t in b.Tracks()):
+        vsw_run(b)
+    elif done:
         sys.exit("polish already applied; regenerate (gen, route, widen) before running it again")
-    vbus_link(b)
-    u3_pours(b)
     pcbnew.ZONE_FILLER(b).Fill(b.Zones())
     b.Save(PCB)
     out = os.path.join(tempfile.gettempdir(), "polish_drc.json")
