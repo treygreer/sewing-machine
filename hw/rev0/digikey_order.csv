@@ -34,7 +34,7 @@ Quantity,Part Number,Customer Reference
 10,ERJ-6ENF1000V,"R6, R30 100R 1% 0805 Panasonic (replaces RC0805FR-07100RL) [stock from search snapshot, unverified]"
 10,RC0805FR-07470RL,R9-R11 470R [MPN not checked]
 10,RC0805FR-071ML,R8 1M [MPN not checked]
-10,RC0805FR-071KL,R16 1k [MPN not checked]
+10,RC0805FR-07330RL,R16 R31 330R LED series resistors [MPN not checked]
 10,RC0805FR-0710RL,R2 10R [MPN not checked]
 10,311-4.70CRCT-ND,R3 4R7 0805 [DigiKey number guessed]
 10,RC1206FR-072K2L,R18 2k2 1206 [MPN not checked]
@@ -46,7 +46,7 @@ Quantity,Part Number,Customer Reference
 6,DRV5023AJQDBZR,Hall switch SOT-23 (3 needed + spares; TO-92 was out of stock) [from search listing]
 2,2291-50.007PABSSW-ND,Jacob PG7 nylon cable gland 3-6.5 mm for the sensor and pedal cables [424 in stock; $1.40]
 2,839-30-03096-ND,Tensility 30-03096 6 x 26 AWG TPU unshielded cable: 2 metres for the sensor cable [$4.87/m at 1 m; 1813 m in stock; pedal reuses an existing cord]
-1,492-1615-ND,D2 FAULT red 3 mm panel LED Bivar PM3RD [928 in stock; $0.83]
-1,492-2508-ND,D3 STATUS green 3 mm panel LED Bivar PM3GDL (2 mA low-current) [from search results; US stock not confirmed]
+1,350-2763-ND,D2 FAULT red 3 mm panel LED Dialight 5580101003F wire leads [360 in stock; $2.61]
+1,350-2419-ND,D3 STATUS green 3 mm panel LED Dialight 5580201003F wire leads [555 in stock; $2.70]
 1,100SP3T2B3M2RE,S1 needle mode toggle ON-OFF-ON E-Switch [function and actuator not verified]
 1,PB5-M-R-R-67,S2 SET pushbutton Same Sky 12 mm [momentary action not verified]

@@ -268,9 +268,9 @@ All of this is cold side (3.3 V logic). All front-panel parts share one short ha
 
 - Suggested colours for the J7 harness: pin 1 yellow, pin 2 blue, pin 3 white, pin 4 red (FAULT), pin 5 green (STATUS), pin 6 black.
 - The switches and LEDs sit on the aluminum box wall, which is bonded to PE. Their contacts and leads must not touch the wall; use the LED's plastic holder and insulated switch terminals.
-- Drill 4.1 mm for the LEDs (4.06 mm cutout). The switch and pushbutton hole sizes come from their datasheets (the Same Sky pushbutton is listed for 12 mm).
+- Drill 4.1 mm for the LEDs (4.06 mm cutout; the Dialight 558 uses the same cutout). The switch and pushbutton hole sizes come from their datasheets (the Same Sky pushbutton is listed for 12 mm).
 - Label the box: UP / FREE / DOWN beside the toggle, SET beside the button, FAULT and STATUS beside the LEDs.
-- LED brightness: at 3.3 V through R16/R31 = 1k the current is about 1.2 mA. The green PM3GDL is a 2 mA part, but the red PM3RD is rated 20 mA and will look dim; consider R16 = 330 R.
+- LED brightness: R16 and R31 are 330 R (about 3.9 mA red, 3.6 mA green). The Dialight 558 red and green parts have similar mcd per mA (10 mcd at 20 mA and 16 mcd at 25 mA), so roughly 2 mcd each by simple scaling; the datasheet curves were not checked. The first picks (Bivar PM3RD, 2 mcd at 20 mA) were rejected as far too dim.
 - Not on the BOM: 26 AWG stranded hookup wire (several colours), heat shrink, and wire ferrules or crimp tooling; the XH housings and contacts are already on the order list (contacts: 30 for about 19 needed).
 
 ## Rev 0 pin map corrections to the Gemini design (verified 2026-12-24)

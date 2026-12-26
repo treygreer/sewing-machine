@@ -730,10 +730,10 @@ def section_e(sh):
         for num, net in sigpins[ref].items():
             sh.sig(ref, num, net)
     # panel LEDs: FAULT and STATUS are on the box, wired through the front-panel header J7 (series resistors stay on the board)
-    sh.place(R, "R16", "1k", FPR, 372.7, 190.5, rot=90)
+    sh.place(R, "R16", "330R", FPR, 372.7, 190.5, rot=90)
     sh.sig("R16", 1, "FAULT_LED")
     sh.sig("R16", 2, "LED_F_A")
-    sh.place(R, "R31", "1k", FPR, 372.7, 200.66, rot=90)
+    sh.place(R, "R31", "330R", FPR, 372.7, 200.66, rot=90)
     sh.sig("R31", 1, "STATUS_LED")
     sh.sig("R31", 2, "LED_S_A")
     sh.note("LED_F_A / LED_S_A go to the front-panel header J7 (section F).", 351, 207)
