@@ -257,6 +257,25 @@ Scope: sewing machine only. The wheel and lathe get their own packaging later.
   - **Plugs:** for now the motor cord may reuse the stock 4-pin plug cut from the old pedal cord (pins GND, M+, M-, NC per the user's inspection of the machine socket: green, black and white wires visible going to it, fourth pin unconnected; the pin-to-wire mapping is not recorded, so copy the stock pedal plug's color order. The green wire may go to the earth screw beside the socket rather than a pin. The plug is not locking and was not designed for 165 V DC, so treat it as temporary). Later: a locking, shrouded motor connector. No part number for the stock plug was found online.
 - Open: whether to reuse the Sailrite 4-pin socket (pin-to-wire mapping not recorded); gland thread size vs box hole; confirm PA12 in CubeMX; J3 is a JST XH header (a screw terminal may suit the pedal cable better).
 
+## Wiring the panel LEDs and switches to the board (plan, 2026-12-25)
+All of this is cold side (3.3 V logic). Each panel part gets its own short harness (about 15-20 cm of 26 AWG stranded hookup wire) ending in a JST XH housing with SXH crimp contacts that plugs into the board header. Parts are on the box wall, so the harness only has to reach the board, not cross a hinge. Wire colours below are a suggestion.
+
+| Board header | Pins (as on the schematic) | Panel part | Wiring |
+|---|---|---|---|
+| J9 (XH 3-pin) | 1 FAULT anode, 2 STATUS anode, 3 GND | D2 red PM3RD (FAULT), D3 green PM3GDL (STATUS) | Red wire to the FAULT LED anode lead, green wire to the STATUS LED anode lead, black wire to both cathode leads (twist and solder the two cathodes together, then one black wire to pin 3). LED polarity: the long lead is the anode; check against the datasheet. Insulate every soldered lead with heat shrink. |
+| J7 (XH 3-pin) | 1 UP, 2 DOWN, 3 GND (common) | S1 ON-OFF-ON toggle | Common (middle) terminal to pin 3, one throw to pin 1, other throw to pin 2, so that toggle up = UP. Check with a meter and swap pins 1 and 2 if the direction is wrong. Centre = FREE. |
+| J8 (XH 2-pin) | 1 SET, 2 GND | S2 normally-open pushbutton | Either contact to pin 1, the other to pin 2. Polarity does not matter. |
+| J5 (XH 2-pin) | 1 ENABLE, 2 GND | Run/enable switch | Not yet chosen or placed on the box; decide whether the box needs one besides the inlet power switch. |
+| J3 (XH 3-pin) | 1 3V3, 2 wiper, 3 GND | Pedal | Reused 3-conductor cord through a gland, wired to a 3-pin XHP housing. |
+| J4 (XH 6-pin) | colour code in the sensor cable notes above | Sensor cable | Tensility 30-03096 through a gland. |
+
+- Share nothing between harnesses at first; if the box gets crowded, J7, J8 and J9 could share one ground wire, but separate harnesses are easier to build and swap.
+- The switches and LEDs sit on the aluminum box wall, which is bonded to PE. Their contacts and leads must not touch the wall; use the LED's plastic holder and insulated switch terminals.
+- Drill 4.1 mm for the LEDs (4.06 mm cutout). The switch and pushbutton hole sizes come from their datasheets (the Same Sky pushbutton is listed for 12 mm).
+- Label the box: UP / FREE / DOWN beside the toggle, SET beside the button, FAULT and STATUS beside the LEDs.
+- LED brightness: at 3.3 V through R16/R31 = 1k the current is about 1.2 mA. The green PM3GDL is a 2 mA part, but the red PM3RD is rated 20 mA and will look dim; consider R16 = 330 R.
+- Not on the BOM: 26 AWG stranded hookup wire (several colours), heat shrink, and wire ferrules or crimp tooling; the XH housings and contacts are already on the order list (contacts: 30 for about 19 needed).
+
 ## Rev 0 pin map corrections to the Gemini design (verified 2026-12-24)
 - Telemetry goes over **LPUART1 on PA2/PA3** (the ST-LINK virtual COM port), not USART2.
 - The PA15/TIM2 tach input was dropped. PA15 is JTDI and shares Morpho solder bridges. Tach is PB6/PB7 (TIM4) with index on PB10.
