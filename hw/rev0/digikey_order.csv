@@ -11,8 +11,8 @@ Quantity,Part Number,Customer Reference
 2,495-B43548B5477M060-ND,C1 470 uF 450 V snap-in TDK B43548B5477M060 (Nichicon and Rubycon 400 V parts were out of stock) [DigiKey CSV export 2026-12-25: 414 in stock]
 2,495-4717-ND,C2 2u2 450 V film TDK B32672P4225K000 (alternate Panasonic ECW-FE2W225J) [MPN not checked]
 2,GBU8J-E3/45,BR1 bridge rectifier 600 V 8 A [MPN not checked]
-5,0215002.MXP,T2A 250 V 5x20 fuse: two per inlet module (line and neutral) so 4 for two boards [verified in DigiKey export 2026-12-25; confirm the module takes 5x20 mm]
-2,CCM2178-ND,IEC C14 inlet module TE Corcom 6609102-2 flange mount with twin fuse holder switch and filter [173 in stock; $30.27; confirm fuse size and leakage current in the datasheet]
+5,0215002.MXP,T2A 250 V 5x20 fuse: one per inlet module (single fuse holder) so 2 for two boards plus spares [verified in DigiKey export 2026-12-25; confirm the module takes 5x20 mm]
+2,CCM2175-ND,IEC C14 inlet module TE Corcom 4-6609959-3 flange mount single fuse holder switch and filter [only 6 in stock; $30.82; BACKUP if out of stock: CCM2178-ND (6609102-2 twin fuse version); confirm fuse size and leakage current in the datasheet]
 2,MOV-14D241K,RV1 MOV 150 VAC 14 mm Bourns (replaces S14K150) [from search listing]
 4,PPPC192LFBN-RC,"CN7/CN10 2x19 female headers, 2 per board [MPN not checked]"
 2,1715734,J1 AC in Phoenix MKDS 1.5/3-5.08 order number [from search listing]
