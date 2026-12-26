@@ -27,13 +27,13 @@ Quantity,Part Number,Customer Reference
 2,EEU-FR1A101,C7 100 uF 10 V Panasonic 5000 h 105 C (check lead spacing: -B is 5 mm) [from search listing]
 2,DE2E3SA472MN3AT02F,C15 4n7 Y2 Murata (check lead spacing) [from search listing]
 25,CL21B104KBCNNNC,100n 0805 X7R (13 needed) [MPN not checked]
-10,CL21B105KAFNNNE,C5 1u 0805 [MPN not checked]
+10,C0805C105K3RACTU,C5 1u 0805 X7R 25 V Kemet (replaces CL21B105KAFNNNE) [stock from search snapshot, unverified]
 10,CL21B102KBANNNC,1n 0805 (4 needed) [MPN not checked]
 10,CL21C220JBANNNC,C20 22p 0805 C0G [MPN not checked]
 10,KGM21AR71E334KU,C23 330n 25V X7R 0805 Kyocera AVX (Samsung obsolete; Murata alternate is Last Time Buy) [MPN from search listing; stock not checked]
 10,CL21A475KPFNNNE,C16 4u7 0805 [MPN not checked]
 25,RC0805FR-0710KL,10k 1% 0805 (10 needed) [MPN not checked]
-10,RC0805FR-07100RL,"R6, R30 100R [MPN not checked]"
+10,ERJ-6ENF1000V,"R6, R30 100R 1% 0805 Panasonic (replaces RC0805FR-07100RL) [stock from search snapshot, unverified]"
 10,RC0805FR-07470RL,R9-R11 470R [MPN not checked]
 10,RC0805FR-071ML,R8 1M [MPN not checked]
 10,RC0805FR-071KL,R16 1k [MPN not checked]
@@ -48,3 +48,7 @@ Quantity,Part Number,Customer Reference
 6,DRV5023AJQDBZR,Hall switch SOT-23 (3 needed + spares; TO-92 was out of stock) [from search listing]
 2,2291-50.007PABSSW-ND,Jacob PG7 nylon cable gland 3-6.5 mm for the sensor and pedal cables [424 in stock; $1.40]
 2,839-30-03096-ND,Tensility 30-03096 6 x 26 AWG TPU unshielded cable: 2 metres for the sensor cable [$4.87/m at 1 m; 1813 m in stock; pedal reuses an existing cord]
+1,MPC5HDW12.0,D2 FAULT red 5 mm panel LED Bivar [specs and stock not verified]
+1,MPR5GDW12.0,D3 STATUS green 5 mm panel LED Bivar [specs and stock not verified]
+1,100SP3T2B3M2RE,S1 needle mode toggle ON-OFF-ON E-Switch [function and actuator not verified]
+1,PB5-M-R-R-67,S2 SET pushbutton Same Sky 12 mm [momentary action not verified]
