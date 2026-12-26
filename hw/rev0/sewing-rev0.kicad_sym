@@ -82,7 +82,7 @@
 			(pin passive line (at -15.24 -5.08 0) (length 5.08) (name "PA8" (effects (font (size 1.0 1.0)))) (number "23" (effects (font (size 1.0 1.0)))))
 			(pin passive line (at -15.24 -7.62 0) (length 5.08) (name "PB10" (effects (font (size 1.0 1.0)))) (number "25" (effects (font (size 1.0 1.0)))))
 			(pin no_connect line (at -15.24 -10.16 0) (length 5.08) (name "PB4" (effects (font (size 1.0 1.0)))) (number "27" (effects (font (size 1.0 1.0)))))
-			(pin passive line (at -15.24 -12.7 0) (length 5.08) (name "PB5" (effects (font (size 1.0 1.0)))) (number "29" (effects (font (size 1.0 1.0)))))
+			(pin no_connect line (at -15.24 -12.7 0) (length 5.08) (name "PB5" (effects (font (size 1.0 1.0)))) (number "29" (effects (font (size 1.0 1.0)))))
 			(pin no_connect line (at -15.24 -15.24 0) (length 5.08) (name "PB3" (effects (font (size 1.0 1.0)))) (number "31" (effects (font (size 1.0 1.0)))))
 			(pin no_connect line (at -15.24 -17.78 0) (length 5.08) (name "PA10" (effects (font (size 1.0 1.0)))) (number "33" (effects (font (size 1.0 1.0)))))
 			(pin no_connect line (at -15.24 -20.32 0) (length 5.08) (name "PA2_VCP_TX" (effects (font (size 1.0 1.0)))) (number "35" (effects (font (size 1.0 1.0)))))

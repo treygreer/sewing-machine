@@ -19,7 +19,7 @@ Generated from the schematic (`hw/rev0/sewing-rev0.kicad_sch`) on 2026-12-24 and
 | BR1 | 1 | GBU8J 600V 8A | GBU | GBU8J | DigiKey  | — | — | Suggested, not checked | Search 'GBU8J'; any 600 V 8 A GBU bridge fits |
 | C1 | 1 | 470u 450V snap-in | Snap-in D35 P10 | B43548B5477M060 | DigiKey 495-B43548B5477M060-ND | $15.01 | 414 (DigiKey export 2026-12-25) | Suggested, not checked | 35 mm dia x 47 mm tall (datasheet case 35 x 45), 10 mm pitch, 450 V, 3000 h at 105 C, ripple rating 3.38 A at 105 C and 6.69 A at 20 C, 100 Hz (datasheet). Chosen because the 400 V Nichicon LGW2G471MELC40 (44 wk lead) and Rubycon 400HXG470MEFCSN35X40 (20 wk) were out of stock. Check the 47 mm height against any enclosure. Alternates: Chemi-Con ELHJ401VSN471MR51M (30 mm dia, needs a footprint change), Rubycon 420HXG470MEFCSN30X50 |
 | C2 | 1 | 2u2 450V film | Box film P15 | B32672P4225K000 | DigiKey 495-4717-ND | — | — | Suggested, not checked | 2.2 uF, 450 V DC, 15 mm pitch, 10%. Alternate Panasonic ECW-FE2W225J (5%). Stock and price not checked. Place next to Q1 and D1 |
-| C3,C4,C6,C8,C10,C14 | 6 | 100n | 0805 | — | DigiKey  | — | — | Suggested, not checked | X7R 16 V or higher, generic |
+| C3,C4,C6,C8,C10 | 5 | 100n | 0805 | — | DigiKey  | — | — | Suggested, not checked | X7R 16 V or higher, generic |
 | C5 | 1 | 1u | 0805 | C0805C105K3RACTU | DigiKey  | — | ~1.07 M in stock (search snapshot 2026-12-25, unverified) | Suggested, not checked | X7R 25 V 10%. Replaces Samsung CL21B105KAFNNNE, which showed 0 stock in the 2026-12-24 export (a later search snapshot showed it in stock, conflicting). Alternate Yageo CC0805KKX7R8BB105 |
 | C7 | 1 | 100u 10V | Radial D6.3 P2.5 | EEU-FR1A101 | DigiKey  | — | — | Suggested, not checked | 5000 h at 105 C; 2 mm spacing (EEU-FR1A101B is 5 mm); check against the footprint. Nichicon UVR1A101MED not found |
 | C11,C12,C13 | 3 | 1n | 0805 | — | DigiKey  | — | — | Suggested, not checked | C0G or X7R, generic |
@@ -36,7 +36,6 @@ Generated from the schematic (`hw/rev0/sewing-rev0.kicad_sch`) on 2026-12-24 and
 | J3 | 1 | PEDAL | JST XH 3-pin | B3B-XH-A | DigiKey  | — | — | Suggested, not checked | Plus mating XHP-3 housing and SXH-001T-P0.6 contacts (order cut tape, not the 8000-piece reel) |
 | J4 | 1 | TACH + SHIELD | JST XH 6-pin | B6B-XH-A | DigiKey  | — | — | Suggested, not checked | Plus mating XHP-6 housing and contacts; pin 6 = cable shield to GND (box end only) |
 | (box) cable gland | 2 | Cable glands (sensor cable, pedal cable) | PG7 nylon, 3-6.5 mm | 50.007 PABSSW | DigiKey 2291-50.007PABSSW-ND | $1.40 | 424 (DigiKey page, user screenshot 2026-12-25) | Suggested, not checked | Strain relief for the shielded sensor cable. PG7 thread, thread length 8 mm (check wall thickness), bag price $1.40 each (qty 1). Alternate M12x1.5: Jacob 50007M12BSSW. Locknut inclusion not confirmed |
-| J5 | 1 | ENABLE switch | JST XH 2-pin | B2B-XH-A | DigiKey  | — | — | Suggested, not checked | Plus mating XHP-2 housing and contacts |
 | J6 | 1 | PE lug | 1x1 pin header pad | — | DigiKey  | — | — | TBD (spec only) | Real PE connection should be a chassis stud or ring lug, not a header pin |
 | J7 | 1 | NEEDLE MODE | JST XH 3-pin | B3B-XH-A | DigiKey  | — | — | Suggested, not checked | 3-position centre-off switch (UP / FREE / DOWN) via XHP-3 housing; pick a toggle or rotary switch |
 | J9 | 1 | PANEL LEDS | JST XH 3-pin | B3B-XH-A | DigiKey  | — | — | Suggested, not checked | 1 FAULT anode, 2 STATUS anode, 3 GND; XHP-3 housing to the box LEDs |
@@ -52,7 +51,7 @@ Generated from the schematic (`hw/rev0/sewing-rev0.kicad_sch`) on 2026-12-24 and
 | R7 | 1 | 10k | 0805 | — | DigiKey  | — | — | Suggested, not checked | generic |
 | R8 | 1 | 1M pulldown | 0805 | — | DigiKey  | — | — | Suggested, not checked | generic |
 | R9,R10,R11 | 3 | 470R | 0805 | — | DigiKey  | — | — | Suggested, not checked | generic |
-| R12,R13,R14,R15 | 4 | 10k pullup | 0805 | — | DigiKey  | — | — | Suggested, not checked | generic |
+| R12,R13,R14 | 3 | 10k pullup | 0805 | — | DigiKey  | — | — | Suggested, not checked | generic |
 | R16, R31 | 2 | 1k | 0805 | — | DigiKey  | — | — | Suggested, not checked | LED series resistors (FAULT, STATUS) |
 | R17 | 1 | 1M GND-PE bleed | 1206 | — | DigiKey  | — | — | Suggested, not checked | Voltage rating at least 200 V |
 | U4 | 1 | AMC0311R-Q1 | DWV wide SOIC-8 | AMC0311RQDWVRQ1 | DigiKey 296-AMC0311RQDWVRQ1CT-ND | $7.29 | 792 (DigiKey export 2026-12-25) | Suggested, not checked | Reinforced isolated amplifier, 2.25 V input, single-ended output ratiometric to REFIN (tied to 3.3 V), 3.0-5.5 V both sides, gain error 0.25% max, AEC-Q100. Input below about 0.12 V is not linear. Replaces AMC1311 (0 stock) and removes the diff amp. Footprint in KiCad is a placeholder |

@@ -114,7 +114,7 @@ joints; obsolescence of the Nucleo, gate driver and current sensor; consumables 
 - **Derating (decided 2026-12-24): move to a 500-650 V FET.** High line is about 132 V AC, about 187 V on the bus, so the IRFB4229 (250 V) has thin margin once inductive ringing is added. Target: N-channel, 500-650 V, TO-220-3 (same G-D-S footprint), Id of 10 A or more, Rds(on) of 0.35 ohm or less, in stock at DigiKey. Higher-voltage parts have higher Rds(on), which is acceptable at sewing-machine current but needs rechecking for the wheel (about 3 A) and the lathe. **Chosen: Vishay SIHP15N50E-GE3** (DigiKey SIHP15N50E-GE3-ND, 11,201 in stock, $3.32): deepest stock of the candidates, +/-30 V gate rating, and a slower, more forgiving edge than the newer superjunction parts. Alternate if 650 V is wanted: ST STP28N65M2.
   Keep resistors under 50% power (metal film). Mechanically support heavy parts (large caps, heatsink).
 - **Surge and ESD:** MOV (V150LA20AP) after the fuse with a thermal fuse (MOVs wear out after surges); TVS diodes and series resistors on every external input
-  (pedal, tach, index, enable); locking connectors, gold-plated where the mating pins are.
+  (pedal, tach, index; the run/enable switch was dropped 2026-12-25 because the inlet module has the power switch); locking connectors, gold-plated where the mating pins are.
 - **Environment:** conformal-coat the cold side; for the wheel use a sealed or gasketed enclosure; epoxy-encapsulate the nickel-coated neodymium magnets so they do not rust.
 - **Firmware:** watchdog, brown-out reset, fail-safe defaults, power-up self-test; avoid frequent flash writes (store tuning parameters rarely, keep them in source).
 - **Obsolescence:** at build time buy 2-3 of every active part (FET, diode, gate driver, current sensor, Hall switches) and a spare Nucleo; keep a second assembled board.
@@ -248,7 +248,7 @@ Scope: sewing machine only. The wheel and lathe get their own packaging later.
 - **Switches and LEDs on the box:** needle-mode switch, SET button, FAULT LED and status LED (windows or panel LEDs). Power switch is part of the inlet module.
 - **USB** (Nucleo ST-LINK) is for programming and telemetry only; use a short service opening or panel-mount extension, not required in normal use.
 - Internals: board on stand-offs with the Nucleo end toward the switch/LED panel; 8 mm hot/cold creepage; cable clamps on the pedal cable.
-- Board connectors for the box: J3 pedal (hard-wired), J5 enable, J7 needle mode, J8 SET, J9 panel LEDs (FAULT on PC7, STATUS on PA12; series resistors R16, R31 on the board); J4 detectors (hard-wired cable) and J2 motor (existing plug) go to the machine.
+- Board connectors for the box: J3 pedal (hard-wired), J7 needle mode, J8 SET, J9 panel LEDs (FAULT on PC7, STATUS on PA12; series resistors R16, R31 on the board); J4 detectors (hard-wired cable) and J2 motor (existing plug) go to the machine.
 - **Separate cords for motor and detectors** (noise: 165 V chopped at 20 kHz would couple onto the tach/index lines; safety: hot vs cold side and 8 mm creepage; keying: the motor plug must not fit the sensor socket).
   - **Motor cord:** M+, M-, and earth to the motor frame. Cable rated at least 300 V, kept short. Shield optional; if used, ground it at the box end only.
   - **Detector cord:** 3.3 V, GND, tach A, tach B, index (5 conductors). Shielded; twist tach A and B with the ground. Shield to GND at the box end only (no ground loop). Use flexible multistrand cable, with strain relief at both ends and a small service loop at the machine end.
@@ -265,7 +265,6 @@ All of this is cold side (3.3 V logic). Each panel part gets its own short harne
 | J9 (XH 3-pin) | 1 FAULT anode, 2 STATUS anode, 3 GND | D2 red PM3RD (FAULT), D3 green PM3GDL (STATUS) | Red wire to the FAULT LED anode lead, green wire to the STATUS LED anode lead, black wire to both cathode leads (twist and solder the two cathodes together, then one black wire to pin 3). LED polarity: the long lead is the anode; check against the datasheet. Insulate every soldered lead with heat shrink. |
 | J7 (XH 3-pin) | 1 UP, 2 DOWN, 3 GND (common) | S1 ON-OFF-ON toggle | Common (middle) terminal to pin 3, one throw to pin 1, other throw to pin 2, so that toggle up = UP. Check with a meter and swap pins 1 and 2 if the direction is wrong. Centre = FREE. |
 | J8 (XH 2-pin) | 1 SET, 2 GND | S2 normally-open pushbutton | Either contact to pin 1, the other to pin 2. Polarity does not matter. |
-| J5 (XH 2-pin) | 1 ENABLE, 2 GND | Run/enable switch | Not yet chosen or placed on the box; decide whether the box needs one besides the inlet power switch. |
 | J3 (XH 3-pin) | 1 3V3, 2 wiper, 3 GND | Pedal | Reused 3-conductor cord through a gland, wired to a 3-pin XHP housing. |
 | J4 (XH 6-pin) | colour code in the sensor cable notes above | Sensor cable | Tensility 30-03096 through a gland. |
 

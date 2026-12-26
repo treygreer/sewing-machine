@@ -114,7 +114,7 @@ def morpho_tables():
     used7 = {6: "power_in", 16: "power_out", 19: "passive", 20: "passive", 22: "passive",
              28: "passive", 30: "passive", 21: "passive", 35: "passive"}
     used10 = {9: "passive", 20: "passive", 23: "passive", 17: "passive", 25: "passive",
-              29: "passive", 19: "passive", 1: "passive", 2: "passive", 4: "passive", 12: "passive"}
+              19: "passive", 1: "passive", 2: "passive", 4: "passive", 12: "passive"}
     return cn7, used7, cn10, used10
 
 
@@ -652,7 +652,7 @@ def node_cell(sh, x, y, pull_ref, cap_ref, net, pull_val="10k", cap_val="100n"):
 
 def section_d(sh):
     sh.box(268, 22, 345, 250)
-    sh.note("D. PEDAL, TACH, ENABLE", 271, 28, 2.0)
+    sh.note("D. PEDAL, TACH", 271, 28, 2.0)
     fpx = "Connector_JST:JST_XH_B%dB-XH-A_1x0%d_P2.50mm_Vertical"
     # pedal
     sh.place("Connector_Generic:Conn_01x03", "J3", "PEDAL", fpx % (3, 3), 275.59, 50.8, mirror=True,
@@ -696,14 +696,6 @@ def section_d(sh):
         xn = sh.P(rs, 2)[0] + 6.35
         sh.W((rs, 2), (xn, ry))
         node_cell(sh, xn, ry, rp, cc, net, cap_val="1n")
-    # enable switch
-    sh.place("Connector_Generic:Conn_01x02", "J5", "ENABLE switch", fpx % (2, 2), 275.59, 231.14, mirror=True,
-             tref=(-3.81, -6.35, "center"), tval=(-3.81, 7.62, "center"))
-    e1, e2 = sh.P("J5", 1), sh.P("J5", 2)
-    sh.pwr([e2, (e2[0] + 3.81, e2[1]), (e2[0] + 3.81, e2[1] + 5.08)], "GND")
-    ex = 314.96 + 3.81 + 6.35
-    sh.W(e1, (ex, e1[1]))
-    node_cell(sh, ex, e1[1], "R15", "C14", "ENABLE")
 
 
 def section_e(sh):
@@ -716,7 +708,7 @@ def section_e(sh):
     pwrpins = {"CN7": {6: "+5V", 16: "+3V3", 19: "GND", 20: "GND", 22: "GND"},
                "CN10": {9: "GND", 20: "GND"}}
     sigpins = {"CN7": {28: "ISENSE", 30: "PEDAL", 21: "TACH_B", 35: "VSW_SENSE"},
-               "CN10": {23: "PWM", 17: "TACH_A", 25: "INDEX", 29: "ENABLE", 19: "FAULT_LED",
+               "CN10": {23: "PWM", 17: "TACH_A", 25: "INDEX", 19: "FAULT_LED",
                        2: "MODE_UP", 1: "MODE_DOWN", 4: "SET", 12: "STATUS_LED"}}
     merged = {"CN7": [(20, 22)], "CN10": []}
     skip = {"CN7": {20, 22}, "CN10": set()}

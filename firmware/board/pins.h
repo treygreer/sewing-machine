@@ -21,9 +21,6 @@
 /* Needle index: PB10, EXTI10 (CN10-25) */
 #define PIN_INDEX_PIN       10
 
-/* Run / enable switch: PB5, input with pull-up (CN10-29) */
-#define PIN_ENABLE_PIN      5
-
 /* Fault LED (external): PC7, output (CN10-19) */
 #define PIN_FAULT_LED_PIN   7
 

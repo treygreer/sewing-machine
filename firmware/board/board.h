@@ -12,5 +12,4 @@ float board_read_pedal(void);           /* 0.0 .. 1.0 */
 int32_t board_tach_count(void);         /* TIM4 quadrature count, wraps */
 bool  board_fault_latched(void);        /* COMP3/TIM1 break has tripped */
 void  board_fault_led(bool on);
-bool  board_enable_switch(void);
 #endif

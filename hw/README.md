@@ -16,8 +16,8 @@ That is the baseline noise, not a regression.
 `rev0/sewing-rev0.kicad_sch` is **generated** by `tools/gen_rev0_sch.py` (run it with KiCad's bundled Python, see the script header).
 Edit the script, not the file, or your changes will be overwritten. It also writes `rev0/sewing-rev0.kicad_sym` (project symbols) and `rev0/sym-lib-table`.
 The sheet is drawn like a hand-made one: parts are wired to each other in five boxed blocks (A mains and bus, B chopper and gate drive,
-C aux power, D pedal/tach/enable, E Nucleo). Rails are power symbols (arrow = hot side `HOT_GND`, bar = cold `GND`; `VBUS`, `+5V`, `+15V_ISO`, `+3V3`).
-Net labels appear only where a signal crosses between blocks (PWM, ISENSE, PEDAL, TACH_A/B, INDEX, ENABLE, FAULT_LED) and at the mains tap (`L_F`, `N`) for the aux supply.
+C aux power, D pedal/tach, E Nucleo). Rails are power symbols (arrow = hot side `HOT_GND`, bar = cold `GND`; `VBUS`, `+5V`, `+15V_ISO`, `+3V3`).
+Net labels appear only where a signal crosses between blocks (PWM, ISENSE, PEDAL, TACH_A/B, INDEX, FAULT_LED) and at the mains tap (`L_F`, `N`) for the aux supply.
 `kicad-cli sch erc` reports **0 violations**. The netlist was compared with the earlier label-only version: identical except the J4 pin order below.
 
 **Earth reference:** R17 (1 M) in parallel with C15 (4.7 nF Y2) ties the isolated `GND` to the PE lug through net label `PE`. Not a hard bond, so the cold side stays isolated. Check leakage and touch-current limits if this ever becomes a product.
