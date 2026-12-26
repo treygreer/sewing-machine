@@ -21,7 +21,7 @@ Quantity,Part Number,Customer Reference
 3,B6B-XH-A,"J4, J7 JST XH 6-pin headers (1 spare) [MPN not checked]"
 2,XHP-3,mating XH 3-pin housing [MPN not checked]
 3,XHP-6,mating XH 6-pin housing [MPN not checked]
-30,455-1135-1-ND,XH crimp contacts JST SXH-001T-P0.6 CUT TAPE (22-28 AWG; about 15 needed) [cut tape number from a DigiKey listing seen in search; the old 455-1135CT-ND does not exist and 455-1135TR-ND is an 8000-piece reel at $188; confirm on the live page]
+100,455-1135-100-ND,XH crimp contacts JST SXH-001T-P0.6 strip of 100 minimum (22-28 AWG; about 15 needed) [verified in DigiKey export 2026-12-25: 10100 in stock; $0.0471 each = $4.71]
 2,EEU-FR1A101,C7 100 uF 10 V Panasonic 5000 h 105 C (check lead spacing: -B is 5 mm) [from search listing]
 2,DE2E3SA472MN3AT02F,C15 4n7 Y2 Murata (check lead spacing) [from search listing]
 25,CL21B104KBCNNNC,100n 0805 X7R (13 needed) [MPN not checked]
