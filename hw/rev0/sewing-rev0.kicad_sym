@@ -198,7 +198,7 @@
 		(on_board yes)
 		(property "Reference" "Q" (at 0 11.43 0) (effects (font (size 1.27 1.27))))
 		(property "Value" "SIHP15N50E-GE3" (at 0 -11.43 0) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "Package_TO_SOT_THT:TO-220-3_Horizontal_TabDown" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "Package_TO_SOT_THT:TO-220-3_Vertical" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "https://www.vishay.com/docs/91629/sihp15n50e.pdf" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Description" "500 V 14.5 A N-channel MOSFET, TO-220" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(symbol "SIHP15N50E_0_1"

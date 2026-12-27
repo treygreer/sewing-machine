@@ -51,12 +51,11 @@ PLACE = {
     "RV1": (31, 12, 0), "RT1": (54, 11, 0),
     "C15": (MOAT_X, 47, 0), "R17": (MOAT_X, 53, 0),
     "C1": (24, 62, 0), "C2": (62, 56, 0), "R1": (62, 72, 0),
-    # heat-sink row along the bottom edge: tabs face the wall, M3 hole inside the outline
-    "BR1": (28, 100, 180), "D1": (55, 100, 180), "Q1": (79, 100, 180),
-    "CS1": (47, 86, 0), "RS1": (84, 84, 0), "C27": (28, 90, 0),
+    # Q1, D1 and BR1 stand upright along the bottom edge (see ORIGIN below)
+    "CS1": (68, 107, 0), "RS1": (68, 100, 0), "C27": (28, 86, 0),
     # Block B, gate drive and current sense
-    "U1": (MOAT_X, 100, 180), "U3": (MOAT_X, 77, 0), "J2": (8.5, 86, 90),
-    "R2": (91, 104, 90), "R3": (91, 109, 90), "R4": (91, 114, 90),
+    "U1": (MOAT_X, 112, 180), "U3": (MOAT_X, 77, 0), "J2": (8.5, 86, 90),
+    "R2": (91, 110.5, 90), "R3": (91, 115, 90), "R4": (87, 115, 90),
     # Block C, aux power
     "PS1": (MOAT_X + 1.2, 18, 0), "PS2": (MOAT_X, 37, 180),
     # Block G, switch-node voltage channel (hot): divider, isolated amp, 3V3 regulator
@@ -72,7 +71,7 @@ ROWS = [
     # cold side near the aux supply and Nucleo 3V3 / 5V
     (["C16", "C8", "C3", "C4", "C22"], MOAT_X + 10, 34, 4.6, 0, 90),
     (["C7"], MOAT_X + 15, 42, 0, 0, 0),
-    (["R5", "R6"], MOAT_X + 12, 90, 0, 5.0, 90),
+    (["R5", "R6"], MOAT_X + 11, 109, 0, 5.0, 90),
     (["C26", "R30"], MOAT_X + 12, 70, 5.0, 0, 90),
     # cold bottom strip: tach, pedal, switch filters
     (["R9", "R10", "R11", "R12", "R13", "R14"], MOAT_X + 14, 104, 4.6, 0, 90),
@@ -81,6 +80,17 @@ ROWS = [
     (["R19", "R20", "R21", "C17", "C18", "C19"], MOAT_X + 62, 104, 4.6, 0, 90),
     (["R16", "R31"], MOAT_X + 94, 104, 4.6, 0, 90),
 ]
+# Side-wall mounting: the bottom edge is next to the box wall. Q1 and D1 (TO-220) and BR1 (GBU) stand upright with
+# their flat/tab face toward the wall, legs straight, no dog-leg. The wall plane is WALL_GAP beyond the board edge.
+# Footprint origin = pin 1. TO-220: tab face 3.3 mm from the pin row (tab on the -y side, so rotate 180). GBU: broad
+# face 2.3 mm from the pin row on the +y side (rotation 0). Pad thickness ~0.5 mm is taken up by WALL_GAP.
+WALL_GAP = 0.5
+TO220_ROW = H - 3.3 + (WALL_GAP - 0.5) * 0   # pin row y
+ORIGIN = {
+    "Q1": (82.0, H - 3.3, 180),    # pins 1,2,3 at x = 82, 79.46, 76.92
+    "D1": (57.5, H - 3.3, 180),    # pins 1,2 at x = 57.5, 52.42
+    "BR1": (20.4, H - 3.3, 0),     # pins 1..4 at x = 20.4 .. 35.64; broad face 1 mm further from the wall (use a ~1.5 mm pad)
+}
 CONNECTORS_COLD = {"J3": (MOAT_X + 55, 116, 0), "J4": (MOAT_X + 24, 116, 0), "J7": (MOAT_X + 82, 116, 0)}
 PLACE.update(CONNECTORS_COLD)
 # Nucleo sockets: fixed by the Nucleo, rotation 180 as in the template
@@ -216,11 +226,51 @@ def keepout(board, x0, y0, x1, y1):
     board.Add(z)
 
 
+def spine(board):
+    """Hand-drawn high-current copper, placed before autorouting (the router treats it as fixed).
+    VSW band on F.Cu above the Q1/D1 pin row; VBUS link D1 -> BR1 on B.Cu so it crosses under the band, not through it."""
+    def track(layer, w, pts, net):
+        for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+            t = pcbnew.PCB_TRACK(board)
+            t.SetStart(pcbnew.VECTOR2I(MM(x0 + SHEET_OFFSET[0]), MM(y0 + SHEET_OFFSET[1])))
+            t.SetEnd(pcbnew.VECTOR2I(MM(x1 + SHEET_OFFSET[0]), MM(y1 + SHEET_OFFSET[1])))
+            t.SetWidth(MM(w))
+            t.SetLayer(layer)
+            t.SetNet(board.FindNet(net))
+            board.Add(t)
+
+    def pin(ref, num):
+        for p in board.FindFootprintByReference(ref).Pads():
+            if p.GetNumber() == num:
+                return (pcbnew.ToMM(p.GetPosition().x) - SHEET_OFFSET[0], pcbnew.ToMM(p.GetPosition().y) - SHEET_OFFSET[1])
+    d_a, q_d, d_k, br1 = pin("D1", "2"), pin("Q1", "2"), pin("D1", "1"), pin("BR1", "1")
+    yb = H - 3.3 - 5.2                      # band centre, 5.2 mm above the pin row
+    track(pcbnew.F_Cu, 3.0, [d_a, (d_a[0], yb), (q_d[0], yb)], "/VSW")
+    track(pcbnew.F_Cu, 2.5, [(q_d[0], yb), q_d], "/VSW")
+    # VSW trunk from the band up to U3's VSW pins (the freewheel and switch current both flow here)
+    track(pcbnew.F_Cu, 3.0, [(q_d[0], yb), (q_d[0], 92.0), (MOAT_X - 9.0, 92.0), (MOAT_X - 9.0, 84.0)], "/VSW")
+    # motor current path J2 pin 2 -> U3 pins 1,2: 3 mm band on F.Cu, up the right side of J2 then straight across at y = 75.8
+    j2 = pin("J2", "2")
+    j2_right = pcbnew.ToMM(courtyard_bbox(board.FindFootprintByReference("J2")).GetRight()) - SHEET_OFFSET[0]
+    xv = j2_right + 2.2
+    track(pcbnew.F_Cu, 3.0, [j2, (xv, j2[1]), (xv, 75.8), (MOAT_X - 6.0, 75.8)], "Net-(J2-Pin_2)")
+    # ISENSE (U3 pin 7 -> CN7 pin 28): Freerouting gives up on it once the spine wires are present, so draw it:
+    # east along y = U3 pin 7, up to the gap between two Morpho rows, across both pin columns through the 0.84 mm gap,
+    # around the right-hand column and back west into pad 28.
+    u7, c28 = pin("U3", "7"), pin("CN7", "28")
+    gy = c28[1] + 1.27                       # centre of the gap below pad 28's row
+    track(pcbnew.F_Cu, 0.25, [u7, (CN7_X - 6.0, u7[1]), (CN7_X - 6.0, gy), (c28[0] + 1.4, gy), (c28[0] + 1.4, c28[1]), c28], "/ISENSE")
+    yv = 104.0
+    track(pcbnew.B_Cu, 3.0, [d_k, (d_k[0], yv), (br1[0], yv), br1], "VBUS")
+
+
 def moat_keepouts(board):
     """No tracks, vias or fills across the moat. Straddling parts keep their pad columns; the gap between the pad
     columns (the part's own isolation barrier) stays keepout over the full height."""
     lo, hi = MOAT_X - MOAT_W / 2, MOAT_X + MOAT_W / 2
     keepout(board, MOAT_X - 0.6, 0, MOAT_X + 0.6, H)
+    # wall edge: no tracks, vias or fills in the last 1.0 mm below the Q1/D1/BR1 pin rows (the wall is just beyond it)
+    keepout(board, 0, H - 1.0, MOAT_X - MOAT_W / 2, H)
     spans = []
     for ref in STRADDLERS:
         fp = board.FindFootprintByReference(ref)
@@ -274,6 +324,11 @@ def main():
             fp.Flip(pcbnew.VECTOR2I(0, 0), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
             fp.SetOrientationDegrees(180)
             fp.SetPosition(pcbnew.VECTOR2I(MM(x + SHEET_OFFSET[0]), MM(y + SHEET_OFFSET[1])))
+        elif ref in ORIGIN:
+            ox, oy, rot = ORIGIN[ref]
+            fp.SetPosition(pcbnew.VECTOR2I(0, 0))
+            fp.SetOrientationDegrees(rot)
+            fp.SetPosition(pcbnew.VECTOR2I(MM(ox + SHEET_OFFSET[0]), MM(oy + SHEET_OFFSET[1])))
         elif ref in PLACE:
             place(fp, *PLACE[ref])
         else:
@@ -298,7 +353,7 @@ def main():
             place(placed[ref], x0 + i * dx, y0 + i * dy, rot)
             rowed.add(ref)
     for ref in comps:
-        if ref not in PLACE and ref not in NUCLEO and ref not in rowed:
+        if ref not in PLACE and ref not in NUCLEO and ref not in ORIGIN and ref not in rowed:
             print("UNPLACED:", ref)
     if missing:
         print("ROW REFS NOT IN NETLIST:", missing)
@@ -314,9 +369,10 @@ def main():
     text(board, pcbnew.Dwgs_User, "ISOLATION MOAT: only PS1 PS2 U1 U3 U4 C15 cross", MOAT_X, 58, 1.0, 90)
     text(board, pcbnew.F_SilkS, "HOT / MAINS-REFERENCED", 30, 3.5, 1.5)
     text(board, pcbnew.F_SilkS, "COLD / SELV", MOAT_X + 8, 3.5, 1.5)
-    text(board, pcbnew.F_SilkS, "WALL (heat sink) ->", 50, H - 2.0, 1.2)
+    text(board, pcbnew.F_SilkS, "WALL (heat sink) v", 50, H - 0.8, 1.0)
 
     moat_keepouts(board)
+    spine(board)
     board.Save(PCB)
     print("wrote", PCB, "-", len(comps), "parts")
 
@@ -325,7 +381,7 @@ def main():
     out = pcbnew.BOX2I(pcbnew.VECTOR2I(MM(bx0), MM(by0)), pcbnew.VECTOR2I(MM(W), MM(H)))
     fps = list(board.GetFootprints())
     for fp in fps:
-        if fp.GetReference() in ("REF**", "") or fp.GetReference() in NUCLEO:
+        if fp.GetReference() in ("REF**", "") or fp.GetReference() in NUCLEO or fp.GetReference() in ORIGIN:
             continue
         bb = courtyard_bbox(fp)
         if not out.Contains(bb):

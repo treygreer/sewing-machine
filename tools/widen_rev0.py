@@ -52,7 +52,7 @@ def main():
             t.SetWidth(MM(LADDER[level]))
     for it in range(12):
         d = drc(b)
-        bad = [v for v in d["violations"] if v["type"] in ("clearance", "hole_clearance", "via_diameter", "annular_width", "copper_edge_clearance", "shorting_items", "solder_mask_bridge", "tracks_crossing")]
+        bad = [v for v in d["violations"] if v["type"] in ("clearance", "hole_clearance", "via_diameter", "annular_width", "copper_edge_clearance", "shorting_items", "solder_mask_bridge", "tracks_crossing", "items_not_allowed")]
         changed = 0
         for v in bad:
             for item in v["items"]:

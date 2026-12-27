@@ -58,6 +58,10 @@ def import_ses(b, ses):
     mm = lambda v: pcbnew.FromMM(float(v) / per_mm)
     layers = {"F.Cu": pcbnew.F_Cu, "B.Cu": pcbnew.B_Cu}
     nwire = nvia = 0
+    have = set()
+    for t0 in b.Tracks():
+        if t0.Type() != pcbnew.PCB_VIA_T:
+            have.add((t0.GetLayer(), frozenset(((t0.GetStart().x, t0.GetStart().y), (t0.GetEnd().x, t0.GetEnd().y)))))
     for net in find(find(find(t, "routes")[0], "network_out")[0], "net"):
         ni = b.FindNet(str(net[1]))
         for w in find(net, "wire"):
@@ -65,6 +69,9 @@ def import_ses(b, ses):
             width = mm(path[2])
             pts = [(mm(path[i]), -mm(path[i + 1])) for i in range(3, len(path) - 1, 2)]
             for a, c in zip(pts, pts[1:]):
+                key = (layers[str(path[1])], frozenset(((a[0] + 0, a[1] + 0), (c[0] + 0, c[1] + 0))))
+                if key in have or a == c:
+                    continue
                 tr = pcbnew.PCB_TRACK(b)
                 tr.SetStart(pcbnew.VECTOR2I(*a))
                 tr.SetEnd(pcbnew.VECTOR2I(*c))
@@ -101,32 +108,60 @@ def add_pours(b):
         z.SetPadConnection(pcbnew.ZONE_CONNECTION_THERMAL)
         ol = z.Outline()
         ol.NewOutline()
-        for x, y in ((x0, 1.0), (x1, 1.0), (x1, H - 1.0), (x0, H - 1.0)):
+        yb = H - 3.0 if net == "HOT_GND" else H - 1.0   # keep the hot pour back from the wall edge
+        for x, y in ((x0, 1.0), (x1, 1.0), (x1, yb), (x0, yb)):
             ol.Append(pcbnew.FromMM(x) + o.x, pcbnew.FromMM(y) + o.y)
         b.Add(z)
         zones.append(z)
     pcbnew.ZONE_FILLER(b).Fill(b.Zones())
 
 
+def unconnected(path):
+    """Number of unconnected items kicad-cli finds in a board file."""
+    import json
+    out = path + ".drc.json"
+    subprocess.run([os.path.join(os.environ.get("KICAD_DIR", r"C:\Users\tgreer\AppData\Local\Programs\KiCad\10.0"), "bin", "kicad-cli.exe"),
+                    "pcb", "drc", "--format", "json", "-o", out, path], capture_output=True)
+    d = json.load(open(out))
+    os.remove(out)
+    return len(d["unconnected_items"])
+
+
 def main():
+    """Freerouting is not deterministic: retry until a fully connected result comes out (up to 6 tries)."""
     jar = sys.argv[1]
     passes = sys.argv[2] if len(sys.argv) > 2 else "40"
     tmp = tempfile.mkdtemp()
     dsn, ses = os.path.join(tmp, "b.dsn"), os.path.join(tmp, "b.ses")
     b = pcbnew.LoadBoard(PCB)
-    if b.Tracks().size():
-        sys.exit("The board already has tracks: run tools/gen_rev0_pcb.py first to start from a clean placement.")
+    if any(t.Type() == pcbnew.PCB_VIA_T for t in b.Tracks()):
+        sys.exit("The board is already routed (it has vias): run tools/gen_rev0_pcb.py first to start from a clean placement.")
     pcbnew.ExportSpecctraDSN(b, dsn)
     text = open(dsn, encoding="utf8").read()
-    open(dsn, "w", encoding="utf8").write(patch_classes(text))
-    r = subprocess.run([find_java(), "-jar", jar, "-de", dsn, "-do", ses, "-mp", passes, "-l", "en"], capture_output=True, text=True)
-    print(r.stdout[-1500:], r.stderr[-800:])
-    if not os.path.exists(ses):
-        sys.exit("Freerouting produced no session file")
-    import_ses(b, ses)
-    add_pours(b)
-    b.Save(PCB)
-    print("saved", PCB, "- track items:", b.Tracks().size())
+    text = patch_classes(text).replace("(type route)", "(type protect)")   # hand-drawn spine tracks stay put
+    open(dsn, "w", encoding="utf8").write(text)
+    best = None
+    for attempt in range(1, 7):
+        if os.path.exists(ses):
+            os.remove(ses)
+        r = subprocess.run([find_java(), "-jar", jar, "-de", dsn, "-do", ses, "-mp", passes, "-l", "en"], capture_output=True, text=True)
+        if not os.path.exists(ses):
+            print(r.stdout[-800:], r.stderr[-400:])
+            sys.exit("Freerouting produced no session file")
+        bb = pcbnew.LoadBoard(PCB)
+        import_ses(bb, ses)
+        add_pours(bb)
+        cand = os.path.join(tmp, "cand%d.kicad_pcb" % attempt)
+        bb.Save(cand)
+        n = unconnected(cand)
+        print("attempt", attempt, "unconnected:", n)
+        if best is None or n < best[0]:
+            best = (n, cand)
+        if n == 0:
+            break
+    import shutil
+    shutil.copyfile(best[1], PCB)
+    print("saved", PCB, "- unconnected:", best[0])
 
 
 if __name__ == "__main__":
