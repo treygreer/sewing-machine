@@ -69,7 +69,7 @@ def main():
         b.Add(t); return t
     t = trk(LADDER[0])
     vias = []
-    for y in (Y_IN, Y_OUT):
+    for y in (Y_IN, Y_IN - 2.0, Y_OUT, Y_OUT + 2.0):   # two rows of two vias at each end
         for dx in (-1.0, 1.0):
             v = pcbnew.PCB_VIA(b)
             v.SetPosition(P(JX + dx, y)); v.SetNet(net)
