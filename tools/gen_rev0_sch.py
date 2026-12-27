@@ -600,11 +600,21 @@ def section_b(sh):
     decoupling(sh, "C29", "100n", gx + 62.2, y3 + 3.81, "HOT_GND", "VEE_ISO")
     # isolated 5 V to 15 V supply for the gate driver
     sh.place(LIB + ":MGJ2D051505SC", "PS2", "MGJ2D051505SC", "Converter_DCDC:Converter_DCDC_Murata_MGJ2DxxxxxxSC_THT", 198.12, 175.26,
-             extra={"Note": "Reinforced rating: the SIP datasheet is reported to give 150 Vrms working voltage (132 V high line, 187 V peak here); verify against the Murata PDF before ordering"})
+             extra={"Note": "Reinforced rating: 150 Vrms working voltage, confirmed on the Murata MGJ2 datasheet 2026-12-27 (barrier sees about 120 Vrms, 132 V high line)"})
     pv, pg = sh.P("PS2", 1), sh.P("PS2", 2)
-    sh.pwr([pv, (pv[0] - 7.62, pv[1]), (pv[0] - 7.62, pv[1] - 5.08)], "+5V")
+    # 1.25 A anti-surge fuse in the PS2 input, as the Murata MGJ2 datasheet requires for UL (UL recognised, 125 V or more)
+    sh.place("Device:Fuse", "F2", "1.25 A slow blow", "Fuse:Fuse_1812_4532Metric", pv[0] - 7.62, pv[1] - 3.81,
+             extra={"Note": "Murata MGJ2D05xxxxSC: anti-surge, UL recognised, 125 V or more, 1.25 A (datasheet fusing table)"})
+    f1, f2 = sh.P("F2", 1), sh.P("F2", 2)
+    sh.W(f2, pv)
+    sh.label("PS2_VIN", f2[0], f2[1], "l")
+    sh.flag((f2[0] + pv[0]) / 2, pv[1])   # the fuse is passive, so tell ERC the PS2 input net is powered
+    sh.pwr([f1, (f1[0], f1[1] - 5.08)], "+5V")
     sh.pwr([pg, (pg[0] - 5.08, pg[1]), (pg[0] - 5.08, pg[1] + 5.08)], "GND")
-    decoupling(sh, "C16", "4u7 (input)", 165.1, 181.61, "+5V", "GND")
+    sh.place(C, "C16", "4u7 (input)", FPC, 165.1, 181.61)
+    t16, b16 = sh.P("C16", 1), sh.P("C16", 2)
+    sh.sigpath([t16, (t16[0], t16[1] - G)], "PS2_VIN")
+    sh.pwr([b16, (b16[0], b16[1] + G)], "GND")
     po, p0, pn = sh.P("PS2", 7), sh.P("PS2", 6), sh.P("PS2", 5)
     sh.pwr([po, (po[0] + 7.62, po[1]), (po[0] + 7.62, po[1] - 5.08)], "+15V_ISO")
     sh.pwr([p0, (p0[0] + 5.08, p0[1]), (p0[0] + 5.08, p0[1] + 5.08)], "HOT_GND")
