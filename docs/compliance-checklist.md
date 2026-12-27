@@ -1,0 +1,110 @@
+# Design-to-comply checklist (Rev 0, Sailrite sewing machine)
+
+Goal: build the board and box so they would pass a safety and EMC lab, without actually paying for certification.
+Written 2026-12-27 from the design notes and the generated board, **not from the standards themselves**. Nobody has opened
+IEC/UL text for this; every numeric limit below is from memory and must be confirmed against the standard that is
+chosen. Status: **done** = in the design and checked, **partial** = designed but not verified, **open** = not done.
+
+## 1. Which standard, and what the product is
+
+| Question | Working answer |
+|---|---|
+| Product | Class I (protective earth) mains-powered speed controller in an aluminum box, driving a series/PM DC sewing-machine motor, 120 V / about 5 A |
+| Safety standard (pick one and read it) | UL/CSA 62368-1, or UL 60335-1 with 60335-2-28 if it is judged part of the sewing machine; UL 60730-1 if assessed as an automatic control (adds software-safety rules for firmware that protects against hazards) |
+| EMC | FCC Part 15B, Class B (household). EU equivalent EN 55014-1 / 55014-2 if ever relevant |
+| Mains | 120 V nominal, 132 V high line, about 187 V peak on the bus |
+
+Decision for the owner: confirm the standard first. The clause numbers and limits below change with it.
+
+## 2. Insulation and spacing
+
+| Item | Requirement (verify) | This design | Status |
+|---|---|---|---|
+| Hot side to earthed box (basic insulation) | about 1.5 mm creepage and less air clearance at 120 V, pollution degree 2 | 2.2 mm minimum at the BR1 pads; 2.0 mm floor accepted for Rev 0 (design-decisions.md, Enclosure); worst case about 1.7 mm with 0.5 mm of board and standoff tolerance | partial |
+| Hot side to touchable cold side (reinforced) | about twice basic, about 3 mm or more, plus about 3 kV hipot | Moat 8 mm. Straddlers (U1, U3, U4, PS2, C15, R17) cross at only about 3 to 3.5 mm pad spacing | partial |
+| Insulating pads under Q1, D1, BR1 | rated for the voltage, overhang each tab by at least the creepage floor; BR1 needs about 1.5 mm | specified, not purchased or measured | open |
+| Isolation parts rated for the barrier | reinforced rating from the datasheet | U4 AMC0311R-Q1: reinforced (per datasheet notes). **PS2 ROE-0515S: 1 kVDC isolation, which sounds like basic at best; a reinforced barrier normally needs a part tested at several kVAC. Verify or replace.** **U3 TMCS1100: check whether its isolation is basic or reinforced.** U1 (gate driver): check | open |
+| Placeholder footprints | real footprints with real creepage | U4 (wide-body DWV SOIC-8) and PS2 are placeholders | open |
+| Y capacitor C15 | safety-rated Y1/Y2 part, correct value for leakage | part and rating to confirm | open |
+| Conformal coating | do not count on it for spacing | agreed in design notes | done |
+
+## 3. Protective earth and the box
+
+| Item | Requirement (verify) | This design | Status |
+|---|---|---|---|
+| Earth path | low-resistance bond from inlet earth to box and every exposed metal part; ground-bond test at about 25 A | box bonded at the inlet earth tab; continuity test is in the bring-up list | partial |
+| Parts that touch the wall | no live contact with the box | front-panel LEDs and switches must be insulated (noted); Q1/D1/BR1 through pads | partial |
+| Mounting hardware | M3 screws through pads need shoulder washers | specified | open |
+| Insulation test | 500 V (home megger) before any hipot | bring-up item 0 | open |
+
+## 4. Fault behavior and abnormal operation
+
+| Item | This design | Status |
+|---|---|---|
+| Overcurrent | Hardware trip (COMP3 into TIM1 BKIN), threshold set by firmware and locked before PWM is on | done in design; verify on the bench |
+| FET shorted on | The motor then sees full bus voltage with no electronic protection. The fuse is the only protection; confirm its rating and speed and that it fits both the motor and the thermal limits. Standards usually require a single-fault test of this | open |
+| Motor stall | Trip at about 5 to 6 A; temperature and the fuse need to be shown | open |
+| Fuse position | The inlet module holds a single fuse; check which conductor it protects and whether line and neutral must both be fused | open |
+| MOV | The schematic has MOV-14D241K but the notes say V150LA20AP (a 150 V part). **Reconcile.** A 240 V part on a 120 V line gives little clamping. The "thermal fuse" is only a note on the schematic part | open |
+| Controller reset / hang | 10 k pull-down on the PWM line, watchdog, fail-safe pedal reading (open pedal reads 0 V = stop) | done in design |
+| Runaway on pedal or tach fault | Out-of-range sense inputs should trip a fail-safe, not read as zero | partial |
+| Firmware safety | If the lab rules the firmware is a safety function, UL 60730-1 expects specific software measures (self-test, redundancy). For a hobby build, document that hardware limits stand alone | open |
+
+## 5. Energy storage and touch current
+
+| Item | This design | Status |
+|---|---|---|
+| Bus capacitor discharge after unplugging | R1 47 k 2 W bleeder across the bus: time constant about 22 s with C1 at 470 uF, so about 23 s to fall from 170 V to 60 V. Standards usually care about discharge of capacitors reachable at the plug, within about 1 to 2 s (that is the filter in the inlet module, not C1); for C1 the box is closed, so label it and consider a faster bleeder | partial |
+| Touch (leakage) current | Filter leakage under 0.5 mA per the inlet datasheet; C15 and the Q1 tab capacitance to the wall add to it. Measure with the standard network | open |
+| Inrush | NTC RT1 sized for about 7 to 8 J per switch-on | done in design |
+| Hot HOT_GND with a scope | HOT_GND floats with the mains: isolation transformer or isolated probe only (bench safety) | done |
+
+## 6. Thermal and fire
+
+| Item | This design | Status |
+|---|---|---|
+| Temperature rise | Q1/D1/BR1 on a metal wall; the estimate is rough and unmeasured. Measure at full load on the surface of the wall, the board near the copper, and C1 | open |
+| High-current copper | 3 mm at 1 oz is about 7 A at 20 C rise; the bridge DC- path through 8 vias is estimated at 6 to 8 A, **unmeasured**; the narrow copper stretches are listed in `hw/README.md` | partial |
+| PCB and plastics flammability | FR-4 rated V-0; connector bodies and standoffs should be V-0 or V-2 | open |
+| Enclosure | metal box satisfies the fire enclosure idea; ventilation openings and the cord/strain-relief arrangement still need checking | open |
+| C1 | 35 mm tall, 450 V electrolytic: check clearance to the lid and pressure vent direction | open |
+
+## 7. EMC
+
+| Item | This design | Status |
+|---|---|---|
+| Conducted emissions | 20 kHz chopper at 165 V; the Corcom filter in the inlet is the main defense. Measure with a LISN (or borrow one) from 150 kHz to 30 MHz | open |
+| Radiated | motor leads are the antenna; keep the motor cord short, twisted pair, or add a common-mode choke | open |
+| Q1 tab to wall noise | known common-mode path into PE; thicker pad lowers it | open |
+| Immunity | TVS on every external input, locking connectors (design notes) | partial |
+
+## 8. Parts, markings, documents
+
+- Critical parts should be certified or recognized: inlet module (TE Corcom, done), fuse, bridge, bus cap, MOV, NTC, isolation parts, Y capacitor. Keep datasheets in `docs/datasheets/`. **open**
+- Markings on the box: voltage and current rating, fuse type, earth symbol, "disconnect power before opening", capacitor discharge warning. **open**
+- Manual with warnings and a statement that nothing inside is user-serviceable. **open**
+- A critical-components list (ratings, vendor, certificate) next to the BOM. **open**
+- Cord set, inlet, strain relief of the motor cord, locking motor connector J2 (so a live motor lead cannot be touched). **partial**
+
+## 9. Pre-compliance test list (home lab)
+
+Do these on a built board, in this order, behind the isolation transformer with a current limit:
+
+1. Continuity from the inlet earth to the box and exposed metal (and a high-current bond test if possible).
+2. 500 V megger: mains (L and N shorted) to box, with pads fitted; then hot side to cold side across the moat.
+3. Leakage current with the standard measuring network.
+4. Capacitor discharge time with a scope.
+5. Temperature rise at full load and at stall until thermal steady state.
+6. Single-fault tests on a current-limited supply: Q1 short, motor stall, pedal open, tach loss, firmware hang.
+7. Conducted emissions with a LISN.
+8. If you ever send it to a lab, bring this file and the critical-parts list.
+
+## 10. Known gaps ranked by effect on passing
+
+1. PS2 (and probably U3, U1) isolation rating versus a reinforced barrier.
+2. Straddler spacing of about 3 to 3.5 mm.
+3. Single-fault behavior with a shorted FET, and fuse choice.
+4. MOV part and thermal fuse inconsistency.
+5. Placeholder footprints for U4 and PS2.
+6. Bleeder speed and leakage current.
+7. EMC filtering and motor-lead emissions.
