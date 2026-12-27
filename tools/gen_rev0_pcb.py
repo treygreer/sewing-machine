@@ -72,7 +72,8 @@ ROWS = [
     (["C20"], 91, 68, 0, 0, 90),
     # cold side near the aux supply and Nucleo 3V3 / 5V
     (["C16", "C8", "C3", "C4", "C22"], MOAT_X + 10, 34, 4.6, 0, 90),
-    (["C7"], MOAT_X + 15, 42, 0, 0, 0),
+    (["C7"], MOAT_X + 17, 41.5, 0, 0, 0),
+    (["F2"], MOAT_X + 11, 46, 0, 0, 90),         # PS2 input fuse, between PS2 pin 1 and C16
     (["R5", "R6"], MOAT_X + 11, 109, 0, 5.0, 90),
     (["C26", "R30"], MOAT_X + 12, 70, 5.0, 0, 90),
     # cold bottom strip: tach, pedal, switch filters

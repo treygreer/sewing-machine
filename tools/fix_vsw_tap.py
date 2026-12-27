@@ -44,6 +44,18 @@ def main():
     for t in band:
         t.SetWidth(MM(3.0))
     bad, unc = drc(b)
+    if bad:   # a /VSW via the router left beside the band sits inside the 0.6 mm clearance: shrink only the vias named in violations
+        spots = [(i["pos"]["x"], i["pos"]["y"]) for v in bad for i in v["items"] if i["description"].startswith("Via [/VSW]")]
+        shrunk = 0
+        for t in b.Tracks():
+            if t.Type() == pcbnew.PCB_VIA_T and t.GetNetname() == "/VSW" and mm(t.GetWidth(pcbnew.F_Cu)) > 0.85 \
+                    and any(abs(mm(t.GetX()) - x) < 0.05 and abs(mm(t.GetY()) - y) < 0.05 for x, y in spots):
+                t.SetWidth(MM(0.8))
+                t.SetDrill(MM(0.4))
+                shrunk += 1
+        if shrunk:
+            bad, unc = drc(b)
+            print("shrank %d /VSW via(s) to 0.8/0.4 mm" % shrunk)
     print("R22 tap narrowed (%d seg), J2 band widened to 3 mm (%d seg): %d violations, %d unconnected" % (len(stubs), len(band), len(bad), unc))
     for x in bad[:5]:
         print(" ", x["type"], [i["description"][:70] for i in x["items"]])
