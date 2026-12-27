@@ -1,4 +1,8 @@
-"""Generate hw/rev0/sewing-rev0.kicad_sch and the project symbol library.
+"""RETIRED as the schematic writer (2026-12-27): hw/rev0/sewing-rev0.kicad_sch is now drawn and maintained by hand in KiCad.
+By default this script only rewrites the project symbol library (sewing-rev0.kicad_sym) and sym-lib-table; it refuses to
+overwrite an existing schematic unless you pass --force-schematic. tools/check_sources.py guards the hand-drawn netlist.
+
+Originally: generate hw/rev0/sewing-rev0.kicad_sch and the project symbol library.
 
 Run with KiCad's bundled Python so no extra installs are needed:
     "<KiCad>/bin/python.exe" -I tools/gen_rev0_sch.py
@@ -875,8 +879,12 @@ def main():
     open(os.path.join(OUT, LIB + ".kicad_sym"), "w", encoding="utf-8", newline="\n").write(lib_text)
     custom = {c[1]: c for c in find(parse(lib_text), "symbol")}
     sh = Sheet(custom)
-    build(sh)
-    open(os.path.join(OUT, PROJECT + ".kicad_sch"), "w", encoding="utf-8", newline="\n").write(sh.render())
+    sch = os.path.join(OUT, PROJECT + ".kicad_sch")
+    if os.path.exists(sch) and "--force-schematic" not in sys.argv:
+        print("schematic NOT written: %s is hand-maintained now (pass --force-schematic to overwrite it)" % sch)
+    else:
+        build(sh)
+        open(sch, "w", encoding="utf-8", newline="\n").write(sh.render())
     table = ('(sym_lib_table\n\t(version 7)\n\t(lib (name "%s")(type "KiCad")(uri "${KIPRJMOD}/%s.kicad_sym")(options "")(descr "Rev 0 project symbols"))\n)\n'
              % (LIB, LIB))
     open(os.path.join(OUT, "sym-lib-table"), "w", encoding="utf-8", newline="\n").write(table)

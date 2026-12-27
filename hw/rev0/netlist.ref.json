@@ -1,0 +1,768 @@
+{
+ "nets": {
+  "+15V_ISO": [
+   "C23.1",
+   "C5.1",
+   "C6.1",
+   "PS2.7",
+   "R18.1",
+   "U1.5",
+   "U5.3"
+  ],
+  "+3V3": [
+   "C22.1",
+   "C3.1",
+   "C4.1",
+   "CN7.16",
+   "J3.1",
+   "J4.1",
+   "R12.1",
+   "R13.1",
+   "R14.1",
+   "R19.1",
+   "R20.1",
+   "R21.1",
+   "U1.1",
+   "U3.8",
+   "U3.9",
+   "U4.6",
+   "U4.8"
+  ],
+  "+5V": [
+   "C7.1",
+   "C8.1",
+   "CN7.6",
+   "F2.1",
+   "PS1.4"
+  ],
+  "/FAULT_LED": [
+   "CN10.19",
+   "R16.1"
+  ],
+  "/INDEX": [
+   "C13.1",
+   "CN10.25",
+   "R11.2",
+   "R14.2"
+  ],
+  "/ISENSE": [
+   "CN7.28",
+   "U3.6"
+  ],
+  "/LED_F_A": [
+   "J7.4",
+   "R16.2"
+  ],
+  "/LED_S_A": [
+   "J7.5",
+   "R31.2"
+  ],
+  "/L_F": [
+   "J1.1",
+   "PS1.2",
+   "RT1.1",
+   "RV1.1"
+  ],
+  "/MODE_DOWN": [
+   "C18.1",
+   "CN10.1",
+   "J7.2",
+   "R20.2"
+  ],
+  "/MODE_UP": [
+   "C17.1",
+   "CN10.2",
+   "J7.1",
+   "R19.2"
+  ],
+  "/N": [
+   "BR1.4",
+   "J1.2",
+   "PS1.1",
+   "RV1.2"
+  ],
+  "/PE": [
+   "C15.1",
+   "J1.3",
+   "J6.1",
+   "R17.1"
+  ],
+  "/PEDAL": [
+   "C10.1",
+   "CN7.30",
+   "R7.2",
+   "R8.1"
+  ],
+  "/PS2_VIN": [
+   "C16.1",
+   "F2.2",
+   "PS2.1"
+  ],
+  "/PWM": [
+   "CN10.23",
+   "R6.1"
+  ],
+  "/SET": [
+   "C19.1",
+   "CN10.4",
+   "J7.3",
+   "R21.2"
+  ],
+  "/STATUS_LED": [
+   "CN10.12",
+   "R31.1"
+  ],
+  "/TACH_A": [
+   "C11.1",
+   "CN10.17",
+   "R12.2",
+   "R9.2"
+  ],
+  "/TACH_B": [
+   "C12.1",
+   "CN7.21",
+   "R10.2",
+   "R13.2"
+  ],
+  "/VSW": [
+   "CS1.2",
+   "D1.2",
+   "Q1.2",
+   "R22.1",
+   "U3.2"
+  ],
+  "/VSW_SENSE": [
+   "C26.1",
+   "CN7.35",
+   "R30.2"
+  ],
+  "GND": [
+   "C10.2",
+   "C11.2",
+   "C12.2",
+   "C13.2",
+   "C15.2",
+   "C16.2",
+   "C17.2",
+   "C18.2",
+   "C19.2",
+   "C22.2",
+   "C26.2",
+   "C3.2",
+   "C4.2",
+   "C7.2",
+   "C8.2",
+   "CN10.20",
+   "CN10.9",
+   "CN7.19",
+   "CN7.20",
+   "CN7.22",
+   "J3.3",
+   "J4.5",
+   "J4.6",
+   "J7.6",
+   "PS1.3",
+   "PS2.2",
+   "R17.2",
+   "R5.2",
+   "R8.2",
+   "U1.3",
+   "U1.4",
+   "U3.3",
+   "U3.4",
+   "U3.7",
+   "U4.5"
+  ],
+  "HOT_3V3": [
+   "C21.1",
+   "C24.1",
+   "U4.1",
+   "U5.1"
+  ],
+  "HOT_GND": [
+   "BR1.2",
+   "C1.2",
+   "C2.2",
+   "C20.2",
+   "C21.2",
+   "C23.2",
+   "C24.2",
+   "C28.1",
+   "C29.1",
+   "C5.2",
+   "C6.2",
+   "PS2.6",
+   "Q1.3",
+   "R1.2",
+   "R18.2",
+   "R25.2",
+   "R26.1",
+   "R4.2",
+   "U4.3",
+   "U4.4",
+   "U5.2"
+  ],
+  "Net-(BR1-Pad3)": [
+   "BR1.3",
+   "RT1.2"
+  ],
+  "Net-(CS1-Pad1)": [
+   "CS1.1",
+   "RS1.2"
+  ],
+  "Net-(J2-Pin_2)": [
+   "C27.2",
+   "J2.2",
+   "U3.1"
+  ],
+  "Net-(J3-Pin_2)": [
+   "J3.2",
+   "R7.1"
+  ],
+  "Net-(J4-Pin_2)": [
+   "J4.2",
+   "R9.1"
+  ],
+  "Net-(J4-Pin_3)": [
+   "J4.3",
+   "R10.1"
+  ],
+  "Net-(J4-Pin_4)": [
+   "J4.4",
+   "R11.1"
+  ],
+  "Net-(Q1-G)": [
+   "Q1.1",
+   "R2.2",
+   "R3.2",
+   "R4.1"
+  ],
+  "Net-(R22-Pad2)": [
+   "R22.2",
+   "R23.1"
+  ],
+  "Net-(R23-Pad2)": [
+   "R23.2",
+   "R24.1"
+  ],
+  "Net-(U1-IN+)": [
+   "R5.1",
+   "R6.2",
+   "U1.2"
+  ],
+  "Net-(U1-OUTH)": [
+   "R2.1",
+   "U1.6"
+  ],
+  "Net-(U1-OUTL)": [
+   "R3.1",
+   "U1.7"
+  ],
+  "Net-(U4-INP)": [
+   "C20.1",
+   "R24.2",
+   "R25.1",
+   "U4.2"
+  ],
+  "Net-(U4-OUT)": [
+   "R30.1",
+   "U4.7"
+  ],
+  "VBUS": [
+   "BR1.1",
+   "C1.1",
+   "C2.1",
+   "C27.1",
+   "D1.1",
+   "J2.1",
+   "R1.1",
+   "RS1.1"
+  ],
+  "VEE_ISO": [
+   "C28.2",
+   "C29.2",
+   "PS2.5",
+   "R26.2",
+   "U1.8"
+  ],
+  "unconnected-(CN10-5V_USB_CHGR-Pad8)": [
+   "CN10.8"
+  ],
+  "unconnected-(CN10-AGND-Pad32)": [
+   "CN10.32"
+  ],
+  "unconnected-(CN10-NC-Pad10)": [
+   "CN10.10"
+  ],
+  "unconnected-(CN10-NC-Pad36)": [
+   "CN10.36"
+  ],
+  "unconnected-(CN10-NC-Pad38)": [
+   "CN10.38"
+  ],
+  "unconnected-(CN10-PA10-Pad33)": [
+   "CN10.33"
+  ],
+  "unconnected-(CN10-PA11-Pad14)": [
+   "CN10.14"
+  ],
+  "unconnected-(CN10-PA2_VCP_TX-Pad35)": [
+   "CN10.35"
+  ],
+  "unconnected-(CN10-PA3_VCP_RX-Pad37)": [
+   "CN10.37"
+  ],
+  "unconnected-(CN10-PA5-Pad11)": [
+   "CN10.11"
+  ],
+  "unconnected-(CN10-PA6-Pad13)": [
+   "CN10.13"
+  ],
+  "unconnected-(CN10-PA7-Pad15)": [
+   "CN10.15"
+  ],
+  "unconnected-(CN10-PA9-Pad21)": [
+   "CN10.21"
+  ],
+  "unconnected-(CN10-PB1-Pad24)": [
+   "CN10.24"
+  ],
+  "unconnected-(CN10-PB11-Pad18)": [
+   "CN10.18"
+  ],
+  "unconnected-(CN10-PB12-Pad16)": [
+   "CN10.16"
+  ],
+  "unconnected-(CN10-PB13-Pad30)": [
+   "CN10.30"
+  ],
+  "unconnected-(CN10-PB14-Pad28)": [
+   "CN10.28"
+  ],
+  "unconnected-(CN10-PB15-Pad26)": [
+   "CN10.26"
+  ],
+  "unconnected-(CN10-PB2-Pad22)": [
+   "CN10.22"
+  ],
+  "unconnected-(CN10-PB3-Pad31)": [
+   "CN10.31"
+  ],
+  "unconnected-(CN10-PB4-Pad27)": [
+   "CN10.27"
+  ],
+  "unconnected-(CN10-PB5-Pad29)": [
+   "CN10.29"
+  ],
+  "unconnected-(CN10-PB8-Pad3)": [
+   "CN10.3"
+  ],
+  "unconnected-(CN10-PB9-Pad5)": [
+   "CN10.5"
+  ],
+  "unconnected-(CN10-PC4-Pad34)": [
+   "CN10.34"
+  ],
+  "unconnected-(CN10-PC5-Pad6)": [
+   "CN10.6"
+  ],
+  "unconnected-(CN10-VREFP-Pad7)": [
+   "CN10.7"
+  ],
+  "unconnected-(CN7-5V-Pad18)": [
+   "CN7.18"
+  ],
+  "unconnected-(CN7-BOOT0-Pad7)": [
+   "CN7.7"
+  ],
+  "unconnected-(CN7-GND-Pad8)": [
+   "CN7.8"
+  ],
+  "unconnected-(CN7-IOREF-Pad12)": [
+   "CN7.12"
+  ],
+  "unconnected-(CN7-NC-Pad10)": [
+   "CN7.10"
+  ],
+  "unconnected-(CN7-NC-Pad11)": [
+   "CN7.11"
+  ],
+  "unconnected-(CN7-NC-Pad26)": [
+   "CN7.26"
+  ],
+  "unconnected-(CN7-NC-Pad9)": [
+   "CN7.9"
+  ],
+  "unconnected-(CN7-NRST-Pad14)": [
+   "CN7.14"
+  ],
+  "unconnected-(CN7-PA13_SWDIO-Pad13)": [
+   "CN7.13"
+  ],
+  "unconnected-(CN7-PA14_SWCLK-Pad15)": [
+   "CN7.15"
+  ],
+  "unconnected-(CN7-PA15-Pad17)": [
+   "CN7.17"
+  ],
+  "unconnected-(CN7-PA4-Pad32)": [
+   "CN7.32"
+  ],
+  "unconnected-(CN7-PB0-Pad34)": [
+   "CN7.34"
+  ],
+  "unconnected-(CN7-PC0_PA15-Pad38)": [
+   "CN7.38"
+  ],
+  "unconnected-(CN7-PC10-Pad1)": [
+   "CN7.1"
+  ],
+  "unconnected-(CN7-PC11-Pad2)": [
+   "CN7.2"
+  ],
+  "unconnected-(CN7-PC12-Pad3)": [
+   "CN7.3"
+  ],
+  "unconnected-(CN7-PC13-Pad23)": [
+   "CN7.23"
+  ],
+  "unconnected-(CN7-PC14-Pad25)": [
+   "CN7.25"
+  ],
+  "unconnected-(CN7-PC15-Pad27)": [
+   "CN7.27"
+  ],
+  "unconnected-(CN7-PC1_PB9-Pad36)": [
+   "CN7.36"
+  ],
+  "unconnected-(CN7-PC3-Pad37)": [
+   "CN7.37"
+  ],
+  "unconnected-(CN7-PD2-Pad4)": [
+   "CN7.4"
+  ],
+  "unconnected-(CN7-PF0-Pad29)": [
+   "CN7.29"
+  ],
+  "unconnected-(CN7-PF1-Pad31)": [
+   "CN7.31"
+  ],
+  "unconnected-(CN7-VBAT-Pad33)": [
+   "CN7.33"
+  ],
+  "unconnected-(CN7-VDD-Pad5)": [
+   "CN7.5"
+  ],
+  "unconnected-(CN7-VIN-Pad24)": [
+   "CN7.24"
+  ],
+  "unconnected-(U3-NC-Pad10)": [
+   "U3.10"
+  ],
+  "unconnected-(U3-VREF-Pad5)": [
+   "U3.5"
+  ]
+ },
+ "parts": {
+  "BR1": [
+   "GBU8J 600V 8A",
+   "Diode_THT:Diode_Bridge_Vishay_GBU"
+  ],
+  "C1": [
+   "470u 450V snap-in",
+   "Capacitor_THT:CP_Radial_D35.0mm_P10.00mm_SnapIn"
+  ],
+  "C10": [
+   "100n",
+   "Capacitor_SMD:C_0805_2012Metric"
+  ],
+  "C11": [
+   "1n",
+   "Capacitor_SMD:C_0805_2012Metric"
+  ],
+  "C12": [
+   "1n",
+   "Capacitor_SMD:C_0805_2012Metric"
+  ],
+  "C13": [
+   "1n",
+   "Capacitor_SMD:C_0805_2012Metric"
+  ],
+  "C15": [
+   "4n7 Y2 250VAC",
+   "Capacitor_THT:C_Disc_D7.0mm_W2.5mm_P5.00mm"
+  ],
+  "C16": [
+   "4u7 (input)",
+   "Capacitor_SMD:C_0805_2012Metric"
+  ],
+  "C17": [
+   "100n",
+   "Capacitor_SMD:C_0805_2012Metric"
+  ],
+  "C18": [
+   "100n",
+   "Capacitor_SMD:C_0805_2012Metric"
+  ],
+  "C19": [
+   "100n",
+   "Capacitor_SMD:C_0805_2012Metric"
+  ],
+  "C2": [
+   "2u2 450V film",
+   "Capacitor_THT:C_Rect_L18.0mm_W11.0mm_P15.00mm_FKS3_FKP3"
+  ],
+  "C20": [
+   "22p",
+   "Capacitor_SMD:C_0805_2012Metric"
+  ],
+  "C21": [
+   "100n",
+   "Capacitor_SMD:C_0805_2012Metric"
+  ],
+  "C22": [
+   "100n",
+   "Capacitor_SMD:C_0805_2012Metric"
+  ],
+  "C23": [
+   "330n",
+   "Capacitor_SMD:C_0805_2012Metric"
+  ],
+  "C24": [
+   "100n",
+   "Capacitor_SMD:C_0805_2012Metric"
+  ],
+  "C26": [
+   "1n",
+   "Capacitor_SMD:C_0805_2012Metric"
+  ],
+  "C27": [
+   "1n 630V DNP",
+   "Capacitor_THT:C_Rect_L13.0mm_W4.0mm_P10.00mm_FKS3_FKP3_MKS4"
+  ],
+  "C28": [
+   "1u",
+   "Capacitor_SMD:C_0805_2012Metric"
+  ],
+  "C29": [
+   "100n",
+   "Capacitor_SMD:C_0805_2012Metric"
+  ],
+  "C3": [
+   "100n",
+   "Capacitor_SMD:C_0805_2012Metric"
+  ],
+  "C4": [
+   "100n",
+   "Capacitor_SMD:C_0805_2012Metric"
+  ],
+  "C5": [
+   "1u",
+   "Capacitor_SMD:C_0805_2012Metric"
+  ],
+  "C6": [
+   "100n",
+   "Capacitor_SMD:C_0805_2012Metric"
+  ],
+  "C7": [
+   "100u 10V",
+   "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm"
+  ],
+  "C8": [
+   "100n",
+   "Capacitor_SMD:C_0805_2012Metric"
+  ],
+  "CN10": [
+   "Nucleo CN10",
+   "Connector_PinSocket_2.54mm:PinSocket_2x19_P2.54mm_Vertical"
+  ],
+  "CN7": [
+   "Nucleo CN7",
+   "Connector_PinSocket_2.54mm:PinSocket_2x19_P2.54mm_Vertical"
+  ],
+  "CS1": [
+   "1n 630V DNP",
+   "Capacitor_THT:C_Rect_L13.0mm_W4.0mm_P10.00mm_FKS3_FKP3_MKS4"
+  ],
+  "D1": [
+   "STPSC10G065DY SiC 650V 10A",
+   "Package_TO_SOT_THT:TO-220-2_Vertical"
+  ],
+  "F2": [
+   "1.25 A slow blow",
+   "Fuse:Fuse_1812_4532Metric"
+  ],
+  "J1": [
+   "AC IN: L / N / PE",
+   "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal"
+  ],
+  "J2": [
+   "MOTOR 1=M+ 2=M-",
+   "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
+  ],
+  "J3": [
+   "PEDAL",
+   "Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical"
+  ],
+  "J4": [
+   "TACH + SHIELD",
+   "Connector_JST:JST_XH_B6B-XH-A_1x06_P2.50mm_Vertical"
+  ],
+  "J6": [
+   "PE lug",
+   "Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical"
+  ],
+  "J7": [
+   "FRONT PANEL",
+   "Connector_JST:JST_XH_B6B-XH-A_1x06_P2.50mm_Vertical"
+  ],
+  "PS1": [
+   "IRM-10-5",
+   "Converter_ACDC:Converter_ACDC_MeanWell_IRM-10-xx_THT"
+  ],
+  "PS2": [
+   "MGJ2D051505SC",
+   "Converter_DCDC:Converter_DCDC_Murata_MGJ2DxxxxxxSC_THT"
+  ],
+  "Q1": [
+   "SIHP15N50E-GE3 500V",
+   "Package_TO_SOT_THT:TO-220-3_Vertical"
+  ],
+  "R1": [
+   "47k 2W bleeder",
+   "Resistor_THT:R_Axial_DIN0414_L11.9mm_D4.5mm_P15.24mm_Horizontal"
+  ],
+  "R10": [
+   "470R",
+   "Resistor_SMD:R_0805_2012Metric"
+  ],
+  "R11": [
+   "470R",
+   "Resistor_SMD:R_0805_2012Metric"
+  ],
+  "R12": [
+   "10k pullup",
+   "Resistor_SMD:R_0805_2012Metric"
+  ],
+  "R13": [
+   "10k pullup",
+   "Resistor_SMD:R_0805_2012Metric"
+  ],
+  "R14": [
+   "10k pullup",
+   "Resistor_SMD:R_0805_2012Metric"
+  ],
+  "R16": [
+   "330R",
+   "Resistor_SMD:R_0805_2012Metric"
+  ],
+  "R17": [
+   "1M GND-PE bleed",
+   "Resistor_SMD:R_1206_3216Metric"
+  ],
+  "R18": [
+   "2k2 min load",
+   "Resistor_SMD:R_1206_3216Metric"
+  ],
+  "R19": [
+   "10k pullup",
+   "Resistor_SMD:R_0805_2012Metric"
+  ],
+  "R2": [
+   "10R turn-on",
+   "Resistor_SMD:R_0805_2012Metric"
+  ],
+  "R20": [
+   "10k pullup",
+   "Resistor_SMD:R_0805_2012Metric"
+  ],
+  "R21": [
+   "10k pullup",
+   "Resistor_SMD:R_0805_2012Metric"
+  ],
+  "R22": [
+   "330k",
+   "Resistor_SMD:R_1206_3216Metric"
+  ],
+  "R23": [
+   "330k",
+   "Resistor_SMD:R_1206_3216Metric"
+  ],
+  "R24": [
+   "330k",
+   "Resistor_SMD:R_1206_3216Metric"
+  ],
+  "R25": [
+   "10k",
+   "Resistor_SMD:R_0805_2012Metric"
+  ],
+  "R26": [
+   "1k2 min load (-5 V)",
+   "Resistor_SMD:R_1206_3216Metric"
+  ],
+  "R3": [
+   "4R7 turn-off",
+   "Resistor_SMD:R_0805_2012Metric"
+  ],
+  "R30": [
+   "100R",
+   "Resistor_SMD:R_0805_2012Metric"
+  ],
+  "R31": [
+   "330R",
+   "Resistor_SMD:R_0805_2012Metric"
+  ],
+  "R4": [
+   "10k gate pulldown",
+   "Resistor_SMD:R_0805_2012Metric"
+  ],
+  "R5": [
+   "10k pulldown",
+   "Resistor_SMD:R_0805_2012Metric"
+  ],
+  "R6": [
+   "100R",
+   "Resistor_SMD:R_0805_2012Metric"
+  ],
+  "R7": [
+   "10k",
+   "Resistor_SMD:R_0805_2012Metric"
+  ],
+  "R8": [
+   "1M pulldown",
+   "Resistor_SMD:R_0805_2012Metric"
+  ],
+  "R9": [
+   "470R",
+   "Resistor_SMD:R_0805_2012Metric"
+  ],
+  "RS1": [
+   "47R 2W DNP",
+   "Resistor_THT:R_Axial_DIN0414_L11.9mm_D4.5mm_P15.24mm_Horizontal"
+  ],
+  "RT1": [
+   "NTC 5R 5A",
+   "Capacitor_THT:C_Disc_D14.5mm_W5.0mm_P7.50mm"
+  ],
+  "RV1": [
+   "MOV-14D241K",
+   "Varistor:RV_Disc_D15.5mm_W5.4mm_P7.5mm"
+  ],
+  "U1": [
+   "UCC5320SCDWVR",
+   "Package_SO:SOIC-8_7.5x5.85mm_P1.27mm"
+  ],
+  "U3": [
+   "TMCS1123B4AQDVGR",
+   ""
+  ],
+  "U4": [
+   "AMC0311R-Q1",
+   "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
+  ],
+  "U5": [
+   "L78L33ACUTR",
+   "Package_TO_SOT_SMD:SOT-89-3"
+  ]
+ }
+}

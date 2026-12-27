@@ -25,6 +25,7 @@ def step(script, *args):
         raise SystemExit("%s failed" % script)
 
 
+step("check_sources.py")   # the hand-drawn schematic must still match the reference netlist, and the project must still hold the Power net class
 step("gen_rev0_pcb.py")
 step("route_rev0.py", jar, "200")
 shutil.rmtree(os.path.join(ROOT, "logs"), ignore_errors=True)

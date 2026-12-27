@@ -10,3 +10,6 @@ docs/datasheets/STM32G4_RM0440_reference-manual.pdf
 
 # Personal chat export, kept local
 docs/gemini-motor-controller-conversation.pdf
+
+# KiCad local history snapshots
+hw/rev0/.history/
