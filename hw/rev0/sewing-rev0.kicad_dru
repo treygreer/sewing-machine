@@ -1,0 +1,8 @@
+(version 1)
+(rule "hot power nets 0.6 mm"
+  (constraint clearance (min 0.6mm))
+  (condition "A.NetName == 'VBUS' || A.NetName == '/VSW' || A.NetName == '/L_F' || A.NetName == '/N' || A.NetName == 'Net-(J2-Pin_2)' || A.NetName == 'Net-(BR1-Pad3)'"))
+(rule "copper to board edge 0.5 mm"
+  (constraint edge_clearance (min 0.5mm)))
+(rule "copper to hole 0.25 mm"
+  (constraint hole_clearance (min 0.25mm)))

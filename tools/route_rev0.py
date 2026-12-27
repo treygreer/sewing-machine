@@ -138,11 +138,17 @@ def main():
     tmp = tempfile.mkdtemp()
     dsn, ses = os.path.join(tmp, "b.dsn"), os.path.join(tmp, "b.ses")
     b = pcbnew.LoadBoard(PCB)
-    if sum(1 for t in b.Tracks() if t.Type() == pcbnew.PCB_VIA_T) > 8:   # 8 = the vias of the pre-drawn HOT_GND strip
+    if any(t.Type() == pcbnew.PCB_VIA_T and t.GetNetname() != "HOT_GND" for t in b.Tracks()):   # the pre-drawn vias are all HOT_GND
         sys.exit("The board is already routed (it has vias): run tools/gen_rev0_pcb.py first to start from a clean placement.")
     pcbnew.ExportSpecctraDSN(b, dsn)
     text = open(dsn, encoding="utf8").read()
     text = patch_classes(text).replace("(type route)", "(type protect)")   # hand-drawn spine tracks stay put
+    # HOT_GND is not routed: the B.Cu pour (and the vias gen_rev0_pcb.py put on every SMD pad) is its only connection.
+    # Leave one pin in its net so the router sees it as connected, and hand the pre-drawn HOT_GND strip and vias to the router
+    # as net-less fixed obstacles (as items of the net it would try to join them with tracks, even in a net with no pins).
+    w0 = text.index("(wiring")
+    text = re.sub(r'(\(net "?HOT_GND"?\s*\(pins\s+)(\S+)([^)]*)\)', lambda m: m.group(1) + m.group(2) + ")", text[:w0], count=1) \
+        + text[w0:].replace("(net HOT_GND)(type protect)", "(type protect)")
     open(dsn, "w", encoding="utf8").write(text)
     best = None
     for attempt in range(1, 13):

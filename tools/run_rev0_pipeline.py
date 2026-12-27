@@ -1,4 +1,4 @@
-"""Run the whole Rev 0 board pipeline: gen_rev0_pcb -> route_rev0 -> widen_rev0 -> fix_vbus_neck -> fix_vsw_tap -> link_bridge_dcminus -> finish_routes, then a DRC summary.
+"""Run the whole Rev 0 board pipeline: gen_rev0_pcb -> route_rev0 -> widen_rev0 -> fix_vbus_neck -> fix_vsw_tap -> link_bridge_dcminus -> finish_routes -> finish_pour, then a DRC summary.
 Usage (KiCad's Python): python -I tools/run_rev0_pipeline.py [path to freerouting-1.9.0.jar]
 Overwrites hw/rev0/sewing-rev0.kicad_pcb. The jar defaults to %TEMP%\\fr\\freerouting-1.9.0.jar."""
 import collections
@@ -35,6 +35,7 @@ step("fix_vbus_neck.py")
 step("fix_vsw_tap.py")
 step("link_bridge_dcminus.py")
 step("finish_routes.py")   # last: joins a leftover unconnected net with a short track if DRC stays clean
+step("finish_pour.py")   # then bridges any B.Cu HOT_GND pour regions the router walled apart (HOT_GND itself is not routed)
 out = os.path.join(tempfile.gettempdir(), "pipeline_drc.json")
 subprocess.run([os.path.join(KICAD, "bin", "kicad-cli.exe"), "pcb", "drc", "--format", "json", "-o", out, PCB], capture_output=True)
 d = json.load(open(out))

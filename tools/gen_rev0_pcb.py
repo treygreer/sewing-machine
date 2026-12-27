@@ -67,9 +67,11 @@ PLACE = {
 ROWS = [
     # hot side: aux rails and gate drive decoupling
     (["C23", "R18"], 89, 44.5, 0, 5.5, 90),     # +15 V bulk and min load by PS2
-    (["C6"], 91.8, 102.3, 0, 0, 90),            # +15 V gate-driver bypass at U1 pin 5; C5 is turned 180 deg so the two +15 V pads face each other
+    # gate-driver bypass caps between U1 and Q1, above R2/R3. Their HOT_GND pads go straight down to the B.Cu pour
+    # through a via each (hotgnd_vias), so no F.Cu HOT_GND track is needed. 
+    (["C6"], 91.8, 102.3, 0, 0, 90),             # C5 is turned 180 deg so the two +15 V pads face each other
     (["C5"], 91.8, 106.5, 0, 0, 270),
-    (["C28", "C29"], 86, 99.5, 0, 3.6, 90),     # -5 V rail decoupling, beside the gate driver
+    (["C28", "C29"], 86, 99.5, 0, 3.6, 90),
     (["R26"], 80, 37, 0, 0, 90),                # -5 V min load, west of PS2
     (["C20"], 91, 68, 0, 0, 90),
     # cold side near the aux supply and Nucleo 3V3 / 5V
@@ -296,6 +298,45 @@ def spine(board):
             board.Add(v)
 
 
+def hotgnd_vias(board):
+    """A 0.8/0.4 via on the outer end of every SMD HOT_GND pad, half on the pad, so each pad reaches the B.Cu HOT_GND pour
+    directly. HOT_GND is not autorouted (tools/route_rev0.py): the pour is its only connection. THT pads reach B.Cu by their barrel."""
+    net = board.FindNet("HOT_GND")
+    n = 0
+    for fp in board.GetFootprints():
+        c = fp.GetPosition()
+        for p in fp.Pads():
+            if p.GetNetname() != "HOT_GND" or p.GetAttribute() != pcbnew.PAD_ATTRIB_SMD:
+                continue
+            sx, sy = pcbnew.ToMM(p.GetSizeX()), pcbnew.ToMM(p.GetSizeY())
+            vertical = sy >= sx
+            half = (sy if vertical else sx) / 2.0
+            off = pcbnew.ToMM(p.GetY() - c.y if vertical else p.GetX() - c.x)
+            sign = 1.0 if off >= 0 else -1.0
+            d = max(half - 0.175, 0.0) * sign
+            pos = pcbnew.VECTOR2I(p.GetX(), p.GetY() + MM(d)) if vertical else pcbnew.VECTOR2I(p.GetX() + MM(d), p.GetY())
+            if pcbnew.ToMM(pos.x) - SHEET_OFFSET[0] > MOAT_X - MOAT_W / 2 - 1.5:
+                # a straddler pad (U4) sits at the moat edge, past the end of the hot pour: put the via inside the pour
+                # and join it to the pad with a short F.Cu stub
+                pos = pcbnew.VECTOR2I(MM(MOAT_X - MOAT_W / 2 - 1.0 + SHEET_OFFSET[0]), p.GetY())
+                stub = pcbnew.PCB_TRACK(board)
+                stub.SetLayer(pcbnew.F_Cu)
+                stub.SetStart(p.GetPosition())
+                stub.SetEnd(pos)
+                stub.SetWidth(MM(0.25))
+                stub.SetNet(net)
+                board.Add(stub)
+            v = pcbnew.PCB_VIA(board)
+            v.SetPosition(pos)
+            v.SetNet(net)
+            v.SetViaType(pcbnew.VIATYPE_THROUGH)
+            v.SetWidth(MM(0.8))
+            v.SetDrill(MM(0.4))
+            board.Add(v)
+            n += 1
+    print("HOT_GND vias on SMD pads:", n)
+
+
 def moat_keepouts(board):
     """No tracks, vias or fills across the moat. Straddling parts keep their pad columns; the gap between the pad
     columns (the part's own isolation barrier) stays keepout over the full height."""
@@ -408,6 +449,7 @@ def main():
 
     moat_keepouts(board)
     spine(board)
+    hotgnd_vias(board)
     board.Save(PCB)
     print("wrote", PCB, "-", len(comps), "parts")
 

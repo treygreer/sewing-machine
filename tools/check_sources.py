@@ -4,9 +4,9 @@
    reference hw/rev0/netlist.ref.json (every net's pins, every part's value and footprint). Any difference is listed
    and the script exits non-zero. After a deliberate schematic change, run with --update to rewrite the reference
    and commit it together with the schematic.
-2. PROJECT: hw/rev0/sewing-rev0.kicad_pro must still hold the 0.6 mm "Power" net class. KiCad rewrites that file
-   from its in-memory copy when you save, which silently wiped the class once (2026-12-27): close the KiCad project
-   before running the pipeline, and reopen it afterwards.
+2. RULES: hw/rev0/sewing-rev0.kicad_dru must hold the 0.6 mm hot-power-net clearance rule. (It used to be a "Power" net
+   class in sewing-rev0.kicad_pro, but KiCad rewrote that file on save and dropped it, twice, on 2026-12-27. KiCad only
+   reads the .kicad_dru file. tools/set_netclasses.py writes it.)
 
 Usage: "<KiCad>/bin/python.exe" -I tools/check_sources.py [--update]
 """
@@ -21,7 +21,7 @@ KICAD = os.environ.get("KICAD_DIR", r"C:\Users\tgreer\AppData\Local\Programs\KiC
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 HW = os.path.join(ROOT, "hw", "rev0")
 SCH = os.path.join(HW, "sewing-rev0.kicad_sch")
-PRO = os.path.join(HW, "sewing-rev0.kicad_pro")
+DRU = os.path.join(HW, "sewing-rev0.kicad_dru")
 REF = os.path.join(HW, "netlist.ref.json")
 
 
@@ -60,12 +60,11 @@ def compare(ref, cur):
 
 
 def check_project():
-    p = json.load(open(PRO, encoding="utf-8"))
-    classes = {c.get("name"): c for c in p.get("net_settings", {}).get("classes", [])}
-    power = classes.get("Power")
-    if not power or abs(power.get("clearance", 0) - 0.6) > 1e-6:
-        return ["sewing-rev0.kicad_pro has lost the 0.6 mm Power net class (KiCad saved a stale copy?). Close the KiCad project, "
-                "restore the file from git (commit 9d8e47f or later) or run tools/set_netclasses.py, then reopen it."]
+    if not os.path.exists(DRU):
+        return ["sewing-rev0.kicad_dru is missing: run tools/set_netclasses.py (it holds the 0.6 mm clearance rule)"]
+    t = open(DRU, encoding="utf-8").read()
+    if "clearance (min 0.6mm)" not in t or "A.NetName == 'VBUS'" not in t:
+        return ["sewing-rev0.kicad_dru has lost the 0.6 mm hot power net rule: run tools/set_netclasses.py"]
     return []
 
 
@@ -83,7 +82,7 @@ def main():
         for p in problems:
             print("  " + p)
         raise SystemExit(1)
-    print("check_sources ok: %d nets, %d parts match the reference; Power net class present" % (len(cur["nets"]), len(cur["parts"])))
+    print("check_sources ok: %d nets, %d parts match the reference; clearance rule file present" % (len(cur["nets"]), len(cur["parts"])))
 
 
 main()
