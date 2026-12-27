@@ -1,4 +1,4 @@
-"""Run the whole Rev 0 board pipeline: gen_rev0_pcb -> route_rev0 -> widen_rev0 -> fix_vbus_neck -> link_bridge_dcminus, then a DRC summary.
+"""Run the whole Rev 0 board pipeline: gen_rev0_pcb -> route_rev0 -> widen_rev0 -> fix_vbus_neck -> fix_vsw_tap -> link_bridge_dcminus, then a DRC summary.
 Usage (KiCad's Python): python -I tools/run_rev0_pipeline.py [path to freerouting-1.9.0.jar]
 Overwrites hw/rev0/sewing-rev0.kicad_pcb. The jar defaults to %TEMP%\\fr\\freerouting-1.9.0.jar."""
 import collections
@@ -31,6 +31,7 @@ shutil.rmtree(os.path.join(ROOT, "logs"), ignore_errors=True)
 step("set_netclasses.py")   # after the router: the router applies its own class rules, KiCad only needs this for DRC and the pours
 step("widen_rev0.py")
 step("fix_vbus_neck.py")
+step("fix_vsw_tap.py")
 step("link_bridge_dcminus.py")
 out = os.path.join(tempfile.gettempdir(), "pipeline_drc.json")
 subprocess.run([os.path.join(KICAD, "bin", "kicad-cli.exe"), "pcb", "drc", "--format", "json", "-o", out, PCB], capture_output=True)
