@@ -59,7 +59,7 @@ PLACE = {
     # Block C, aux power
     "PS1": (MOAT_X + 1.2, 18, 0),
     # Block G, switch-node voltage channel (hot): divider, isolated amp, 3V3 regulator
-    "R22": (86, 52, 90), "R23": (86, 58.5, 90), "R24": (86, 65, 90), "R25": (86, 71.5, 90),
+    "R22": (86, 71.5, 90), "R23": (86, 65, 90), "R24": (86, 58.5, 90), "R25": (86, 52, 90),   # VSW end at the bottom, next to U3, so the divider tap is short
     "U4": (MOAT_X, 62, 0), "U5": (66, 15, 0), "C21": (66, 24, 90), "C24": (72, 24, 90),
 }
 
@@ -67,7 +67,7 @@ PLACE = {
 ROWS = [
     # hot side: aux rails and gate drive decoupling
     (["C5", "C6", "C23", "R18"], 89, 44.5, 0, 5.5, 90),
-    (["C28", "C29"], 83, 106.5, 0, 3.6, 90),     # -5 V rail decoupling, beside the gate driver
+    (["C28", "C29"], 86, 99.5, 0, 3.6, 90),     # -5 V rail decoupling, beside the gate driver
     (["R26"], 80, 37, 0, 0, 90),                # -5 V min load, west of PS2
     (["C20"], 91, 68, 0, 0, 90),
     # cold side near the aux supply and Nucleo 3V3 / 5V
@@ -239,14 +239,19 @@ def spine(board):
     """Hand-drawn high-current copper, placed before autorouting (the router treats it as fixed).
     VSW band on F.Cu above the Q1/D1 pin row; VBUS link D1 -> BR1 on B.Cu so it crosses under the band, not through it."""
     def track(layer, w, pts, net):
+        # cut long runs into pieces of at most 6 mm, so widen_rev0.py can narrow just the piece that hits a neighbour
         for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
-            t = pcbnew.PCB_TRACK(board)
-            t.SetStart(pcbnew.VECTOR2I(MM(x0 + SHEET_OFFSET[0]), MM(y0 + SHEET_OFFSET[1])))
-            t.SetEnd(pcbnew.VECTOR2I(MM(x1 + SHEET_OFFSET[0]), MM(y1 + SHEET_OFFSET[1])))
-            t.SetWidth(MM(w))
-            t.SetLayer(layer)
-            t.SetNet(board.FindNet(net))
-            board.Add(t)
+            n = max(1, int(((x1 - x0) ** 2 + (y1 - y0) ** 2) ** 0.5 // 6.0) + 1)
+            for k in range(n):
+                ax, ay = x0 + (x1 - x0) * k / n, y0 + (y1 - y0) * k / n
+                bx, by = x0 + (x1 - x0) * (k + 1) / n, y0 + (y1 - y0) * (k + 1) / n
+                t = pcbnew.PCB_TRACK(board)
+                t.SetStart(pcbnew.VECTOR2I(MM(ax + SHEET_OFFSET[0]), MM(ay + SHEET_OFFSET[1])))
+                t.SetEnd(pcbnew.VECTOR2I(MM(bx + SHEET_OFFSET[0]), MM(by + SHEET_OFFSET[1])))
+                t.SetWidth(MM(w))
+                t.SetLayer(layer)
+                t.SetNet(board.FindNet(net))
+                board.Add(t)
 
     def pin(ref, num):
         for p in board.FindFootprintByReference(ref).Pads():
@@ -270,11 +275,6 @@ def spine(board):
     u7, c28 = pin("U3", "6"), pin("CN7", "28")
     gy = c28[1] + 1.27                       # centre of the gap below pad 28's row
     track(pcbnew.F_Cu, 0.25, [u7, (CN7_X - 6.0, u7[1]), (CN7_X - 6.0, gy), (c28[0] + 1.4, gy), (c28[0] + 1.4, c28[1]), c28], "/ISENSE")
-    # divider midpoint (R24 pin 2, R25 pin 1, C20 pin 1, U4 INP): Freerouting leaves C20/R25 unlinked from R24, so tie them
-    r24, c20 = pin("R24", "2"), pin("C20", "1")
-    # (around the east side of C20: its pad 2 above pad 1 is HOT_GND)
-    sx, sy = r24[0] + 5.11, r24[1] + 0.78
-    track(pcbnew.F_Cu, 0.25, [r24, (r24[0] + 0.79, sy), (sx + 1.7, sy), (sx + 1.7, c20[1]), c20], "Net-(U4-INP)")
     yv = 104.0
     track(pcbnew.B_Cu, 3.0, [d_k, (d_k[0], yv), (br1[0], yv), br1], "VBUS")
 

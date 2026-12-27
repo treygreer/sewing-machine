@@ -26,6 +26,7 @@ Decision for the owner: confirm the standard first. The clause numbers and limit
 | Isolation parts rated for the barrier | reinforced rating from the datasheet | **Swapped 2026-12-27:** U1 UCC5320SCDWVR (5 kVrms, 8.5 mm, TI datasheet checked), U3 TMCS1123B4AQDVGR (5 kVrms reinforced, 8.1 mm land pattern, TI datasheet checked), PS2 Murata MGJ2D051505SC (5.2 kVDC; the reinforced working-voltage figure reported for the SIP is 150 Vrms, which covers 132 Vrms high line but is NOT confirmed from the Murata PDF, which could not be downloaded; its pinout also comes from KiCad's footprint and a third-party listing). U4 AMC0311R-Q1 reinforced; PS1 IRM-10 Class II. Parts not yet bought: stock and prices unchecked | partial |
 | Placeholder footprints | real footprints with real creepage | U4 (wide-body DWV SOIC-8) and PS2 are placeholders | open |
 | Y capacitor C15 | safety-rated Y1/Y2 part, correct value for leakage | part and rating to confirm | open |
+| Hot-side track spacing | about 0.6 mm between uncoated outer-layer conductors at 101-300 V (IPC-2221B figure, from memory) | enforced in DRC since 2026-12-27 by a Power net class (VBUS, VSW, L_F, N, J2 and BR1 nets); the router also uses it | done |
 | Conformal coating | do not count on it for spacing | agreed in design notes | done |
 
 ## 3. Protective earth and the box

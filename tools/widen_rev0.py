@@ -39,6 +39,8 @@ def main():
         if z.GetNetname() == "HOT_GND":
             z.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL)
     segs = {}
+    vias = {}
+    shrunk = set()
     for t in b.Tracks():
         n = t.GetNetname()
         if n not in TARGET:
@@ -46,6 +48,7 @@ def main():
         if t.Type() == pcbnew.PCB_VIA_T:
             t.SetWidth(MM(VIA[0]))
             t.SetDrill(MM(VIA[1]))
+            vias[t.m_Uuid.AsString()] = t
         else:
             level = min(range(len(LADDER)), key=lambda i: abs(LADDER[i] - TARGET[n]))
             segs[t.m_Uuid.AsString()] = [t, level]
@@ -56,6 +59,12 @@ def main():
         changed = 0
         for v in bad:
             for item in v["items"]:
+                via = vias.get(item.get("uuid"))
+                if via is not None and item.get("uuid") not in shrunk:   # too big for its neighbours: back to a standard via
+                    via.SetWidth(MM(0.8))
+                    via.SetDrill(MM(0.4))
+                    shrunk.add(item.get("uuid"))
+                    changed += 1
                 s = segs.get(item.get("uuid"))
                 if s and s[1] < len(LADDER) - 1:
                     s[1] += 1

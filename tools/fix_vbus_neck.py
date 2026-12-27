@@ -40,9 +40,9 @@ def drc(b):
 def main():
     b = pcbnew.LoadBoard(PCB)
     segs = [t for t in b.Tracks() if t.Type() != pcbnew.PCB_VIA_T and t.GetNetname() == "VBUS" and t.GetLayer() == pcbnew.B_Cu]
-    vert = [t for t in segs if pt(t.GetStart())[0] == OLD_X and pt(t.GetEnd())[0] == OLD_X]
+    vert = [t for t in segs if pt(t.GetStart())[0] == pt(t.GetEnd())[0] < 14.0 and mm(t.GetLength()) > 10 and mm(t.GetWidth()) < 2.9]
     if len(vert) != 1:
-        print("vertical VBUS run at x = %.1f not found: nothing to do" % OLD_X)
+        print("narrow vertical B.Cu VBUS run near J2 not found: nothing to do")
         return
     v = vert[0]
     (_, y0), (_, y1) = pt(v.GetStart()), pt(v.GetEnd())

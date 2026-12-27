@@ -20,9 +20,10 @@ from kisexp import parse, find  # noqa: E402
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 PCB = os.path.join(ROOT, "hw", "rev0", "sewing-rev0.kicad_pcb")
 # name -> (track width um, clearance um)
-POWER = {"VBUS", "/VSW", "/L_F", "/N", "Net-(J2-Pin_2)", "Net-(BR1-Pad3)"}
-AUX = {"+15V_ISO", "VEE_ISO", "+3V3", "+5V", "GND", "HOT_3V3", "HOT_GND"}
-RULES = {"Power": (1000, 600), "Aux": (500, 250)}
+POWER = {"VBUS", "/VSW", "Net-(J2-Pin_2)"}
+MAINS = {"/L_F", "/N", "Net-(BR1-Pad3)"}      # AC side of the bridge: routed at its final 1.5 mm width so the gaps are laid out for it
+AUX = {"+15V_ISO", "+3V3", "+5V", "GND", "HOT_3V3", "HOT_GND"}
+RULES = {"Power": (1000, 600), "Mains": (1500, 600), "Aux": (500, 250)}
 DEFAULT = (250, 250)
 
 
@@ -35,9 +36,9 @@ def patch_classes(text):
     m = re.search(r"\(class kicad_default(.*?)\(circuit", text, re.S)
     toks = re.findall(r'"[^"]*"|\S+', m.group(1))
     unq = lambda t: t.strip('"')
-    groups = {"Power": [], "Aux": [], "kicad_default": []}
+    groups = {"Power": [], "Mains": [], "Aux": [], "kicad_default": []}
     for t in toks:
-        groups["Power" if unq(t) in POWER else "Aux" if unq(t) in AUX else "kicad_default"].append(t)
+        groups["Power" if unq(t) in POWER else "Mains" if unq(t) in MAINS else "Aux" if unq(t) in AUX else "kicad_default"].append(t)
     via = re.search(r'\(use_via ("?[^)]*"?)\)', text[m.start():]).group(1)
     out = []
     for name, nets in groups.items():
@@ -141,7 +142,7 @@ def main():
     text = patch_classes(text).replace("(type route)", "(type protect)")   # hand-drawn spine tracks stay put
     open(dsn, "w", encoding="utf8").write(text)
     best = None
-    for attempt in range(1, 7):
+    for attempt in range(1, 13):
         if os.path.exists(ses):
             os.remove(ses)
         r = subprocess.run([find_java(), "-jar", jar, "-de", dsn, "-do", ses, "-mp", passes, "-l", "en", "-dct", "0", "-da"], capture_output=True, text=True)

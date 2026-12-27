@@ -28,6 +28,7 @@ def step(script, *args):
 step("gen_rev0_pcb.py")
 step("route_rev0.py", jar, "200")
 shutil.rmtree(os.path.join(ROOT, "logs"), ignore_errors=True)
+step("set_netclasses.py")   # after the router: the router applies its own class rules, KiCad only needs this for DRC and the pours
 step("widen_rev0.py")
 step("fix_vbus_neck.py")
 step("link_bridge_dcminus.py")
