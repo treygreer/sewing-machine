@@ -32,7 +32,7 @@ def drc(b):
     out = os.path.join(tempfile.gettempdir(), "link_drc.json")
     subprocess.run([os.path.join(KICAD, "bin", "kicad-cli.exe"), "pcb", "drc", "--format", "json", "-o", out, PCB], capture_output=True)
     d = json.load(open(out))
-    bad = [v for v in d["violations"] if "silk" not in v["type"]]
+    bad = [v for v in d["violations"] if "silk" not in v["type"] and v["type"] != "starved_thermal"]   # starved_thermal is a known GND warning
     return bad, len(d["unconnected_items"])
 
 

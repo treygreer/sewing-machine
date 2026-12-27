@@ -33,6 +33,7 @@ POWER = {
     "+5V": ("power:+5V", "up"),
     "+15V_ISO": ("power:+15V", "up"),
     "HOT_3V3": ("power:+3V3", "up"),
+    "VEE_ISO": ("power:-5V", "down"),
 }
 
 
@@ -132,22 +133,23 @@ def build_custom_lib():
     s.append(morpho("Nucleo64_CN7", cn7, used7, "NUCLEO-G491RE ST morpho CN7 (UM2505 Rev 7 Table 16). Unused pins are no_connect."))
     s.append(morpho("Nucleo64_CN10", cn10, used10, "NUCLEO-G491RE ST morpho CN10 (UM2505 Rev 7 Table 16). Unused pins are no_connect."))
     s.append(make_symbol(
-        "UCC5350SB", "U", "UCC5350SBDR", "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
-        "https://www.ti.com/lit/ds/symlink/ucc5350.pdf", "Isolated single-channel gate driver, split outputs, 8-SOIC",
+        "UCC5320SC", "U", "UCC5320SCDWVR", "Package_SO:SOIC-8_7.5x5.85mm_P1.27mm",
+        "https://www.ti.com/lit/ds/symlink/ucc5320.pdf", "Reinforced-isolation (5 kVrms, 8.5 mm DWV) single-channel gate driver, split outputs, 12 V UVLO, 8-SOIC wide",
         left=[("1", "VCC1", "power_in"), ("2", "IN+", "input"), ("3", "IN-", "input"), ("4", "GND1", "power_in")],
         right=[("5", "VCC2", "power_in"), ("6", "OUTH", "output"), ("7", "OUTL", "output"), ("8", "VEE2", "power_in")]))
     s.append(make_symbol(
-        "TMCS1100A2", "U", "TMCS1100A2", "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
-        "https://www.ti.com/lit/ds/symlink/tmcs1100.pdf", "Isolated Hall-effect current sensor, 100 mV/A (A2), SOIC-8",
-        left=[("1", "IN+", "passive"), ("2", "IN+", "passive")],
-        right=[("3", "IN-", "passive"), ("4", "IN-", "passive")],
-        top=[("8", "VS", "power_in")],
-        bottom=[("5", "GND", "power_in"), ("6", "VREF", "output"), ("7", "VOUT", "output")]))
+        "TMCS1123B4A", "U", "TMCS1123B4AQDVGR", "",
+        "https://www.ti.com/lit/ds/symlink/tmcs1123.pdf", "Reinforced-isolation (5 kVrms) Hall-effect current sensor, 100 mV/A, 1.65 V zero-current output at 3.3 V, DVG SOIC-10",
+        left=[("1", "IN+", "passive")],
+        right=[("2", "IN-", "passive")],
+        top=[("8", "VS", "power_in"), ("9", "VOC", "input")],
+        bottom=[("3", "GND", "power_in"), ("4", "ALERT", "passive"), ("7", "OC", "passive"),
+                ("5", "VREF", "output"), ("6", "VOUT", "output"), ("10", "NC", "no_connect")]))
     s.append(make_symbol(
-        "ROE-0515S", "PS", "ROE-0515S", "",
-        "https://recom-power.com/pdf/Econoline/ROE.pdf", "RECOM 1 W isolated DC/DC, 5 V in, 15 V out, SIP4 (1 -Vin, 2 +Vin, 3 -Vout, 4 +Vout)",
-        left=[("2", "+VIN", "power_in"), ("1", "-VIN", "power_in")],
-        right=[("4", "+VOUT", "power_out"), ("3", "-VOUT", "power_out")]))
+        "MGJ2D051505SC", "PS", "MGJ2D051505SC", "Converter_DCDC:Converter_DCDC_Murata_MGJ2DxxxxxxSC_THT",
+        "https://www.murata.com/products/productdata/8807029997598/kdc-mgj2.pdf", "Murata 2 W gate-drive DC/DC, 5 V in, +15 V / -5 V out, 5.2 kVDC, SIP-7 (1 +Vin, 2 -Vin, 5 -Vout, 6 0V, 7 +Vout)",
+        left=[("1", "+VIN", "power_in"), ("2", "-VIN", "power_in")],
+        right=[("7", "+VOUT", "power_out"), ("6", "0V", "power_out"), ("5", "-VOUT", "power_out")]))
     s.append(make_symbol(
         "IRM-10-05", "PS", "IRM-10-5", "Converter_ACDC:Converter_ACDC_MeanWell_IRM-10-xx_THT",
         "https://www.meanwell.com/Upload/PDF/IRM-10/IRM-10-SPEC.PDF", "Mean Well 10 W AC/DC module, 5 V out (pins as KiCad IRM-10: 1 AC/N, 2 AC/L, 3 -Vo, 4 +Vo)",
@@ -505,27 +507,29 @@ def section_b(sh):
     sh.pwr([ct, (ct[0], ct[1] - G)], "VBUS")
     sh.J(cb[0], cb[1])
     # current sensor: IN+ left, IN- right
-    sh.place(LIB + ":TMCS1100A2", "U3", "TMCS1100A2", "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm", 88.9, 134.62,
+    sh.place(LIB + ":TMCS1123B4A", "U3", "TMCS1123B4AQDVGR", "", 88.9, 134.62,
+             extra={"Note": "Footprint is generated in tools/gen_rev0_pcb.py (DVG0010A, HV land pattern, 8.1 mm creepage)"},
              tref=(-17.78, 12.7, "left"), tval=(-17.78, 15.24, "left"))
-    a, b = sh.P("U3", 1), sh.P("U3", 2)
+    a = sh.P("U3", 1)
+    c = sh.P("U3", 2)
     lx = a[0] - 3.81
-    mid = (a[1] + b[1]) / 2
-    sh.W(a, (lx, a[1]), (lx, b[1]), b)
-    sh.W(m2, (lx, m2[1]), (lx, mid))
-    sh.J(lx, mid)
-    c, d = sh.P("U3", 3), sh.P("U3", 4)
+    mid = a[1]
+    sh.W(m2, (lx, m2[1]), (lx, mid), a)
     rx = c[0] + 3.81
-    sh.W(c, (rx, c[1]), (rx, d[1]), d)
+    sh.W(c, (rx, c[1]))
     sw_x = 160.02
     sh.W((rx, mid), (sw_x, mid))
     sh.J(rx, mid)
-    vs = sh.P("U3", 8)
+    vs, voc = sh.P("U3", 8), sh.P("U3", 9)
     sh.pwr([vs, (vs[0], vs[1] - 5.08)], "+3V3")
+    sh.pwr([voc, (voc[0], voc[1] - 5.08)], "+3V3")   # overcurrent threshold input: VS when the comparator is not used
     decoupling(sh, "C3", "100n", vs[0] + 12.7, vs[1] - 2.54, "+3V3", "GND")
-    gnd = sh.P("U3", 5)
-    sh.pwr([gnd, (gnd[0], gnd[1] + 5.08)], "GND")
-    sh.NC("U3", 6)
-    sh.sigpath([sh.P("U3", 7), (sh.P("U3", 7)[0], sh.P("U3", 7)[1] + 7.62)], "ISENSE")
+    for n in ("3", "4", "7"):                         # GND, and the open-drain ALERT / OC outputs tied low (datasheet: unused -> GND)
+        q = sh.P("U3", n)
+        sh.pwr([q, (q[0], q[1] + 5.08)], "GND")
+    sh.NC("U3", 5)                                    # VREF: leave floating
+    sh.NC("U3", 10)
+    sh.sigpath([sh.P("U3", 6), (sh.P("U3", 6)[0], sh.P("U3", 6)[1] + 7.62)], "ISENSE")
     # freewheel diode and switch
     sh.place("Device:D", "D1", "STPSC10G065DY SiC 650V 10A", "Package_TO_SOT_THT:TO-220-2_Vertical", sw_x, 124.46, rot=270)
     k, an = sh.P("D1", 1), sh.P("D1", 2)
@@ -552,7 +556,7 @@ def section_b(sh):
     sh.pwr([s, (s[0], s[1] + 5.08)], "HOT_GND")
     # gate driver
     ux, uy = 73.66, 175.26
-    sh.place(LIB + ":UCC5350SB", "U1", "UCC5350SBDR", "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm", ux, uy)
+    sh.place(LIB + ":UCC5320SC", "U1", "UCC5320SCDWVR", "Package_SO:SOIC-8_7.5x5.85mm_P1.27mm", ux, uy)
     vcc1, inp, inn, gnd1 = (sh.P("U1", i) for i in (1, 2, 3, 4))
     sh.pwr([vcc1, (vcc1[0] - 5.08, vcc1[1]), (vcc1[0] - 5.08, vcc1[1] - 7.62)], "+3V3")
     decoupling(sh, "C4", "100n", vcc1[0] - 17.78, vcc1[1] - 7.62, "+3V3", "GND")
@@ -572,7 +576,7 @@ def section_b(sh):
     # output side
     vcc2, outh, outl, vee2 = (sh.P("U1", i) for i in (5, 6, 7, 8))
     sh.pwr([vcc2, (vcc2[0] + 5.08, vcc2[1]), (vcc2[0] + 5.08, vcc2[1] - 7.62)], "+15V_ISO")
-    sh.pwr([vee2, (vee2[0] + 5.08, vee2[1]), (vee2[0] + 5.08, vee2[1] + 7.62)], "HOT_GND")
+    sh.pwr([vee2, (vee2[0] + 5.08, vee2[1]), (vee2[0] + 5.08, vee2[1] + 7.62)], "VEE_ISO")   # -5 V off-bias rail from PS2
     gx = outh[0] + 30.48
     y2 = outh[1] - 7.62
     y3 = outl[1] + 7.62
@@ -592,21 +596,28 @@ def section_b(sh):
     sh.J(gx, y2)
     decoupling(sh, "C5", "1u", gx + 16.51, y3 + 3.81, "+15V_ISO", "HOT_GND")
     decoupling(sh, "C6", "100n", gx + 31.75, y3 + 3.81, "+15V_ISO", "HOT_GND")
+    decoupling(sh, "C28", "1u", gx + 47.0, y3 + 3.81, "HOT_GND", "VEE_ISO")
+    decoupling(sh, "C29", "100n", gx + 62.2, y3 + 3.81, "HOT_GND", "VEE_ISO")
     # isolated 5 V to 15 V supply for the gate driver
-    sh.place(LIB + ":ROE-0515S", "PS2", "ROE-0515S", "", 198.12, 175.26,
-             extra={"Note": "Footprint TODO: SIP4, pins 1 -Vin, 2 +Vin, 3 -Vout, 4 +Vout (RECOM ROE datasheet)"})
-    pv, pg = sh.P("PS2", 2), sh.P("PS2", 1)
+    sh.place(LIB + ":MGJ2D051505SC", "PS2", "MGJ2D051505SC", "Converter_DCDC:Converter_DCDC_Murata_MGJ2DxxxxxxSC_THT", 198.12, 175.26,
+             extra={"Note": "Reinforced rating: the SIP datasheet is reported to give 150 Vrms working voltage (132 V high line, 187 V peak here); verify against the Murata PDF before ordering"})
+    pv, pg = sh.P("PS2", 1), sh.P("PS2", 2)
     sh.pwr([pv, (pv[0] - 7.62, pv[1]), (pv[0] - 7.62, pv[1] - 5.08)], "+5V")
     sh.pwr([pg, (pg[0] - 5.08, pg[1]), (pg[0] - 5.08, pg[1] + 5.08)], "GND")
     decoupling(sh, "C16", "4u7 (input)", 165.1, 181.61, "+5V", "GND")
-    po, pn = sh.P("PS2", 4), sh.P("PS2", 3)
+    po, p0, pn = sh.P("PS2", 7), sh.P("PS2", 6), sh.P("PS2", 5)
     sh.pwr([po, (po[0] + 7.62, po[1]), (po[0] + 7.62, po[1] - 5.08)], "+15V_ISO")
-    sh.pwr([pn, (pn[0] + 5.08, pn[1]), (pn[0] + 5.08, pn[1] + 5.08)], "HOT_GND")
+    sh.pwr([p0, (p0[0] + 5.08, p0[1]), (p0[0] + 5.08, p0[1] + 5.08)], "HOT_GND")
+    sh.pwr([pn, (pn[0] + 10.16, pn[1]), (pn[0] + 10.16, pn[1] + 5.08)], "VEE_ISO")
     # unregulated brick: keep it at 10% load or more (spec needs 10-100%) so the output stays near 15 V
     sh.place(R, "R18", "2k2 min load", "Resistor_SMD:R_1206_3216Metric", 233.68, 177.8)
     t, b = sh.P("R18", 1), sh.P("R18", 2)
     sh.pwr([t, (t[0], t[1] - 5.08)], "+15V_ISO")
     sh.pwr([b, (b[0], b[1] + 5.08)], "HOT_GND")
+    sh.place(R, "R26", "1k2 min load (-5 V)", "Resistor_SMD:R_1206_3216Metric", 243.84, 177.8)
+    t, b = sh.P("R26", 1), sh.P("R26", 2)
+    sh.pwr([t, (t[0], t[1] - 5.08)], "HOT_GND")
+    sh.pwr([b, (b[0], b[1] + 5.08)], "VEE_ISO")
 
 
 def section_c(sh):

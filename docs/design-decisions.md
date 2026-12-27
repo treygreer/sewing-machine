@@ -47,7 +47,7 @@ The field is fed from a separate bridge off 120 V AC (L1 to neutral, about 106 V
 - **Power stage:** 120 V AC, fuse, NTC inrush limiter, bridge rectifier, ~165 V DC bus, low-side
   **SIHP15N50E-GE3** (Vishay, 500 V, 14.5 A, 0.28 ohm, Vgs max 30 V; replaces the 250 V IRFB4229PBF for margin), **STPSC10G065DY** (ST, 650 V, 10 A SiC Schottky, TO-220AC; replaces the zero-stock Wolfspeed C6D10065A) freewheeling diode, 47 k bleeder across the bulk cap.
   PWM at 20 kHz, max duty about 80% in firmware (revised from 65-70%: the cap is set by the off-time needed to sample VBUS; overspeed is handled by a speed limit and a tach vs back-EMF cross-check).
-- **Isolation parts:** UCC5350SBDR gate driver + RECOM ROE-0515S 5 V to 15 V brick (originally RB-1215S); TMCS1100A2/A3
+- **Isolation parts (changed 2026-12-27 for reinforced insulation; the cold side is touchable):** UCC5320SCDWVR gate driver (5 kVrms, 8.5 mm DWV package, split outputs, 12 V UVLO; replaced the 3 kVrms UCC5350SBDR) + Murata MGJ2D051505SC 5 V to +15/-5 V brick (5.2 kVDC; replaced the RECOM ROE-0515S, 1 kVDC functional only); TMCS1123B4AQDVGR (5 kVrms, replaced the basic-isolation TMCS1100). Earlier history: RB-1215S, TMCS1100A2/A3
   isolated Hall current sensor in series with the motor (sees both on-time and freewheel current).
 - **Overcurrent trip:** STM32 internal comparator (COMP3) + DAC with TIM1 blanking, replacing the earlier
   LM393 and trimpot. Trip threshold is firmware-set (about 5-6 A Sailrite, 12-15 A Brent) and locked via the comparator LOCK bit before PWM is enabled. Sense on PA0, shared with ADC1.
@@ -106,7 +106,7 @@ joints; obsolescence of the Nucleo, gate driver and current sensor; consumables 
   Options: a heavily derated 400-450 V, 105 C electrolytic (about 4,000 powered hours is far below its rating) with a spare; or a small film cap with firmware
   feed-forwarding duty to the rectified waveform, which gives less torque near line zero-crossings and needs testing on the series motor.
 - **Aux supply (decided, 2026-12-24): a single 5 V rail.** A Mean Well **IRM-10-5** (5 V, 2 A, DigiKey 1866-3032-ND, about $7.40, about 2,400 in stock) feeds the Nucleo's **E5V** pin
-  (JP5 on pins 5-6) and a RECOM **ROE-0515S** (5 V in, 15 V out, 66 mA, 1 kVDC isolation, about $4, deep DigiKey stock) that makes the floating 15 V gate-drive supply.
+  (JP5 on pins 5-6) and a Murata **MGJ2D051505SC** (5 V in, +15 V / -5 V out, 80/40 mA, 5.2 kVDC isolation, about $9.49 on DigiKey, seen in stock 2026-12-27) that makes the floating gate-drive supply (the -5 V rail is the gate off-bias via the driver VEE2 pin; R26 loads it). Originally the RECOM ROE-0515S.
   This replaced the earlier 12 V module + RB-1215S + 9 V linear regulator. The RB-0515S was dropped because it showed 0 stock and a 37-week lead time at DigiKey US.
   The 60 Hz transformer alternative (Triad FS12-500-C2 + bridge + polymer caps + LM2940-12) was also dropped: it avoids hidden electrolytics but adds weight, a heatsinked regulator and a larger moat crossing.
   Mount the module for easy swap and keep a spare. The ROE brick is unregulated and its spec holds only from 10% to 100% load, so R18 (2.2 k) keeps it loaded; measure its output at bring-up.

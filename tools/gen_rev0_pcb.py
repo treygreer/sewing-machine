@@ -54,10 +54,10 @@ PLACE = {
     # Q1, D1 and BR1 stand upright along the bottom edge (see ORIGIN below)
     "CS1": (68, 107, 0), "RS1": (68, 100, 0), "C27": (28, 86, 0),
     # Block B, gate drive and current sense
-    "U1": (MOAT_X, 112, 180), "U3": (MOAT_X, 77, 0), "J2": (8.5, 86, 90),
-    "R2": (91, 110.5, 90), "R3": (91, 115, 90), "R4": (87, 115, 90),
+    "U1": (MOAT_X, 112, 180), "U3": (MOAT_X, 78.34, 0), "J2": (8.5, 86, 90),   # U3: pad 1 at y = 75.8, pad 2 at y = 80.88
+    "R2": (89.5, 110.5, 90), "R3": (89.5, 115, 90), "R4": (86, 115, 90),
     # Block C, aux power
-    "PS1": (MOAT_X + 1.2, 18, 0), "PS2": (MOAT_X, 37, 180),
+    "PS1": (MOAT_X + 1.2, 18, 0),
     # Block G, switch-node voltage channel (hot): divider, isolated amp, 3V3 regulator
     "R22": (86, 52, 90), "R23": (86, 58.5, 90), "R24": (86, 65, 90), "R25": (86, 71.5, 90),
     "U4": (MOAT_X, 62, 0), "U5": (66, 15, 0), "C21": (66, 24, 90), "C24": (72, 24, 90),
@@ -66,7 +66,9 @@ PLACE = {
 # small parts placed in rows: (refs, x0, y0, dx, dy, rotation)
 ROWS = [
     # hot side: aux rails and gate drive decoupling
-    (["C5", "C6", "C23", "R18"], 89, 40, 0, 5.5, 90),
+    (["C5", "C6", "C23", "R18"], 89, 44.5, 0, 5.5, 90),
+    (["C28", "C29"], 83, 106.5, 0, 3.6, 90),     # -5 V rail decoupling, beside the gate driver
+    (["R26"], 80, 37, 0, 0, 90),                # -5 V min load, west of PS2
     (["C20"], 91, 68, 0, 0, 90),
     # cold side near the aux supply and Nucleo 3V3 / 5V
     (["C16", "C8", "C3", "C4", "C22"], MOAT_X + 10, 34, 4.6, 0, 90),
@@ -89,6 +91,7 @@ TO220_ROW = H - 3.3 + (WALL_GAP - 0.5) * 0   # pin row y
 ORIGIN = {
     "Q1": (82.0, H - 3.3, 180),    # pins 1,2,3 at x = 82, 79.46, 76.92
     "D1": (57.5, H - 3.3, 180),    # pins 1,2 at x = 57.5, 52.42
+    "PS2": (MOAT_X + 6.35, 39.0, 180),   # MGJ2 SIP-7: pin 1 here; pins 1,2 (cold) at x = 104.35, 101.81; pins 5,6,7 (hot) at 94.19, 91.65, 89.11
     "BR1": (20.4, H - 3.3, 0),     # pins 1..4 at x = 20.4 .. 35.64; broad face 1 mm further from the wall (use a ~1.5 mm pad)
 }
 CONNECTORS_COLD = {"J3": (MOAT_X + 55, 116, 0), "J4": (MOAT_X + 24, 116, 0), "J7": (MOAT_X + 82, 116, 0)}
@@ -96,7 +99,7 @@ PLACE.update(CONNECTORS_COLD)
 # Nucleo sockets: fixed by the Nucleo, rotation 180 as in the template
 NUCLEO = {"CN7": (CN7_X, MORPHO_Y0), "CN10": (CN10_X, MORPHO_Y0)}
 DNP = {"CS1", "RS1", "C27"}
-HOT_NETS = {"VBUS", "HOT_GND", "/VSW", "/N", "/L_F", "HOT_3V3", "+15V_ISO"}
+HOT_NETS = {"VBUS", "HOT_GND", "/VSW", "/N", "/L_F", "HOT_3V3", "+15V_ISO", "VEE_ISO"}
 
 
 def net_export():
@@ -117,23 +120,27 @@ def net_export():
     return comps, padnet
 
 
-def roe_footprint():
-    """RECOM ROE SIP4 (no KiCad footprint exists). Pins 1,2 (input) then 3,4 (output) from the datasheet drawing:
-    2.54 pitch within a pair, 7.62 from pin 1 to pin 3. Body 11.5 x 6.0. CHECK against the datasheet before ordering."""
+def dvg_footprint():
+    """TI DVG0010A (TMCS1123), HV / isolation land pattern from the datasheet (example board layout, 9.75 mm between
+    the pad columns, 8.1 mm clearance/creepage). Pins 1,2 are the two big current pads on the left (IN+ above, IN- below),
+    pins 10..3 run down the right side at 1.27 pitch. Body 7.5 x 10.3."""
     fp = pcbnew.FOOTPRINT(pcbnew.BOARD())
-    fp.SetReference("PS2")
-    xs = [0.0, 2.54, 7.62, 10.16]
-    for i, x in enumerate(xs):
+    fp.SetReference("U3")
+    def pad(num, x, y, w, h):
         p = pcbnew.PAD(fp)
-        p.SetNumber(str(i + 1))
-        p.SetShape(pcbnew.PAD_SHAPE_RECT if i == 0 else pcbnew.PAD_SHAPE_CIRCLE)
-        p.SetAttribute(pcbnew.PAD_ATTRIB_PTH)
-        p.SetSize(pcbnew.VECTOR2I(MM(1.7), MM(1.7)))
-        p.SetDrillSize(pcbnew.VECTOR2I(MM(1.0), MM(1.0)))
-        p.SetLayerSet(pcbnew.PAD.PTHMask())
-        p.SetPosition(pcbnew.VECTOR2I(MM(x), 0))
+        p.SetNumber(str(num))
+        p.SetShape(pcbnew.PAD_SHAPE_ROUNDRECT)
+        p.SetRoundRectRadiusRatio(0.1)
+        p.SetAttribute(pcbnew.PAD_ATTRIB_SMD)
+        p.SetSize(pcbnew.VECTOR2I(MM(w), MM(h)))
+        p.SetLayerSet(pcbnew.PAD.SMDMask())
+        p.SetPosition(pcbnew.VECTOR2I(MM(x), MM(y)))
         fp.Add(p)
-    for layer, x0, y0, x1, y1, w in [(pcbnew.F_SilkS, -0.7, -3.0, 10.8, 3.0, 0.12), (pcbnew.F_CrtYd, -1.0, -3.4, 11.2, 3.4, 0.05)]:
+    pad(1, -4.875, -2.54, 1.65, 4.41)
+    pad(2, -4.875, 2.54, 1.65, 4.41)
+    for i, n in enumerate(range(10, 2, -1)):
+        pad(n, 4.875, -4.445 + 1.27 * i, 1.65, 0.6)
+    for layer, x0, y0, x1, y1, w in [(pcbnew.F_SilkS, -3.8, -5.25, 3.8, 5.25, 0.12), (pcbnew.F_CrtYd, -6.2, -5.6, 6.2, 5.6, 0.05)]:
         r = pcbnew.PCB_SHAPE(fp)
         r.SetShape(pcbnew.SHAPE_T_RECT)
         r.SetStart(pcbnew.VECTOR2I(MM(x0), MM(y0)))
@@ -144,9 +151,11 @@ def roe_footprint():
     return fp
 
 
-def load_fp(libname):
+def load_fp(libname, ref=""):
+    if ref == "U3":
+        return dvg_footprint()
     if not libname or libname == "None":
-        return roe_footprint()
+        raise SystemExit("no footprint for %s" % ref)
     lib, name = libname.split(":")
     return pcbnew.FootprintLoad(os.path.join(FPDIR, lib + ".pretty"), name)
 
@@ -248,18 +257,24 @@ def spine(board):
     track(pcbnew.F_Cu, 3.0, [d_a, (d_a[0], yb), (q_d[0], yb)], "/VSW")
     track(pcbnew.F_Cu, 2.5, [(q_d[0], yb), q_d], "/VSW")
     # VSW trunk from the band up to U3's VSW pins (the freewheel and switch current both flow here)
-    track(pcbnew.F_Cu, 3.0, [(q_d[0], yb), (q_d[0], 92.0), (MOAT_X - 9.0, 92.0), (MOAT_X - 9.0, 84.0)], "/VSW")
+    u3a, u3b = pin("U3", "1"), pin("U3", "2")      # TMCS1123 IN+ (upper big pad) and IN- (lower big pad)
+    track(pcbnew.F_Cu, 3.0, [(q_d[0], yb), (q_d[0], 92.0), (MOAT_X - 9.0, 92.0), (MOAT_X - 9.0, u3b[1]), u3b], "/VSW")
     # motor current path J2 pin 2 -> U3 pins 1,2: 3 mm band on F.Cu, up the right side of J2 then straight across at y = 75.8
     j2 = pin("J2", "2")
     j2_right = pcbnew.ToMM(courtyard_bbox(board.FindFootprintByReference("J2")).GetRight()) - SHEET_OFFSET[0]
     xv = j2_right + 2.2
-    track(pcbnew.F_Cu, 3.0, [j2, (xv, j2[1]), (xv, 75.8), (MOAT_X - 6.0, 75.8)], "Net-(J2-Pin_2)")
+    track(pcbnew.F_Cu, 3.0, [j2, (xv, j2[1]), (xv, u3a[1]), u3a], "Net-(J2-Pin_2)")
     # ISENSE (U3 pin 7 -> CN7 pin 28): Freerouting gives up on it once the spine wires are present, so draw it:
     # east along y = U3 pin 7, up to the gap between two Morpho rows, across both pin columns through the 0.84 mm gap,
     # around the right-hand column and back west into pad 28.
-    u7, c28 = pin("U3", "7"), pin("CN7", "28")
+    u7, c28 = pin("U3", "6"), pin("CN7", "28")
     gy = c28[1] + 1.27                       # centre of the gap below pad 28's row
     track(pcbnew.F_Cu, 0.25, [u7, (CN7_X - 6.0, u7[1]), (CN7_X - 6.0, gy), (c28[0] + 1.4, gy), (c28[0] + 1.4, c28[1]), c28], "/ISENSE")
+    # divider midpoint (R24 pin 2, R25 pin 1, C20 pin 1, U4 INP): Freerouting leaves C20/R25 unlinked from R24, so tie them
+    r24, c20 = pin("R24", "2"), pin("C20", "1")
+    # (around the east side of C20: its pad 2 above pad 1 is HOT_GND)
+    sx, sy = r24[0] + 5.11, r24[1] + 0.78
+    track(pcbnew.F_Cu, 0.25, [r24, (r24[0] + 0.79, sy), (sx + 1.7, sy), (sx + 1.7, c20[1]), c20], "Net-(U4-INP)")
     yv = 104.0
     track(pcbnew.B_Cu, 3.0, [d_k, (d_k[0], yv), (br1[0], yv), br1], "VBUS")
 
@@ -313,7 +328,10 @@ def main():
     placed = {}
     missing = []
     for ref, (val, fpname) in sorted(comps.items()):
-        fp = load_fp(fpname)
+        fp = load_fp(fpname, ref)
+        if ref == "U1":   # TI DWV0008A land pattern is 10.9 mm between pad columns; KiCad's generic 7.5 mm SOIC-8 has 10.65
+            for p in fp.Pads():
+                p.SetX(p.GetX() + MM(0.125 if p.GetX() > 0 else -0.125))
         fp.SetReference(ref)
         fp.SetValue(val)
         if ref in NUCLEO:

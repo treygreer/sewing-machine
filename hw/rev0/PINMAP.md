@@ -19,7 +19,7 @@ Sources, checked 2026-12-24:
 | Signal | MCU pin | Morpho | Function used | Status |
 |---|---|---|---|---|
 | Chopper PWM (to gate driver IN) | PA8 | CN10-23 | TIM1_CH1 | Verified |
-| Motor current sense (TMCS1100 out) | PA0 | CN7-28 | ADC1_IN1 and COMP3_INP (same pin) | Verified |
+| Motor current sense (TMCS1123 VOUT) | PA0 | CN7-28 | ADC1_IN1 and COMP3_INP (same pin) | Verified |
 | Foot pedal (3.3 V wiper) | PA1 | CN7-30 | ADC1_IN2 | Verified |
 | Tach / quadrature A | PB6 | CN10-17 | TIM4_CH1 | Verified |
 | Tach / quadrature B | PB7 | CN7-21 | TIM4_CH2 | Verified |
@@ -56,7 +56,7 @@ Checked against the G491 datasheet text (the tables extract scrambled, so confir
 
 ## Things to set up on the Nucleo and check
 - **VREF+ jumper:** the factory setting appears to supply VREF+ from the on-board reference (about 3.25 V), not VDD (UM2505 Table 4, JP8).
-  The pedal and TMCS1100 are ratiometric to the 3.3 V supply, so set the jumper to VDD to avoid a roughly 1.5% scale error. TO VERIFY on the board.
+  The pedal is ratiometric to the 3.3 V supply, so set the jumper to VDD to avoid a roughly 1.5% scale error. (The TMCS1123 has a fixed mV/A sensitivity and its own 1.65 V zero-current reference, so it is not ratiometric.) TO VERIFY on the board.
 - **Nucleo power:** fed from the 5 V aux rail into **E5V (CN7-6)**, with JP5 on pins 5-6. VIN (CN7-24, 7-12 V) is unused. Per UM2505, E5V accepts 4.75-5.25 V up to 500 mA. Power the board before connecting USB.
 - **COMP3 wiring (verified against RM0440 Rev 9, 2026-12-24):**
   - Non-inverting input: PA0 is COMP3_INP (Table 199).

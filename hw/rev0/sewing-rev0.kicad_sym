@@ -108,19 +108,19 @@
 			(pin no_connect line (at 15.24 -22.86 180) (length 5.08) (name "NC" (effects (font (size 1.0 1.0)))) (number "38" (effects (font (size 1.0 1.0)))))
 		)
 	)
-	(symbol "UCC5350SB"
+	(symbol "UCC5320SC"
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(property "Reference" "U" (at 0 7.62 0) (effects (font (size 1.27 1.27))))
-		(property "Value" "UCC5350SBDR" (at 0 -7.62 0) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/ucc5350.pdf" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "Description" "Isolated single-channel gate driver, split outputs, 8-SOIC" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(symbol "UCC5350SB_0_1"
+		(property "Value" "UCC5320SCDWVR" (at 0 -7.62 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Package_SO:SOIC-8_7.5x5.85mm_P1.27mm" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/ucc5320.pdf" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "Reinforced-isolation (5 kVrms, 8.5 mm DWV) single-channel gate driver, split outputs, 12 V UVLO, 8-SOIC wide" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(symbol "UCC5320SC_0_1"
 			(rectangle (start -7.62 6.35) (end 7.62 -6.35) (stroke (width 0.254) (type default)) (fill (type background)))
 		)
-		(symbol "UCC5350SB_1_1"
+		(symbol "UCC5320SC_1_1"
 			(pin power_in line (at -12.7 3.81 0) (length 5.08) (name "VCC1" (effects (font (size 1.0 1.0)))) (number "1" (effects (font (size 1.0 1.0)))))
 			(pin input line (at -12.7 1.27 0) (length 5.08) (name "IN+" (effects (font (size 1.0 1.0)))) (number "2" (effects (font (size 1.0 1.0)))))
 			(pin input line (at -12.7 -1.27 0) (length 5.08) (name "IN-" (effects (font (size 1.0 1.0)))) (number "3" (effects (font (size 1.0 1.0)))))
@@ -131,46 +131,49 @@
 			(pin power_in line (at 12.7 -3.81 180) (length 5.08) (name "VEE2" (effects (font (size 1.0 1.0)))) (number "8" (effects (font (size 1.0 1.0)))))
 		)
 	)
-	(symbol "TMCS1100A2"
+	(symbol "TMCS1123B4A"
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(property "Reference" "U" (at 0 11.43 0) (effects (font (size 1.27 1.27))))
-		(property "Value" "TMCS1100A2" (at 0 -11.43 0) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tmcs1100.pdf" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "Description" "Isolated Hall-effect current sensor, 100 mV/A (A2), SOIC-8" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(symbol "TMCS1100A2_0_1"
-			(rectangle (start -7.62 5.08) (end 7.62 -5.08) (stroke (width 0.254) (type default)) (fill (type background)))
+		(property "Value" "TMCS1123B4AQDVGR" (at 0 -11.43 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tmcs1123.pdf" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "Reinforced-isolation (5 kVrms) Hall-effect current sensor, 100 mV/A, 1.65 V zero-current output at 3.3 V, DVG SOIC-10" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(symbol "TMCS1123B4A_0_1"
+			(rectangle (start -15.24 5.08) (end 15.24 -5.08) (stroke (width 0.254) (type default)) (fill (type background)))
 		)
-		(symbol "TMCS1100A2_1_1"
-			(pin passive line (at -12.7 2.54 0) (length 5.08) (name "IN+" (effects (font (size 1.0 1.0)))) (number "1" (effects (font (size 1.0 1.0)))))
-			(pin passive line (at -12.7 0 0) (length 5.08) (name "IN+" (effects (font (size 1.0 1.0)))) (number "2" (effects (font (size 1.0 1.0)))))
-			(pin passive line (at 12.7 2.54 180) (length 5.08) (name "IN-" (effects (font (size 1.0 1.0)))) (number "3" (effects (font (size 1.0 1.0)))))
-			(pin passive line (at 12.7 0 180) (length 5.08) (name "IN-" (effects (font (size 1.0 1.0)))) (number "4" (effects (font (size 1.0 1.0)))))
-			(pin power_in line (at 0 10.16 270) (length 5.08) (name "VS" (effects (font (size 1.0 1.0)))) (number "8" (effects (font (size 1.0 1.0)))))
-			(pin power_in line (at -5.08 -10.16 90) (length 5.08) (name "GND" (effects (font (size 1.0 1.0)))) (number "5" (effects (font (size 1.0 1.0)))))
-			(pin output line (at 0 -10.16 90) (length 5.08) (name "VREF" (effects (font (size 1.0 1.0)))) (number "6" (effects (font (size 1.0 1.0)))))
-			(pin output line (at 5.08 -10.16 90) (length 5.08) (name "VOUT" (effects (font (size 1.0 1.0)))) (number "7" (effects (font (size 1.0 1.0)))))
+		(symbol "TMCS1123B4A_1_1"
+			(pin passive line (at -20.32 2.54 0) (length 5.08) (name "IN+" (effects (font (size 1.0 1.0)))) (number "1" (effects (font (size 1.0 1.0)))))
+			(pin passive line (at 20.32 2.54 180) (length 5.08) (name "IN-" (effects (font (size 1.0 1.0)))) (number "2" (effects (font (size 1.0 1.0)))))
+			(pin power_in line (at -2.54 10.16 270) (length 5.08) (name "VS" (effects (font (size 1.0 1.0)))) (number "8" (effects (font (size 1.0 1.0)))))
+			(pin input line (at 2.54 10.16 270) (length 5.08) (name "VOC" (effects (font (size 1.0 1.0)))) (number "9" (effects (font (size 1.0 1.0)))))
+			(pin power_in line (at -12.7 -10.16 90) (length 5.08) (name "GND" (effects (font (size 1.0 1.0)))) (number "3" (effects (font (size 1.0 1.0)))))
+			(pin passive line (at -7.62 -10.16 90) (length 5.08) (name "ALERT" (effects (font (size 1.0 1.0)))) (number "4" (effects (font (size 1.0 1.0)))))
+			(pin passive line (at -2.54 -10.16 90) (length 5.08) (name "OC" (effects (font (size 1.0 1.0)))) (number "7" (effects (font (size 1.0 1.0)))))
+			(pin output line (at 2.54 -10.16 90) (length 5.08) (name "VREF" (effects (font (size 1.0 1.0)))) (number "5" (effects (font (size 1.0 1.0)))))
+			(pin output line (at 7.62 -10.16 90) (length 5.08) (name "VOUT" (effects (font (size 1.0 1.0)))) (number "6" (effects (font (size 1.0 1.0)))))
+			(pin no_connect line (at 12.7 -10.16 90) (length 5.08) (name "NC" (effects (font (size 1.0 1.0)))) (number "10" (effects (font (size 1.0 1.0)))))
 		)
 	)
-	(symbol "ROE-0515S"
+	(symbol "MGJ2D051505SC"
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(property "Reference" "PS" (at 0 5.08 0) (effects (font (size 1.27 1.27))))
-		(property "Value" "ROE-0515S" (at 0 -5.08 0) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "Datasheet" "https://recom-power.com/pdf/Econoline/ROE.pdf" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "Description" "RECOM 1 W isolated DC/DC, 5 V in, 15 V out, SIP4 (1 -Vin, 2 +Vin, 3 -Vout, 4 +Vout)" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(symbol "ROE-0515S_0_1"
-			(rectangle (start -7.62 3.81) (end 7.62 -3.81) (stroke (width 0.254) (type default)) (fill (type background)))
+		(property "Reference" "PS" (at 0 6.35 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "MGJ2D051505SC" (at 0 -6.35 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Converter_DCDC:Converter_DCDC_Murata_MGJ2DxxxxxxSC_THT" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "https://www.murata.com/products/productdata/8807029997598/kdc-mgj2.pdf" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "Murata 2 W gate-drive DC/DC, 5 V in, +15 V / -5 V out, 5.2 kVDC, SIP-7 (1 +Vin, 2 -Vin, 5 -Vout, 6 0V, 7 +Vout)" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(symbol "MGJ2D051505SC_0_1"
+			(rectangle (start -7.62 5.08) (end 7.62 -5.08) (stroke (width 0.254) (type default)) (fill (type background)))
 		)
-		(symbol "ROE-0515S_1_1"
-			(pin power_in line (at -12.7 1.27 0) (length 5.08) (name "+VIN" (effects (font (size 1.0 1.0)))) (number "2" (effects (font (size 1.0 1.0)))))
-			(pin power_in line (at -12.7 -1.27 0) (length 5.08) (name "-VIN" (effects (font (size 1.0 1.0)))) (number "1" (effects (font (size 1.0 1.0)))))
-			(pin power_out line (at 12.7 1.27 180) (length 5.08) (name "+VOUT" (effects (font (size 1.0 1.0)))) (number "4" (effects (font (size 1.0 1.0)))))
-			(pin power_out line (at 12.7 -1.27 180) (length 5.08) (name "-VOUT" (effects (font (size 1.0 1.0)))) (number "3" (effects (font (size 1.0 1.0)))))
+		(symbol "MGJ2D051505SC_1_1"
+			(pin power_in line (at -12.7 2.54 0) (length 5.08) (name "+VIN" (effects (font (size 1.0 1.0)))) (number "1" (effects (font (size 1.0 1.0)))))
+			(pin power_in line (at -12.7 0 0) (length 5.08) (name "-VIN" (effects (font (size 1.0 1.0)))) (number "2" (effects (font (size 1.0 1.0)))))
+			(pin power_out line (at 12.7 2.54 180) (length 5.08) (name "+VOUT" (effects (font (size 1.0 1.0)))) (number "7" (effects (font (size 1.0 1.0)))))
+			(pin power_out line (at 12.7 0 180) (length 5.08) (name "0V" (effects (font (size 1.0 1.0)))) (number "6" (effects (font (size 1.0 1.0)))))
+			(pin power_out line (at 12.7 -2.54 180) (length 5.08) (name "-VOUT" (effects (font (size 1.0 1.0)))) (number "5" (effects (font (size 1.0 1.0)))))
 		)
 	)
 	(symbol "IRM-10-05"

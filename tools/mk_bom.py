@@ -2,12 +2,12 @@ import csv
 V="Verified live 2026-12-24"; S="Suggested, not checked"; T="TBD (spec only)"
 # ref, qty, value, footprint, mfr, mpn, source, dk_pn, price, stock, status, note
 rows=[
-("U1",1,"UCC5350SBDR","SOIC-8","Texas Instruments","UCC5350SBDR","DigiKey","296-50190-1-ND",3.42,"9,618",V,"26 wk lead"),
-("U3",1,"TMCS1100A2","SOIC-8","Texas Instruments","TMCS1100A2QDR","DigiKey","296-TMCS1100A2QDRCT-ND",4.09,"2,726",V,"26 wk lead"),
+("U1",1,"UCC5320SCDWVR","SOIC-8 wide (DWV0008A)","Texas Instruments","UCC5320SCDWVR","DigiKey","",None,"",T,"Reinforced-isolation gate driver: 5 kVrms, 8.5 mm creepage (the 3 kVrms D-package UCC5350SBDR was basic only). Active in the TI Sep 2026 addendum; price and stock not checked. UVLO 12 V, split outputs, same pinout"),
+("U3",1,"TMCS1123B4AQDVGR","SOIC-10 DVG0010A (custom footprint)","Texas Instruments","TMCS1123B4AQDVGR","DigiKey","",None,"",T,"Reinforced 5 kVrms Hall sensor (TMCS1100 was basic isolation only), 100 mV/A, 1.65 V zero-current output at 3.3 V. Price and stock not checked"),
 ("Q1",1,"SIHP15N50E-GE3 500V","TO-220-3","Vishay","SIHP15N50E-GE3","DigiKey","SIHP15N50E-GE3-ND",3.32,"11,201",V,"500 V, 14.5 A, 0.28 ohm max, Qg 66 nC, Vgs max +/-30 V; chosen for margin over the 250 V IRFB4229PBF"),
 ("D1",1,"STPSC10G065DY SiC 650V 10A","TO-220-2","STMicroelectronics","STPSC10G065DY","DigiKey","497-STPSC10G065DY-ND",3.95,"951",V,"25 wk lead; replaces zero-stock C6D10065A"),
 ("PS1",1,"IRM-10-5","Mean Well IRM-10 THT","Mean Well","IRM-10-5","DigiKey","1866-3032-ND",7.40,"2,379",V,"17 wk lead; add a spare"),
-("PS2",1,"ROE-0515S","SIP4 (footprint not yet in KiCad)","Recom","ROE-0515S","DigiKey","ROE-0515S-ND",4.12,"3,295",V,"41 wk lead; add a spare"),
+("PS2",1,"MGJ2D051505SC","SIP-7 (Converter_DCDC_Murata_MGJ2DxxxxxxSC_THT)","Murata","MGJ2D051505SC","DigiKey","",9.49,"2.8K (seen on a third-party page 2026-12-27)",S,"5 V in, +15/-5 V out, 5.2 kVDC; replaces the ROE-0515S (1 kVDC, functional isolation only). Reinforced working voltage reported as 150 Vrms on the SIP datasheet: verify on the Murata PDF"),
 ("(board)",1,"NUCLEO-G491RE","Nucleo-64","STMicroelectronics","NUCLEO-G491RE","DigiKey","497-NUCLEO-G491RE-ND",20.13,"415",V,"Limit 20 per 30 days; 99 wk lead. Alternate: NUCLEO-G474RE at Newark 17AH9215, $24.26, 1,647 (UK stock)"),
 ('BR1', 1, 'GBU8J 600V 8A', 'GBU', 'Vishay / Diodes Inc', 'GBU8J', 'DigiKey', 'GBU8J-E3/45GI-ND', 3.07, '493 in stock (DigiKey list 2026-12-25)', S, "Search 'GBU8J'; any 600 V 8 A GBU bridge fits"),
 ('C1', 1, '470u 450V snap-in', 'Snap-in D35 P10', 'TDK', 'B43548B5477M060', 'DigiKey', '495-B43548B5477M060-ND', 15.01, '414 in stock (DigiKey list 2026-12-25)', S, '35 mm dia x 47 mm tall (datasheet case 35 x 45), 10 mm pitch, 450 V, 3000 h at 105 C, ripple rating 3.38 A at 105 C and 6.69 A at 20 C, 100 Hz (datasheet). Chosen because the 400 V Nichicon LGW2G471MELC40 (44 wk lead) and Rubycon 400HXG470MEFCSN35X40 (20 wk) were out of stock. Check the 47 mm height against any enclosure. Alternates: Chemi-Con ELHJ401VSN471MR51M (30 mm dia, needs a footprint change), Rubycon 420HXG470MEFCSN30X50'),
@@ -55,7 +55,9 @@ rows=[
 ('C21,C22,C24', 3, '100n', '0805', 'Samsung', 'CL21B104KBCNNNC', 'DigiKey', '1276-1003-1-ND', 0.045, '3,128,038 in stock (DigiKey list 2026-12-25)', S, 'Decoupling for U4 both sides and the U5 output'),
 ('C23', 1, '330n', '0805', 'Kyocera AVX', 'KGM21AR71E334KU', 'DigiKey', '478-KGM21AR71E334KUCT-ND', 0.134, '43,799 in stock (DigiKey list 2026-12-25)', S, 'U5 input, 25 V or higher. Samsung CL21B334KAFNNNE is obsolete; Murata GRM21BR71E334KA01L is Last Time Buy (47,505 in stock 2026-12-25). Kyocera stock not checked'),
 ('C26', 1, '1n', '0805', 'Samsung', 'CL21B102KBANNNC', 'DigiKey', '1276-1020-1-ND', 0.042, '1,102,356 in stock (DigiKey list 2026-12-25)', S, 'ADC input filter'),
-('R18', 1, '2k2 min load', '1206', 'Yageo', 'RC1206FR-072K2L', 'DigiKey', '311-2.20KFRCT-ND', 0.053, '182,716 in stock (DigiKey list 2026-12-25)', S, 'Keeps the ROE-0515S above its 10% load minimum'),
+('R18', 1, '2k2 min load', '1206', 'Yageo', 'RC1206FR-072K2L', 'DigiKey', '311-2.20KFRCT-ND', 0.053, '182,716 in stock (DigiKey list 2026-12-25)', S, 'Keeps the +15 V output of PS2 above its load minimum'),
+('R26', 1, '1k2 min load (-5 V)', '1206', 'Yageo', 'RC1206FR-071K2L', 'DigiKey', '', None, '', T, 'Loads the -5 V output of PS2 (4 mA)'),
+('C28,C29', 2, '1u, 100n', '0805', 'Samsung', '', 'DigiKey', '', None, '', T, 'Decoupling between HOT_GND and the -5 V rail of PS2, 25 V or higher'),
 ('RT1', 1, 'NTC 5R 5A', 'Disc 15 mm P7.5', 'TDK', 'B57237S0509M000', 'DigiKey', '495-2100-ND', 1.61, '5,232 in stock (DigiKey list 2026-12-25)', S, '5 ohm at 25 C, 5 A steady, 15 mm disc, 7.5 mm pitch, 20%. Datasheet-verified: Imax 5.0 A, Rmin 0.125 ohm, max switchable C 2800 uF at 110 V AC (about 50 J, vs about 8 J needed for 470 uF). Order code ends 00 = bulk. Alternates: Eaton ICL500D13MIC, Cantherm MF72-005D13. Footprint is a disc placeholder. Stock and price not checked'),
 ("RS1",1,"47R 2W DNP","Axial DIN0414 P15.24","Any","","DigiKey","",None,"",S,"Optional snubber across D1 with CS1, not fitted. About 0.5 W at 20 kHz for 1 nF"),
 ("CS1",1,"1n 630V DNP","Film P10","Any","","DigiKey","",None,"",S,"Optional snubber capacitor, not fitted. C0G or film, 630 V"),
@@ -76,7 +78,7 @@ for r in rows:
     pn=r[7] or r[5]
     md.append(f"| {r[0]} | {r[1]} | {r[2]} | {r[3]} | {r[5] or '—'} | {r[6]} {r[7]} | {('$%.2f'%r[8]) if r[8] else '—'} | {r[9] or '—'} | {r[10]} | {r[11]} |")
 md+=["",f"**Priced subtotal (verified parts only, qty 1 each):** ${tot:.2f}. Passives, connectors, bridge, fuse, MOV, NTC, bus capacitor and Hall switch are not priced yet.","",
-"**Spares to add:** ROE-0515S, IRM-10-5, SIHP15N50E-GE3, UCC5350SBDR, STPSC10G065DY.","",
-"**Open items:** the 470 uF bus capacitor needs sizing; FET rating is now 500 V (SIHP15N50E-GE3); recheck Rds(on) loss at wheel and lathe currents; the ROE-0515S has no KiCad footprint; the PE lug footprint is a placeholder; Mouser was not reachable, so only DigiKey and Newark were checked.",""]
+"**Spares to add:** MGJ2D051505SC, IRM-10-5, SIHP15N50E-GE3, UCC5320SCDWVR, STPSC10G065DY.","",
+"**Open items:** the 470 uF bus capacitor needs sizing; FET rating is now 500 V (SIHP15N50E-GE3); recheck Rds(on) loss at wheel and lathe currents; the PE lug footprint is a placeholder; Mouser was not reachable, so only DigiKey and Newark were checked.",""]
 open("hw/rev0/BOM.md","w",encoding="utf-8").write("\n".join(md))
 print(len(rows),"rows, priced subtotal",round(tot,2))

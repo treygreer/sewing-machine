@@ -21,7 +21,7 @@ ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 PCB = os.path.join(ROOT, "hw", "rev0", "sewing-rev0.kicad_pcb")
 # name -> (track width um, clearance um)
 POWER = {"VBUS", "/VSW", "/L_F", "/N", "Net-(J2-Pin_2)", "Net-(BR1-Pad3)"}
-AUX = {"+15V_ISO", "+3V3", "+5V", "GND", "HOT_3V3", "HOT_GND"}
+AUX = {"+15V_ISO", "VEE_ISO", "+3V3", "+5V", "GND", "HOT_3V3", "HOT_GND"}
 RULES = {"Power": (1000, 600), "Aux": (500, 250)}
 DEFAULT = (250, 250)
 
@@ -144,7 +144,7 @@ def main():
     for attempt in range(1, 7):
         if os.path.exists(ses):
             os.remove(ses)
-        r = subprocess.run([find_java(), "-jar", jar, "-de", dsn, "-do", ses, "-mp", passes, "-l", "en"], capture_output=True, text=True)
+        r = subprocess.run([find_java(), "-jar", jar, "-de", dsn, "-do", ses, "-mp", passes, "-l", "en", "-dct", "0", "-da"], capture_output=True, text=True)
         if not os.path.exists(ses):
             print(r.stdout[-800:], r.stderr[-400:])
             sys.exit("Freerouting produced no session file")
