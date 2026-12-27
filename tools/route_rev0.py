@@ -63,6 +63,7 @@ def import_ses(b, ses):
     for t0 in b.Tracks():
         if t0.Type() != pcbnew.PCB_VIA_T:
             have.add((t0.GetLayer(), frozenset(((t0.GetStart().x, t0.GetStart().y), (t0.GetEnd().x, t0.GetEnd().y)))))
+    have_via = {(t0.GetPosition().x, t0.GetPosition().y) for t0 in b.Tracks() if t0.Type() == pcbnew.PCB_VIA_T}   # pre-drawn vias come back in the session
     for net in find(find(find(t, "routes")[0], "network_out")[0], "net"):
         ni = b.FindNet(str(net[1]))
         for w in find(net, "wire"):
@@ -83,6 +84,8 @@ def import_ses(b, ses):
                 nwire += 1
         for v in find(net, "via"):
             m = re.search(r"_(\d+):(\d+)_um", str(v[1]))
+            if any(abs(mm(v[2]) - x) < 1000 and abs(-mm(v[3]) - y) < 1000 for x, y in have_via):   # within 1 um
+                continue
             via = pcbnew.PCB_VIA(b)
             via.SetPosition(pcbnew.VECTOR2I(mm(v[2]), -mm(v[3])))
             via.SetWidth(pcbnew.FromMM(int(m.group(1)) / 1000.0))
@@ -135,7 +138,7 @@ def main():
     tmp = tempfile.mkdtemp()
     dsn, ses = os.path.join(tmp, "b.dsn"), os.path.join(tmp, "b.ses")
     b = pcbnew.LoadBoard(PCB)
-    if any(t.Type() == pcbnew.PCB_VIA_T for t in b.Tracks()):
+    if sum(1 for t in b.Tracks() if t.Type() == pcbnew.PCB_VIA_T) > 8:   # 8 = the vias of the pre-drawn HOT_GND strip
         sys.exit("The board is already routed (it has vias): run tools/gen_rev0_pcb.py first to start from a clean placement.")
     pcbnew.ExportSpecctraDSN(b, dsn)
     text = open(dsn, encoding="utf8").read()

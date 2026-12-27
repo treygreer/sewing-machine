@@ -41,8 +41,8 @@ def main():
     b = pcbnew.LoadBoard(PCB)
     stage2 = len(sys.argv) > 1 and sys.argv[1] == "stage2"
     net = b.FindNet("HOT_GND")
-    if any(t.GetNetname() == "HOT_GND" and t.Type() != pcbnew.PCB_VIA_T and t.GetLayer() == pcbnew.F_Cu and abs(mm(t.GetStart().x) - OFF[0] - JX) < 0.01 for t in b.Tracks()):
-        raise SystemExit("already applied")
+    have_strip = any(t.GetNetname() == "HOT_GND" and t.Type() != pcbnew.PCB_VIA_T and t.GetLayer() == pcbnew.F_Cu and abs(mm(t.GetStart().x) - OFF[0] - JX) < 0.01 for t in b.Tracks())
+    # the strip is normally drawn by gen_rev0_pcb.py before routing; this step then only removes the router's run
     # 1. drop the long narrow BR1 -> Q1 run (everything HOT_GND with y > 115.5 and x between BR1 pin 2 and Q1's stub via)
     gone = 0
     for t in ([] if stage2 else list(b.Tracks())):
@@ -62,7 +62,11 @@ def main():
         b.Save(PCB)   # Remove() leaves the zone wrappers unusable in this process: continue in a fresh one
         subprocess.run([sys.executable, "-I", os.path.abspath(__file__), "stage2"], check=True)
         return
-    # 2. F.Cu strip + vias
+    if have_strip:
+        bad, unc = drc(b)
+        print("strip already on the board: %d violations, %d unconnected" % (len(bad), unc))
+        return
+    # 2. F.Cu strip + vias (only for a board whose strip was not pre-drawn)
     def trk(w):
         t = pcbnew.PCB_TRACK(b)
         t.SetLayer(pcbnew.F_Cu); t.SetStart(P(JX, Y_IN)); t.SetEnd(P(JX, Y_OUT)); t.SetWidth(MM(w)); t.SetNet(net)

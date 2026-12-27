@@ -66,7 +66,9 @@ PLACE = {
 # small parts placed in rows: (refs, x0, y0, dx, dy, rotation)
 ROWS = [
     # hot side: aux rails and gate drive decoupling
-    (["C5", "C6", "C23", "R18"], 89, 44.5, 0, 5.5, 90),
+    (["C23", "R18"], 89, 44.5, 0, 5.5, 90),     # +15 V bulk and min load by PS2
+    (["C6"], 91.8, 102.3, 0, 0, 90),            # +15 V gate-driver bypass at U1 pin 5; C5 is turned 180 deg so the two +15 V pads face each other
+    (["C5"], 91.8, 106.5, 0, 0, 270),
     (["C28", "C29"], 86, 99.5, 0, 3.6, 90),     # -5 V rail decoupling, beside the gate driver
     (["R26"], 80, 37, 0, 0, 90),                # -5 V min load, west of PS2
     (["C20"], 91, 68, 0, 0, 90),
@@ -278,6 +280,20 @@ def spine(board):
     track(pcbnew.F_Cu, 0.25, [u7, (CN7_X - 6.0, u7[1]), (CN7_X - 6.0, gy), (c28[0] + 1.4, gy), (c28[0] + 1.4, c28[1]), c28], "/ISENSE")
     yv = 104.0
     track(pcbnew.B_Cu, 3.0, [d_k, (d_k[0], yv), (br1[0], yv), br1], "VBUS")
+    # HOT_GND strip over the VBUS link: BR1 pin 2 (bridge DC-) sits in a B.Cu pour pocket closed off by the VBUS link at y = 104,
+    # so a 3 mm F.Cu strip with two rows of two vias at each end joins the pocket to the main HOT_GND pour. Drawn here so the
+    # router routes around it (tools/link_bridge_dcminus.py then only removes the router's own long BR1 -> Q1 run).
+    jx, y_in, y_out = 44.0, 109.5, 99.0
+    track(pcbnew.F_Cu, 3.0, [(jx, y_in), (jx, y_out)], "HOT_GND")
+    for y in (y_in, y_in - 2.0, y_out, y_out + 2.0):
+        for dx in (-1.0, 1.0):
+            v = pcbnew.PCB_VIA(board)
+            v.SetPosition(pcbnew.VECTOR2I(MM(jx + dx + SHEET_OFFSET[0]), MM(y + SHEET_OFFSET[1])))
+            v.SetNet(board.FindNet("HOT_GND"))
+            v.SetViaType(pcbnew.VIATYPE_THROUGH)
+            v.SetWidth(MM(1.2))
+            v.SetDrill(MM(0.6))
+            board.Add(v)
 
 
 def moat_keepouts(board):
