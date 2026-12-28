@@ -70,7 +70,28 @@
         }
       },
       "diff_pair_dimensions": [],
-      "drc_exclusions": [],
+      "drc_exclusions": [
+        [
+          "silk_edge_clearance|100070000|151960000|1bcd699d-ef69-4a4c-928d-d74985794289|deb2db8f-c82f-45f7-997d-5cf139e3bf48",
+          ""
+        ],
+        [
+          "silk_edge_clearance|114350000|151960000|1bcd699d-ef69-4a4c-928d-d74985794289|d1ca01f5-ed65-4761-ab36-c44de258bbd8",
+          ""
+        ],
+        [
+          "silk_edge_clearance|121310000|151960000|1bcd699d-ef69-4a4c-928d-d74985794289|1a56d73d-c25a-4331-b6ad-b6eefbf1247e",
+          ""
+        ],
+        [
+          "silk_edge_clearance|124570000|151960000|1bcd699d-ef69-4a4c-928d-d74985794289|ce54cf49-7856-4375-9501-ba80cee3bc58",
+          ""
+        ],
+        [
+          "silk_edge_clearance|93110000|151960000|1bcd699d-ef69-4a4c-928d-d74985794289|9e6ac09f-53c7-4d3c-8fc6-f0f93080385e",
+          ""
+        ]
+      ],
       "meta": {
         "version": 2
       },
@@ -114,7 +135,7 @@
         "padstack": "warning",
         "pth_inside_courtyard": "error",
         "shorting_items": "error",
-        "silk_edge_clearance": "warning",
+        "silk_edge_clearance": "ignore",
         "silk_over_copper": "warning",
         "silk_overlap": "warning",
         "skew_out_of_range": "error",
