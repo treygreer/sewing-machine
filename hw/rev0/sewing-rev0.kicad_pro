@@ -240,7 +240,7 @@
       "internal_id": "",
       "mfg": "",
       "mpn": "",
-      "sch_revision": ""
+      "sch_revision": "0"
     },
     "layer_pairs": [],
     "layer_presets": [],
@@ -702,13 +702,18 @@
       {
         "filename": "sewing-rev0.kicad_sch",
         "name": "sewing-rev0",
-        "uuid": "00000000-0000-0000-0000-000000000000"
+        "uuid": "da5a1e6a-2605-436b-a30c-1027586d5c0a"
       }
     ],
     "used_designators": "",
     "variants": []
   },
-  "sheets": [],
+  "sheets": [
+    [
+      "da5a1e6a-2605-436b-a30c-1027586d5c0a",
+      "sewing-rev0"
+    ]
+  ],
   "text_variables": {},
   "tuning_profiles": {
     "meta": {

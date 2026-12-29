@@ -6525,6 +6525,17 @@
 		)
 		(uuid "d7b5ba0a-4864-4b8d-ba1d-afa10f298024")
 	)
+	(text "Pin 2 = M- (through U3 to Q1 / D1)."
+		(exclude_from_sim no)
+		(at 23.368 141.732 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "dde93d4c-f513-4186-9b45-9df5eb2ccc4b")
+	)
 	(text "D. PEDAL, TACH"
 		(exclude_from_sim no)
 		(at 271 28 0)
@@ -6580,9 +6591,9 @@
 		)
 		(uuid "f7481db0-6de4-41f5-9594-16df4f280381")
 	)
-	(text "J2 pin 1 = M+ (VBUS). Pin 2 = M- (through U3 to Q1 / D1)."
+	(text "J2 pin 1 = M+ (VBUS). "
 		(exclude_from_sim no)
-		(at 18 139 0)
+		(at 20.32 138.938 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -7183,7 +7194,7 @@
 	)
 	(wire
 		(pts
-			(xy 99.06 118.11) (xy 99.06 115.57)
+			(xy 110.49 113.03) (xy 110.49 110.49)
 		)
 		(stroke
 			(width 0)
@@ -8003,7 +8014,7 @@
 	)
 	(wire
 		(pts
-			(xy 99.06 125.73) (xy 99.06 128.27)
+			(xy 110.49 120.65) (xy 110.49 123.19)
 		)
 		(stroke
 			(width 0)
@@ -10610,7 +10621,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "0a6f0b0d-dec8-4841-8e47-5d1db1df230c")
-		(property "Reference" "C4"
+		(property "Reference" "C3"
 			(at 45.72 162.56 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10673,7 +10684,7 @@
 		(instances
 			(project "sewing-rev0"
 				(path "/da5a1e6a-2605-436b-a30c-1027586d5c0a"
-					(reference "C4")
+					(reference "C3")
 					(unit 1)
 				)
 			)
@@ -11399,7 +11410,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 99.06 115.57 0)
+		(at 110.49 110.49 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11409,7 +11420,7 @@
 		(dnp no)
 		(uuid "15269511-2ac9-4daf-b207-6f10891a4315")
 		(property "Reference" "#PWR016"
-			(at 99.06 115.57 0)
+			(at 110.49 110.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11420,7 +11431,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 99.06 110.8 0)
+			(at 110.49 105.72 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11431,7 +11442,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 99.06 115.57 0)
+			(at 110.49 110.49 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11441,7 +11452,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 99.06 115.57 0)
+			(at 110.49 110.49 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11451,7 +11462,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 99.06 115.57 0)
+			(at 110.49 110.49 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19711,7 +19722,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 99.06 121.92 0)
+		(at 110.49 116.84 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -19720,8 +19731,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "c2e52062-ec83-419e-9d21-805cb9e185a9")
-		(property "Reference" "C3"
-			(at 101.6 120.65 0)
+		(property "Reference" "C4"
+			(at 113.03 115.57 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19732,7 +19743,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 101.6 123.19 0)
+			(at 113.03 118.11 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19743,7 +19754,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-			(at 99.06 121.92 0)
+			(at 110.49 116.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19754,7 +19765,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 99.06 121.92 0)
+			(at 110.49 116.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19765,7 +19776,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 99.06 121.92 0)
+			(at 110.49 116.84 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19783,7 +19794,7 @@
 		(instances
 			(project "sewing-rev0"
 				(path "/da5a1e6a-2605-436b-a30c-1027586d5c0a"
-					(reference "C3")
+					(reference "C4")
 					(unit 1)
 				)
 			)
@@ -21807,7 +21818,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 99.06 128.27 0)
+		(at 110.49 123.19 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -21817,7 +21828,7 @@
 		(dnp no)
 		(uuid "efd7f02e-6cad-47d8-967a-c658dc021cb2")
 		(property "Reference" "#PWR017"
-			(at 99.06 128.27 0)
+			(at 110.49 123.19 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21828,7 +21839,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 99.06 133.04 0)
+			(at 110.49 127.96 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -21839,7 +21850,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 99.06 128.27 0)
+			(at 110.49 123.19 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -21849,7 +21860,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 99.06 128.27 0)
+			(at 110.49 123.19 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -21859,7 +21870,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 99.06 128.27 0)
+			(at 110.49 123.19 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
