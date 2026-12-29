@@ -154,6 +154,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "C_*")
+		(path "/0f129d84-091e-4f1f-a73e-b1a7d4dfe1d3")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -215,6 +225,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "HOT_3V3")
+			(pintype "passive")
 			(uuid "110ca780-5b03-44e3-ae3c-c6b9909b989a")
 		)
 		(pad "2" smd roundrect
@@ -223,6 +234,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "HOT_GND")
+			(pintype "passive")
 			(uuid "de37ef9d-ed57-46e3-8855-bc19f71b6db7")
 		)
 		(embedded_fonts no)
@@ -300,6 +312,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "C_*")
+		(path "/bcc8fb84-54b8-46a0-b422-36d5cc9157e5")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -361,6 +383,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/PS2_VIN")
+			(pintype "passive")
 			(uuid "dbb93be5-49cc-4cb4-9262-5e3eacb1db75")
 		)
 		(pad "2" smd roundrect
@@ -369,6 +392,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "GND")
+			(pintype "passive")
 			(uuid "1365e67d-0eca-4e95-970e-c875a1bfefe5")
 		)
 		(embedded_fonts no)
@@ -446,6 +470,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "C_*")
+		(path "/c2e52062-ec83-419e-9d21-805cb9e185a9")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -507,6 +541,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "+3V3")
+			(pintype "passive")
 			(uuid "348498d9-6029-434a-b2cf-efd87839d090")
 		)
 		(pad "2" smd roundrect
@@ -515,6 +550,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "GND")
+			(pintype "passive")
 			(uuid "ae196762-8bbd-420c-8d0b-48562ac2b2c2")
 		)
 		(embedded_fonts no)
@@ -576,6 +612,15 @@
 				)
 			)
 		)
+		(path "/728ed1e1-1e84-4061-9e5a-7486e79ab4c0")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "3" "4" "8" "7" "9" "5" "6" "10" "2")
+			)
+		)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
 			(start -3.8 -5.25)
@@ -605,6 +650,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.1)
 			(net "Net-(J2-Pin_2)")
+			(pinfunction "IN+_1")
+			(pintype "passive")
 			(thermal_bridge_angle 45)
 			(uuid "ff9a30df-66b3-4475-8e9c-ed01b9ec6c4f")
 		)
@@ -614,6 +661,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.1)
 			(net "/VSW")
+			(pinfunction "IN-_2")
+			(pintype "passive")
 			(thermal_bridge_angle 45)
 			(uuid "7a5a24e7-1a0a-49f7-bd1b-5f2577971b0b")
 		)
@@ -623,6 +672,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.1)
 			(net "GND")
+			(pinfunction "GND_3")
+			(pintype "power_in")
 			(thermal_bridge_angle 45)
 			(uuid "739890d9-d6e5-48db-a67a-cbe867d5d44c")
 		)
@@ -632,6 +683,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.1)
 			(net "GND")
+			(pinfunction "ALERT_4")
+			(pintype "passive")
 			(thermal_bridge_angle 45)
 			(uuid "f46d2c42-fc2d-4b59-af0e-7917b4d5c454")
 		)
@@ -641,6 +694,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.1)
 			(net "unconnected-(U3-VREF-Pad5)")
+			(pinfunction "VREF_5")
+			(pintype "output+no_connect")
 			(thermal_bridge_angle 45)
 			(uuid "233add84-de8e-4df2-a79c-f846ae302d78")
 		)
@@ -650,6 +705,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.1)
 			(net "/ISENSE")
+			(pinfunction "VOUT_6")
+			(pintype "output")
 			(thermal_bridge_angle 45)
 			(uuid "49eea41a-50b2-43ab-a6b3-f8b8708972de")
 		)
@@ -659,6 +716,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.1)
 			(net "GND")
+			(pinfunction "OC_7")
+			(pintype "passive")
 			(thermal_bridge_angle 45)
 			(uuid "5c58f765-6465-40eb-9002-45f5ef822942")
 		)
@@ -668,6 +727,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.1)
 			(net "+3V3")
+			(pinfunction "VS_8")
+			(pintype "power_in")
 			(thermal_bridge_angle 45)
 			(uuid "03ac8c54-d1dc-4f48-af86-05ecf07c2f02")
 		)
@@ -677,6 +738,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.1)
 			(net "+3V3")
+			(pinfunction "VOC_9")
+			(pintype "input")
 			(thermal_bridge_angle 45)
 			(uuid "915ee570-a90f-416b-a4e8-6f16d550e524")
 		)
@@ -686,6 +749,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.1)
 			(net "unconnected-(U3-NC-Pad10)")
+			(pinfunction "NC_10")
+			(pintype "no_connect")
 			(thermal_bridge_angle 45)
 			(uuid "70866f9d-a84b-4cc0-9aba-5da3e45f85bf")
 		)
@@ -753,6 +818,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "C_*")
+		(path "/0415e6bc-cf75-45a9-898e-d30339b12f51")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -814,6 +889,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/VSW_SENSE")
+			(pintype "passive")
 			(uuid "de516fd7-f4da-4359-a76b-29f0a2589eb7")
 		)
 		(pad "2" smd roundrect
@@ -822,6 +898,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "GND")
+			(pintype "passive")
 			(uuid "84d0ba71-a887-4cc2-bb52-2997eabe8eac")
 		)
 		(embedded_fonts no)
@@ -889,6 +966,16 @@
 					(size 1.27 1.27)
 					(thickness 0.15)
 				)
+			)
+		)
+		(property ki_fp_filters "RV_* Varistor*")
+		(path "/77d98ab9-2c18-4230-8447-6119a982f2f1")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
 			)
 		)
 		(attr through_hole)
@@ -1031,6 +1118,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/L_F")
+			(pintype "passive")
 			(uuid "ee6ab5da-70d2-4c9a-96ee-880ef63106d0")
 		)
 		(pad "2" thru_hole circle
@@ -1040,6 +1128,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/N")
+			(pintype "passive")
 			(uuid "4b728e50-5c2b-451c-956d-d25fcedf3e38")
 		)
 		(embedded_fonts no)
@@ -1117,6 +1206,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "C_*")
+		(path "/b1129ea8-86fd-4fe3-8b9c-6dc2c97c15b2")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1178,6 +1277,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "+3V3")
+			(pintype "passive")
 			(uuid "459844fc-4aa5-4af0-9b48-a430c48c48fd")
 		)
 		(pad "2" smd roundrect
@@ -1186,6 +1286,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "GND")
+			(pintype "passive")
 			(uuid "c2465bfd-8ada-40f4-93dc-a9f842927f0d")
 		)
 		(embedded_fonts no)
@@ -1263,6 +1364,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
+		(path "/12b87a04-707f-45b2-8a66-336769b69854")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1324,6 +1435,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "Net-(Q1-G)")
+			(pintype "passive")
 			(uuid "126de890-11d6-46f6-89c7-7bcd77858219")
 		)
 		(pad "2" smd roundrect
@@ -1332,6 +1444,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "HOT_GND")
+			(pintype "passive")
 			(uuid "32e712b6-96ca-4ed7-8c03-abcdef81b3cf")
 		)
 		(embedded_fonts no)
@@ -1409,6 +1522,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
+		(path "/a783da08-c99d-437b-b9a4-e3bf25573aa7")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1470,6 +1593,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.222222)
 			(net "Net-(R22-Pad2)")
+			(pintype "passive")
 			(uuid "f5fbdcd5-6f30-4d83-867c-417306ad1393")
 		)
 		(pad "2" smd roundrect
@@ -1478,6 +1602,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.222222)
 			(net "Net-(R23-Pad2)")
+			(pintype "passive")
 			(uuid "1f96d669-1591-4863-94bf-9ea63a693507")
 		)
 		(embedded_fonts no)
@@ -1555,6 +1680,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
+		(path "/55164e08-f967-4754-9d04-705413b5bc8f")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1616,6 +1751,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "+3V3")
+			(pintype "passive")
 			(uuid "25531acc-49df-4805-b880-69348f2bffe9")
 		)
 		(pad "2" smd roundrect
@@ -1624,6 +1760,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/SET")
+			(pintype "passive")
 			(uuid "18679de4-649a-47c8-85a5-ef08f10a31d6")
 		)
 		(embedded_fonts no)
@@ -1691,6 +1828,15 @@
 					(size 1.27 1.27)
 					(thickness 0.15)
 				)
+			)
+		)
+		(path "/92859407-1dd5-434e-9b17-722d86976232")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "3" "2" "1")
 			)
 		)
 		(attr smd)
@@ -1854,6 +2000,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "HOT_3V3")
+			(pinfunction "OUT_1")
+			(pintype "power_out")
 			(uuid "34f58e21-9cb3-4002-abf2-5c15786fa683")
 		)
 		(pad "2" smd custom
@@ -1861,6 +2009,8 @@
 			(size 1.475 0.9)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "HOT_GND")
+			(pinfunction "GND_2")
+			(pintype "power_in")
 			(zone_connect 2)
 			(thermal_bridge_angle 45)
 			(options
@@ -1884,6 +2034,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "+15V_ISO")
+			(pinfunction "IN_3")
+			(pintype "power_in")
 			(uuid "d8404b29-86f6-4bae-ba7c-38f2dd56f9b8")
 		)
 		(embedded_fonts no)
@@ -1961,6 +2113,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
+		(path "/8c5b8d88-0309-433c-8d9b-0d17a729475c")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -2022,6 +2184,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.222222)
 			(net "+15V_ISO")
+			(pintype "passive")
 			(uuid "53f80d00-000c-4e7b-a011-fb11ce5c5ff7")
 		)
 		(pad "2" smd roundrect
@@ -2030,6 +2193,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.222222)
 			(net "HOT_GND")
+			(pintype "passive")
 			(uuid "d92894d1-8ede-4d40-a72b-0b89b3969dc8")
 		)
 		(embedded_fonts no)
@@ -2105,6 +2269,16 @@
 					(size 1 1)
 					(thickness 0.15)
 				)
+			)
+		)
+		(property ki_fp_filters "Connector*:*_1x??_*")
+		(path "/ef17c11e-ce4a-4c9b-99f1-b6185c378073")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "3" "4" "5" "6")
 			)
 		)
 		(attr through_hole)
@@ -2294,6 +2468,8 @@
 			(remove_unused_layers no)
 			(roundrect_rratio 0.147059)
 			(net "+3V3")
+			(pinfunction "Pin_1_1")
+			(pintype "passive")
 			(uuid "3a65d984-b4ea-4db4-9199-0888b53e8a6d")
 		)
 		(pad "2" thru_hole oval
@@ -2303,6 +2479,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(J4-Pin_2)")
+			(pinfunction "Pin_2_2")
+			(pintype "passive")
 			(uuid "95b6233b-7e02-46a3-817a-c8a0313c90e0")
 		)
 		(pad "3" thru_hole oval
@@ -2312,6 +2490,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(J4-Pin_3)")
+			(pinfunction "Pin_3_3")
+			(pintype "passive")
 			(uuid "143b3eb1-cd04-493a-a104-7ef4c8151859")
 		)
 		(pad "4" thru_hole oval
@@ -2321,6 +2501,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(J4-Pin_4)")
+			(pinfunction "Pin_4_4")
+			(pintype "passive")
 			(uuid "365c3503-cb37-4f20-b94d-38942f1e1b67")
 		)
 		(pad "5" thru_hole oval
@@ -2330,6 +2512,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "GND")
+			(pinfunction "Pin_5_5")
+			(pintype "passive")
 			(uuid "6a73a125-53b8-4f3b-9d79-6366410d0e65")
 		)
 		(pad "6" thru_hole oval
@@ -2339,6 +2523,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "GND")
+			(pinfunction "Pin_6_6")
+			(pintype "passive")
 			(uuid "f68644f9-f8e9-4c51-9909-62172e5febd7")
 		)
 		(embedded_fonts no)
@@ -2414,6 +2600,15 @@
 					(size 1 1)
 					(thickness 0.15)
 				)
+			)
+		)
+		(path "/80cca6a4-f400-4380-8688-028b6c004af9")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "3" "4" "5" "6" "7" "8")
 			)
 		)
 		(attr smd)
@@ -2590,6 +2785,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "+3V3")
+			(pinfunction "VCC1_1")
+			(pintype "power_in")
 			(uuid "807c5917-36e7-489c-8da8-41ad7daad43f")
 		)
 		(pad "2" smd roundrect
@@ -2598,6 +2795,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U1-IN+)")
+			(pinfunction "IN+_2")
+			(pintype "input")
 			(uuid "b2275f0b-9035-4ba5-a361-d673880ecc0c")
 		)
 		(pad "3" smd roundrect
@@ -2606,6 +2805,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "GND")
+			(pinfunction "IN-_3")
+			(pintype "input")
 			(uuid "6c993bfd-97f8-4f18-9e48-6a5fc64013b6")
 		)
 		(pad "4" smd roundrect
@@ -2614,6 +2815,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "GND")
+			(pinfunction "GND1_4")
+			(pintype "power_in")
 			(uuid "2430a099-24a6-4b6c-9ff8-dc351e3a53c7")
 		)
 		(pad "5" smd roundrect
@@ -2622,6 +2825,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "+15V_ISO")
+			(pinfunction "VCC2_5")
+			(pintype "power_in")
 			(uuid "02cec843-f368-4a01-821d-2965fd637de4")
 		)
 		(pad "6" smd roundrect
@@ -2630,6 +2835,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U1-OUTH)")
+			(pinfunction "OUTH_6")
+			(pintype "output")
 			(uuid "c468b7c9-06b2-4c38-8578-bae3614797a3")
 		)
 		(pad "7" smd roundrect
@@ -2638,6 +2845,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U1-OUTL)")
+			(pinfunction "OUTL_7")
+			(pintype "output")
 			(uuid "6f0abe7f-ebb5-4150-87b6-2627d26fdeed")
 		)
 		(pad "8" smd roundrect
@@ -2646,6 +2855,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "VEE_ISO")
+			(pinfunction "VEE2_8")
+			(pintype "power_in")
 			(uuid "3880a98f-46e1-4a0d-b16f-d59c10f056b8")
 		)
 		(embedded_fonts no)
@@ -2723,6 +2934,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
+		(path "/fef8d6d0-f801-4f2c-a399-1cede1209358")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -2784,6 +3005,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "+3V3")
+			(pintype "passive")
 			(uuid "3dde80c7-716a-4006-ba01-789154ad19be")
 		)
 		(pad "2" smd roundrect
@@ -2792,6 +3014,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/MODE_UP")
+			(pintype "passive")
 			(uuid "71b229f5-a189-4c82-9f77-9cae79b8530c")
 		)
 		(embedded_fonts no)
@@ -2869,6 +3092,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "C_*")
+		(path "/0a6f0b0d-dec8-4841-8e47-5d1db1df230c")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -2930,6 +3163,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "+3V3")
+			(pintype "passive")
 			(uuid "8f1cccaf-528e-4d7d-8ade-318407ee0a73")
 		)
 		(pad "2" smd roundrect
@@ -2938,6 +3172,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "GND")
+			(pintype "passive")
 			(uuid "d763258b-987d-479b-aa55-32ad524d65c5")
 		)
 		(embedded_fonts no)
@@ -3015,6 +3250,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
+		(path "/2241f089-9190-48b0-ab15-dc4f76944be6")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -3076,6 +3321,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/PWM")
+			(pintype "passive")
 			(uuid "48acdedb-9fbf-4365-98aa-39b2fdbec0e5")
 		)
 		(pad "2" smd roundrect
@@ -3084,6 +3330,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "Net-(U1-IN+)")
+			(pintype "passive")
 			(uuid "640fd28e-e08b-4023-a0c7-0c65f5502849")
 		)
 		(embedded_fonts no)
@@ -3161,6 +3408,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "C_*")
+		(path "/90989b76-d536-4f2d-ac5f-b3af26877e76")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -3222,6 +3479,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "+15V_ISO")
+			(pintype "passive")
 			(uuid "042a95d7-4f87-439c-a810-6f6de5745501")
 		)
 		(pad "2" smd roundrect
@@ -3230,6 +3488,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "HOT_GND")
+			(pintype "passive")
 			(uuid "bf9fbbc4-6f86-43ae-896f-1f78ea6f2656")
 		)
 		(embedded_fonts no)
@@ -3307,6 +3566,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "C_*")
+		(path "/3b1072a4-eed6-492d-9e56-420c5ee56ac8")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -3368,6 +3637,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "+5V")
+			(pintype "passive")
 			(uuid "646d682c-31f2-435f-b737-25e45007dc99")
 		)
 		(pad "2" smd roundrect
@@ -3376,6 +3646,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "GND")
+			(pintype "passive")
 			(uuid "162338a4-9418-49da-af64-255119bcd339")
 		)
 		(embedded_fonts no)
@@ -3453,6 +3724,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
+		(path "/47112452-c1ab-4a95-800e-7b8d199aa8a5")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -3514,6 +3795,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "Net-(U1-OUTH)")
+			(pintype "passive")
 			(uuid "ace5f01b-6afc-4c05-aced-f18e644c5673")
 		)
 		(pad "2" smd roundrect
@@ -3522,6 +3804,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "Net-(Q1-G)")
+			(pintype "passive")
 			(uuid "0abb4e17-650f-4fcf-a5f5-e836be30925b")
 		)
 		(embedded_fonts no)
@@ -3599,6 +3882,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
+		(path "/6b6bde10-ed81-482d-8548-c790549307b5")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -3660,6 +3953,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "Net-(U4-OUT)")
+			(pintype "passive")
 			(uuid "5962cc48-1e86-4c79-bc74-e5f9146919d2")
 		)
 		(pad "2" smd roundrect
@@ -3668,6 +3962,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/VSW_SENSE")
+			(pintype "passive")
 			(uuid "3a1e1eaf-a065-460d-8a20-46cc333185f9")
 		)
 		(embedded_fonts no)
@@ -3745,6 +4040,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
+		(path "/b296f39b-e45a-4c71-99e4-b495e66b7c06")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -3806,6 +4111,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "+3V3")
+			(pintype "passive")
 			(uuid "bbe8ab72-6310-47e0-a1a8-f9747be14c0c")
 		)
 		(pad "2" smd roundrect
@@ -3814,6 +4120,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/MODE_DOWN")
+			(pintype "passive")
 			(uuid "24215037-1d12-49a0-84ea-97ec0cbf7cf8")
 		)
 		(embedded_fonts no)
@@ -3889,6 +4196,16 @@
 					(size 1 1)
 					(thickness 0.15)
 				)
+			)
+		)
+		(property ki_fp_filters "R_*")
+		(path "/f3c0e3ca-4e55-4450-b09b-d3f506218405")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
 			)
 		)
 		(attr through_hole dnp)
@@ -3984,6 +4301,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "VBUS")
+			(pintype "passive")
 			(uuid "21dd860c-3d4a-4ff1-8879-24443b15a48f")
 		)
 		(pad "2" thru_hole circle
@@ -3993,6 +4311,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(CS1-Pad1)")
+			(pintype "passive")
 			(uuid "c6fbefff-6b55-4ef6-929e-a37d3786da6b")
 		)
 		(embedded_fonts no)
@@ -4068,6 +4387,16 @@
 					(size 1 1)
 					(thickness 0.15)
 				)
+			)
+		)
+		(property ki_fp_filters "C_*")
+		(path "/8ec67db3-076f-4e37-b367-3ee129810cc2")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
 			)
 		)
 		(attr through_hole dnp)
@@ -4152,6 +4481,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(CS1-Pad1)")
+			(pintype "passive")
 			(uuid "586071eb-2631-4bfb-961e-4247606aa036")
 		)
 		(pad "2" thru_hole circle
@@ -4161,6 +4491,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/VSW")
+			(pintype "passive")
 			(uuid "e14285bb-c059-49cc-b18f-1cf7050cc60b")
 		)
 		(embedded_fonts no)
@@ -4337,6 +4668,15 @@
 				)
 			)
 		)
+		(path "/fe30cc08-7689-4d89-9457-0c2a784ec1b7")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1" "4" "3")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -4507,6 +4847,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/N")
+			(pinfunction "AC/N_1")
+			(pintype "power_in")
 			(uuid "75a4c3a7-e570-47ad-85da-2c99f27731e0")
 		)
 		(pad "2" thru_hole circle
@@ -4516,6 +4858,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/L_F")
+			(pinfunction "AC/L_2")
+			(pintype "power_in")
 			(uuid "12cf5a5b-55fc-465d-92d8-e73064204fa7")
 		)
 		(pad "3" thru_hole circle
@@ -4525,6 +4869,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "GND")
+			(pinfunction "-Vo_3")
+			(pintype "power_out")
 			(uuid "6098e8f3-ece6-4e96-80b5-c42664d3e0e4")
 		)
 		(pad "4" thru_hole circle
@@ -4534,6 +4880,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "+5V")
+			(pinfunction "+Vo_4")
+			(pintype "power_out")
 			(uuid "69e9f170-7a42-4474-8c97-57660088cb42")
 		)
 		(embedded_fonts no)
@@ -4611,6 +4959,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
+		(path "/57241018-ff5b-4015-8992-66182473bee0")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -4672,6 +5030,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.222222)
 			(net "/VSW")
+			(pintype "passive")
 			(uuid "773fed5e-d288-44c6-924f-d690593dcc68")
 		)
 		(pad "2" smd roundrect
@@ -4680,6 +5039,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.222222)
 			(net "Net-(R22-Pad2)")
+			(pintype "passive")
 			(uuid "10b39af9-7db9-4d91-b8f2-04e6b87e70fb")
 		)
 		(embedded_fonts no)
@@ -4864,6 +5224,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "C_*")
+		(path "/21cb3d1e-ee45-4571-b803-46869ec8ff6d")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -4946,6 +5316,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "VBUS")
+			(pintype "passive")
 			(uuid "30e72b32-26c5-443c-bf81-255f7b231dab")
 		)
 		(pad "2" thru_hole circle
@@ -4955,6 +5326,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "HOT_GND")
+			(pintype "passive")
 			(uuid "4d29710b-b08f-4197-9050-7b38c6485bac")
 		)
 		(embedded_fonts no)
@@ -5032,6 +5404,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "C_*")
+		(path "/df398f42-4835-40d2-8ede-ed166dba440a")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -5093,6 +5475,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "+15V_ISO")
+			(pintype "passive")
 			(uuid "3e3552ad-3371-4790-8080-ed7ff34c0a08")
 		)
 		(pad "2" smd roundrect
@@ -5101,6 +5484,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "HOT_GND")
+			(pintype "passive")
 			(uuid "7bbfc4fa-6c21-4de7-b4bb-72eaa60baae2")
 		)
 		(embedded_fonts no)
@@ -5176,6 +5560,15 @@
 					(size 1 1)
 					(thickness 0.15)
 				)
+			)
+		)
+		(path "/938fb440-8888-4b8b-ac74-928408b52ff9")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "3" "4" "8" "6" "7" "5")
 			)
 		)
 		(attr smd)
@@ -5401,6 +5794,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "HOT_3V3")
+			(pinfunction "VDD1_1")
+			(pintype "power_in")
 			(uuid "c432ae82-bcd5-4340-a864-dbb3f9ffaa19")
 		)
 		(pad "2" smd roundrect
@@ -5409,6 +5804,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U4-INP)")
+			(pinfunction "INP_2")
+			(pintype "input")
 			(uuid "62b1ed93-fa51-47aa-b2ce-93d2f1ec9958")
 		)
 		(pad "3" smd roundrect
@@ -5417,6 +5814,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "HOT_GND")
+			(pinfunction "SNSN_3")
+			(pintype "input")
 			(uuid "47a7e057-2bbb-4ed4-bb1c-1e9789701e50")
 		)
 		(pad "4" smd roundrect
@@ -5425,6 +5824,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "HOT_GND")
+			(pinfunction "GND1_4")
+			(pintype "power_in")
 			(uuid "4af04154-6bd7-4cdc-9b50-60f0d1cc156c")
 		)
 		(pad "5" smd roundrect
@@ -5433,6 +5834,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "GND")
+			(pinfunction "GND2_5")
+			(pintype "power_in")
 			(uuid "06a13a3c-80c1-4c20-97d6-67fa631a94fc")
 		)
 		(pad "6" smd roundrect
@@ -5441,6 +5844,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "+3V3")
+			(pinfunction "REFIN_6")
+			(pintype "input")
 			(uuid "6856724c-6962-46ce-8360-4d5748d986f9")
 		)
 		(pad "7" smd roundrect
@@ -5449,6 +5854,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U4-OUT)")
+			(pinfunction "OUT_7")
+			(pintype "output")
 			(uuid "b2115fde-59c2-46fb-bc50-3b39705835db")
 		)
 		(pad "8" smd roundrect
@@ -5457,6 +5864,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "+3V3")
+			(pinfunction "VDD2_8")
+			(pintype "power_in")
 			(uuid "06c582e3-99be-4684-91b6-fe5d202ffa41")
 		)
 		(embedded_fonts no)
@@ -5641,6 +6050,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "C_*")
+		(path "/846cffd5-96da-46e9-9f2d-2c33ca78447a")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -5702,6 +6121,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/MODE_UP")
+			(pintype "passive")
 			(uuid "3685ee0a-6294-4116-b109-491d2b098ca6")
 		)
 		(pad "2" smd roundrect
@@ -5710,7 +6130,166 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "GND")
+			(pintype "passive")
 			(uuid "b5920273-bd3b-426e-ab48-66d48b9e7ac2")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "Capacitor_SMD:C_0805_2012Metric"
+		(layer "F.Cu")
+		(uuid "594ca397-8895-4cfd-af6f-964e79061c91")
+		(at 129.5 88.45 -90)
+		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing)")
+		(tags "capacitor")
+		(property "Reference" "C30"
+			(at -3.45 0 90)
+			(layer "F.SilkS")
+			(uuid "0755ba2c-e1c0-4ab0-acc0-c2883ae1fb4c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "1u"
+			(at 0 1.68 90)
+			(layer "F.Fab")
+			(uuid "52679d64-d2b6-439d-a5fa-da529a7922d4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c45fb002-8b16-4180-9520-97f3f512dc3c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a46f7c31-1108-4158-ae2d-5c57f72dfb5e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
+			(at 0 0 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "09d63b86-75ee-4d13-a1d9-32c8c18dc318")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "C_*")
+		(path "/4e4e622b-6609-4fc6-9ce7-8010851d153e")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -0.261252 0.735)
+			(end 0.261252 0.735)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "8c2c0399-470b-4107-a00e-9571df737c66")
+		)
+		(fp_line
+			(start -0.261252 -0.735)
+			(end 0.261252 -0.735)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "389d22f9-da55-4815-ad0d-2b10e0f7984f")
+		)
+		(fp_rect
+			(start -1.7 -0.98)
+			(end 1.7 0.98)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "bda4009d-34f5-44da-be3f-344aa07cdafe")
+		)
+		(fp_rect
+			(start -1 -0.625)
+			(end 1 0.625)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "6d5ba183-0883-477c-a45e-ef2ec15165b3")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(uuid "4be3803b-b096-46b1-aa90-3385889a9a22")
+			(effects
+				(font
+					(size 0.5 0.5)
+					(thickness 0.08)
+				)
+			)
+		)
+		(pad "1" smd roundrect
+			(at -0.95 0 270)
+			(size 1 1.45)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net "HOT_3V3")
+			(pintype "passive")
+			(uuid "52ec1e44-a036-447e-94da-7167e3c4c386")
+		)
+		(pad "2" smd roundrect
+			(at 0.95 0 270)
+			(size 1 1.45)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net "HOT_GND")
+			(pintype "passive")
+			(uuid "48fd90b9-10eb-46e8-915d-8ae998d65923")
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
@@ -5787,6 +6366,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
+		(path "/202ec93a-4f2b-44f9-b21e-3cfa77632112")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -5848,6 +6437,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "+3V3")
+			(pintype "passive")
 			(uuid "1e356554-d3a5-43f4-b33a-a4d224dc750f")
 		)
 		(pad "2" smd roundrect
@@ -5856,6 +6446,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/INDEX")
+			(pintype "passive")
 			(uuid "48043a63-ff08-4a96-8c2c-6a11aa68e63a")
 		)
 		(embedded_fonts no)
@@ -6040,6 +6631,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
+		(path "/0088e32a-a22f-4055-b539-9da6d6f672ef")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -6101,6 +6702,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "Net-(J4-Pin_3)")
+			(pintype "passive")
 			(uuid "7d4aac4b-7447-4f7d-868a-bfb94dd63347")
 		)
 		(pad "2" smd roundrect
@@ -6109,6 +6711,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/TACH_B")
+			(pintype "passive")
 			(uuid "8323d057-4375-42d0-8bfc-5a18bdb17874")
 		)
 		(embedded_fonts no)
@@ -6186,6 +6789,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "C_*")
+		(path "/0428a8ee-e7e3-4e7f-9095-97975e8783c1")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -6247,6 +6860,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/TACH_B")
+			(pintype "passive")
 			(uuid "4537b746-f3dd-4ee7-a4e5-0c80d9d235d0")
 		)
 		(pad "2" smd roundrect
@@ -6255,6 +6869,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "GND")
+			(pintype "passive")
 			(uuid "baa0b9b3-bb7f-4974-a84c-c80294145927")
 		)
 		(embedded_fonts no)
@@ -6332,6 +6947,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
+		(path "/31bf737d-04c4-4503-b2e6-9a81892fd17b")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -6393,6 +7018,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/FAULT_LED")
+			(pintype "passive")
 			(uuid "b6abff2d-a478-43b2-8e4b-cfc55af98c35")
 		)
 		(pad "2" smd roundrect
@@ -6401,6 +7027,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/LED_F_A")
+			(pintype "passive")
 			(uuid "bc45590f-6d5d-48d4-8b7e-afcbaadb2b50")
 		)
 		(embedded_fonts no)
@@ -6476,6 +7103,16 @@
 					(size 1 1)
 					(thickness 0.15)
 				)
+			)
+		)
+		(property ki_fp_filters "Connector*:*_1x??_*")
+		(path "/a0fbbf32-eb03-4e09-b5c8-770338c29435")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "3")
 			)
 		)
 		(attr through_hole)
@@ -6665,6 +7302,8 @@
 			(remove_unused_layers no)
 			(roundrect_rratio 0.147059)
 			(net "+3V3")
+			(pinfunction "Pin_1_1")
+			(pintype "passive")
 			(uuid "1bfb7b18-edac-4d45-ad38-10f1c55a893e")
 		)
 		(pad "2" thru_hole oval
@@ -6674,6 +7313,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(J3-Pin_2)")
+			(pinfunction "Pin_2_2")
+			(pintype "passive")
 			(uuid "f52c82b1-e4f3-4e6d-94e6-0a58562570f5")
 		)
 		(pad "3" thru_hole oval
@@ -6683,6 +7324,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "GND")
+			(pinfunction "Pin_3_3")
+			(pintype "passive")
 			(uuid "79f859d5-a1de-42f7-9e7d-d0eb06cf448a")
 		)
 		(embedded_fonts no)
@@ -6760,6 +7403,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
+		(path "/5f555d12-fda3-4dc5-a3e9-ceaad7dd0b56")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -6821,6 +7474,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/STATUS_LED")
+			(pintype "passive")
 			(uuid "7017e75d-4827-4bb0-8da0-e70e1c8bcdc6")
 		)
 		(pad "2" smd roundrect
@@ -6829,6 +7483,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/LED_S_A")
+			(pintype "passive")
 			(uuid "8e277b33-2acb-4cce-a0a8-05479ed4e32e")
 		)
 		(embedded_fonts no)
@@ -6904,6 +7559,16 @@
 					(size 1 1)
 					(thickness 0.15)
 				)
+			)
+		)
+		(property ki_fp_filters "R_* RV_*")
+		(path "/78c05ed7-5319-4900-bef4-66f381413c06")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
 			)
 		)
 		(attr through_hole)
@@ -6988,6 +7653,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/L_F")
+			(pintype "passive")
 			(uuid "e292ba89-c2f7-4ad6-84bf-c41cf445f79c")
 		)
 		(pad "2" thru_hole circle
@@ -6997,6 +7663,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(BR1-Pad3)")
+			(pintype "passive")
 			(uuid "9014ffd7-1f5a-4e10-aa83-39bfbbff9cf2")
 		)
 		(embedded_fonts no)
@@ -7064,6 +7731,16 @@
 					(size 1.27 1.27)
 					(thickness 0.15)
 				)
+			)
+		)
+		(property ki_fp_filters "D*Bridge* D*Rectifier*")
+		(path "/954d22e9-21c6-4ec2-ab13-3e607dfae178")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "3" "4" "1")
 			)
 		)
 		(attr through_hole)
@@ -7276,6 +7953,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "VBUS")
+			(pinfunction "+_1")
+			(pintype "passive")
 			(uuid "a3914efd-160d-49d7-8206-b78545d45294")
 		)
 		(pad "2" thru_hole circle
@@ -7285,6 +7964,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "HOT_GND")
+			(pinfunction "-_2")
+			(pintype "passive")
 			(uuid "362ba0bd-9b55-4899-a264-de2f479acf6a")
 		)
 		(pad "3" thru_hole circle
@@ -7294,6 +7975,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(BR1-Pad3)")
+			(pintype "passive")
 			(uuid "423b9395-8111-4ad1-b44e-0ec6c62fdd51")
 		)
 		(pad "4" thru_hole circle
@@ -7303,6 +7985,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/N")
+			(pintype "passive")
 			(uuid "6618b50c-7ae0-4aa8-ba31-61c45f56fed7")
 		)
 		(embedded_fonts no)
@@ -7325,7 +8008,7 @@
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing)")
 		(tags "capacitor")
 		(property "Reference" "C21"
-			(at 0 -1.68 90)
+			(at -3.5 0 90)
 			(layer "F.SilkS")
 			(uuid "1685ff74-9125-4ff6-a54f-6d546472d358")
 			(effects
@@ -7378,6 +8061,16 @@
 					(size 1 1)
 					(thickness 0.15)
 				)
+			)
+		)
+		(property ki_fp_filters "C_*")
+		(path "/0708c2f5-4e3e-450f-9850-53b2469f66a8")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
 			)
 		)
 		(attr smd)
@@ -7441,6 +8134,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "HOT_3V3")
+			(pintype "passive")
 			(uuid "b5da14c5-d36c-4d0e-8e7d-08e180b96df9")
 		)
 		(pad "2" smd roundrect
@@ -7449,6 +8143,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "HOT_GND")
+			(pintype "passive")
 			(uuid "e5f67bfb-a8ca-495a-b951-cb02f3aa3115")
 		)
 		(embedded_fonts no)
@@ -7526,6 +8221,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "C_*")
+		(path "/b91204ad-923c-4835-bee2-eb80717f7f80")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -7587,6 +8292,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/MODE_DOWN")
+			(pintype "passive")
 			(uuid "384f6318-4593-4096-ac08-346bf67e56c2")
 		)
 		(pad "2" smd roundrect
@@ -7595,6 +8301,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "GND")
+			(pintype "passive")
 			(uuid "9dcd582c-56fb-4958-b942-3e591b40621a")
 		)
 		(embedded_fonts no)
@@ -7672,6 +8379,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
+		(path "/7a42e262-751d-4db1-8a5f-8d4662c2b453")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -7733,6 +8450,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "+3V3")
+			(pintype "passive")
 			(uuid "07d1b287-b042-4b40-b346-753cf6c2e343")
 		)
 		(pad "2" smd roundrect
@@ -7741,6 +8459,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/TACH_B")
+			(pintype "passive")
 			(uuid "a6eedc61-3c79-4a58-a08c-7790f6168915")
 		)
 		(embedded_fonts no)
@@ -7925,6 +8644,15 @@
 				)
 			)
 		)
+		(path "/cfc81909-774b-4029-89e2-5520eddf2a93")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "3")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -8067,6 +8795,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(Q1-G)")
+			(pinfunction "G_1")
+			(pintype "input")
 			(uuid "9aacc874-100c-4e6d-9952-6000bb7eb628")
 		)
 		(pad "2" thru_hole oval
@@ -8076,6 +8806,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/VSW")
+			(pinfunction "D_2")
+			(pintype "passive")
 			(uuid "99df07c1-9d98-450e-8fb8-50e27984c83a")
 		)
 		(pad "3" thru_hole oval
@@ -8085,6 +8817,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "HOT_GND")
+			(pinfunction "S_3")
+			(pintype "passive")
 			(uuid "754701aa-d490-4993-8146-87ac9384a63e")
 		)
 		(embedded_fonts no)
@@ -8162,6 +8896,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "C_*")
+		(path "/a6800279-f17c-4c88-8ca5-d454f767e3a2")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -8223,6 +8967,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/SET")
+			(pintype "passive")
 			(uuid "3f9aecfd-0992-4a3a-82ca-c00b87080e5d")
 		)
 		(pad "2" smd roundrect
@@ -8231,6 +8976,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "GND")
+			(pintype "passive")
 			(uuid "916ed12c-6cae-4974-af80-1207f5a30f04")
 		)
 		(embedded_fonts no)
@@ -8308,6 +9054,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
+		(path "/8e0c283a-4a20-46ac-be11-92853d012003")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -8369,6 +9125,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "+3V3")
+			(pintype "passive")
 			(uuid "38af13c6-193f-46c1-bdf6-140ee8e632bd")
 		)
 		(pad "2" smd roundrect
@@ -8377,6 +9134,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/TACH_A")
+			(pintype "passive")
 			(uuid "65660959-9289-4c83-994b-7902fe1958d7")
 		)
 		(embedded_fonts no)
@@ -8559,6 +9317,16 @@
 					(size 1 1)
 					(thickness 0.15)
 				)
+			)
+		)
+		(property ki_fp_filters "CP_*")
+		(path "/ba9cb5a9-adee-4682-ab81-ab7e3a1f20d7")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
 			)
 		)
 		(attr through_hole)
@@ -14175,6 +14943,7 @@
 			(remove_unused_layers no)
 			(roundrect_rratio 0.0625)
 			(net "VBUS")
+			(pintype "passive")
 			(uuid "38ff0b18-c331-4245-bf36-1483683b541f")
 		)
 		(pad "2" thru_hole circle
@@ -14184,6 +14953,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "HOT_GND")
+			(pintype "passive")
 			(uuid "16b9d85b-809f-4e38-805c-150893d0f28f")
 		)
 		(embedded_fonts no)
@@ -14259,6 +15029,16 @@
 					(size 1 1)
 					(thickness 0.15)
 				)
+			)
+		)
+		(property ki_fp_filters "CP_*")
+		(path "/039e0f6e-921d-4332-a16a-ebae4d8bcf4d")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
 			)
 		)
 		(attr through_hole)
@@ -15695,6 +16475,7 @@
 			(remove_unused_layers no)
 			(roundrect_rratio 0.15625)
 			(net "+5V")
+			(pintype "passive")
 			(uuid "b45b9ba0-0ae6-4b65-8da3-266f04567bc6")
 		)
 		(pad "2" thru_hole circle
@@ -15704,6 +16485,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "GND")
+			(pintype "passive")
 			(uuid "2a95c3c2-b17e-4ad3-9aef-a79e37aaed68")
 		)
 		(embedded_fonts no)
@@ -15781,6 +16563,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "C_*")
+		(path "/6ae3f8d5-6e3b-4b94-aef2-fecba50563dd")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -15842,6 +16634,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/TACH_A")
+			(pintype "passive")
 			(uuid "d187ef09-d6d4-4036-979d-d102ae9abc53")
 		)
 		(pad "2" smd roundrect
@@ -15850,6 +16643,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "GND")
+			(pintype "passive")
 			(uuid "c8cc0cd3-06bb-45e7-bc0d-2feaaf6d62a4")
 		)
 		(embedded_fonts no)
@@ -15927,6 +16721,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "C_*")
+		(path "/b21aa694-d572-4894-af39-10bfb493ef41")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -15988,6 +16792,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/PEDAL")
+			(pintype "passive")
 			(uuid "870b1010-e3d1-4861-bf12-c9e7c163bba2")
 		)
 		(pad "2" smd roundrect
@@ -15996,6 +16801,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "GND")
+			(pintype "passive")
 			(uuid "2930511e-152f-4ad0-a1f7-5759062dcf93")
 		)
 		(embedded_fonts no)
@@ -16071,6 +16877,16 @@
 					(size 1 1)
 					(thickness 0.15)
 				)
+			)
+		)
+		(property ki_fp_filters "Connector*:*_1x??_*")
+		(path "/95d793d3-57ce-45bb-9677-76f9da31b6db")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
 			)
 		)
 		(attr through_hole)
@@ -16339,6 +17155,8 @@
 			(remove_unused_layers no)
 			(roundrect_rratio 0.096154)
 			(net "VBUS")
+			(pinfunction "Pin_1_1")
+			(pintype "passive")
 			(uuid "faf5dde0-8e03-4910-b20a-21843d0757b1")
 		)
 		(pad "2" thru_hole circle
@@ -16348,6 +17166,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(J2-Pin_2)")
+			(pinfunction "Pin_2_2")
+			(pintype "passive")
 			(uuid "f44ac38b-44e9-4729-8099-0a1f90effb6a")
 		)
 		(embedded_fonts no)
@@ -16425,6 +17245,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
+		(path "/909a71ca-27ba-4270-8bfe-4ec83d20ec3b")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -16486,6 +17316,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "Net-(U4-INP)")
+			(pintype "passive")
 			(uuid "a73df789-edc7-430b-941a-91e2773929ae")
 		)
 		(pad "2" smd roundrect
@@ -16494,6 +17325,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "HOT_GND")
+			(pintype "passive")
 			(uuid "036b5871-372d-4d46-bcf5-b7320fd5c685")
 		)
 		(embedded_fonts no)
@@ -16571,6 +17403,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
+		(path "/fce0dda9-095b-4740-ba73-46c529970f0f")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -16632,6 +17474,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.222222)
 			(net "Net-(R23-Pad2)")
+			(pintype "passive")
 			(uuid "43a1179d-27b6-484c-bd84-1e854cb36815")
 		)
 		(pad "2" smd roundrect
@@ -16640,6 +17483,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.222222)
 			(net "Net-(U4-INP)")
+			(pintype "passive")
 			(uuid "9f681f5b-9cc3-4fc6-8258-e98fd89eb481")
 		)
 		(embedded_fonts no)
@@ -16715,6 +17559,16 @@
 					(size 1 1)
 					(thickness 0.15)
 				)
+			)
+		)
+		(property ki_fp_filters "Connector*:*_1x??_*")
+		(path "/10529ea0-588e-4f24-b995-ffeb362da959")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1")
 			)
 		)
 		(attr through_hole)
@@ -16858,6 +17712,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/PE")
+			(pinfunction "Pin_1_1")
+			(pintype "passive")
 			(uuid "dfc4c81f-5106-4b0a-be2b-78c7e7866b7a")
 		)
 		(embedded_fonts no)
@@ -16935,6 +17791,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "*Fuse*")
+		(path "/c58ad3b2-7fbf-4293-89b2-07766e0ccb96")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -16996,6 +17862,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.222222)
 			(net "+5V")
+			(pintype "passive")
 			(uuid "89c61953-bd16-4226-ac4a-3b328b1f28c0")
 		)
 		(pad "2" smd roundrect
@@ -17004,6 +17871,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.222222)
 			(net "/PS2_VIN")
+			(pintype "passive")
 			(uuid "ae72490a-d0d8-416a-97a8-075cc4fff34a")
 		)
 		(embedded_fonts no)
@@ -17081,6 +17949,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
+		(path "/ff82788b-3e43-4447-9982-902608f5633b")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -17142,6 +18020,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/PEDAL")
+			(pintype "passive")
 			(uuid "b636cc2b-f7d1-48a7-ad57-e7d2bf43a0a8")
 		)
 		(pad "2" smd roundrect
@@ -17150,6 +18029,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "GND")
+			(pintype "passive")
 			(uuid "6e5c3cfd-ac50-42f8-b248-e0b77145c09a")
 		)
 		(embedded_fonts no)
@@ -17225,6 +18105,16 @@
 					(size 1 1)
 					(thickness 0.15)
 				)
+			)
+		)
+		(property ki_fp_filters "Connector*:*_1x??_*")
+		(path "/6ad0faba-c7a7-439c-bdfe-86eece8cba77")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "3" "4" "5" "6")
 			)
 		)
 		(attr through_hole)
@@ -17414,6 +18304,8 @@
 			(remove_unused_layers no)
 			(roundrect_rratio 0.147059)
 			(net "/MODE_UP")
+			(pinfunction "Pin_1_1")
+			(pintype "passive")
 			(uuid "22bd59d0-33c9-410b-b142-41533cf30cc7")
 		)
 		(pad "2" thru_hole oval
@@ -17423,6 +18315,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/MODE_DOWN")
+			(pinfunction "Pin_2_2")
+			(pintype "passive")
 			(uuid "2a5aca5c-b248-49eb-87ed-22919ed59434")
 		)
 		(pad "3" thru_hole oval
@@ -17432,6 +18326,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/SET")
+			(pinfunction "Pin_3_3")
+			(pintype "passive")
 			(uuid "79c5962d-7725-474c-8d64-9269789f1f43")
 		)
 		(pad "4" thru_hole oval
@@ -17441,6 +18337,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/LED_F_A")
+			(pinfunction "Pin_4_4")
+			(pintype "passive")
 			(uuid "3a2b0513-af93-42ba-977b-fa54400a80b8")
 		)
 		(pad "5" thru_hole oval
@@ -17450,6 +18348,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/LED_S_A")
+			(pinfunction "Pin_5_5")
+			(pintype "passive")
 			(uuid "916c0aa3-5f80-44f8-9e32-07138077229d")
 		)
 		(pad "6" thru_hole oval
@@ -17459,6 +18359,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "GND")
+			(pinfunction "Pin_6_6")
+			(pintype "passive")
 			(uuid "84bd7190-c1c9-4540-bb34-c3aff4293d8a")
 		)
 		(embedded_fonts no)
@@ -17536,6 +18438,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "C_*")
+		(path "/a70a5625-7116-4295-8daa-c40ef2f0a7c6")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -17597,6 +18509,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "+15V_ISO")
+			(pintype "passive")
 			(uuid "6d149582-c0a1-4695-940c-5cd568d51ca9")
 		)
 		(pad "2" smd roundrect
@@ -17605,6 +18518,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "HOT_GND")
+			(pintype "passive")
 			(uuid "82f99c6a-ef64-4197-b9d9-f465f90445e9")
 		)
 		(embedded_fonts no)
@@ -17637,7 +18551,7 @@
 				)
 			)
 		)
-		(property "Value" "1k2 min load (-5 V)"
+		(property "Value" "1k min load (-5 V)"
 			(at 0 1.83 90)
 			(layer "F.Fab")
 			(uuid "3a434821-2be7-4536-a77c-64bb28251ef8")
@@ -17680,6 +18594,16 @@
 					(size 1 1)
 					(thickness 0.15)
 				)
+			)
+		)
+		(property ki_fp_filters "R_*")
+		(path "/105b5033-99b9-445e-a431-a076005bd152")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
 			)
 		)
 		(attr smd)
@@ -17743,6 +18667,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.222222)
 			(net "HOT_GND")
+			(pintype "passive")
 			(uuid "d59461f3-ad2d-4602-9b65-778823934a9d")
 		)
 		(pad "2" smd roundrect
@@ -17751,6 +18676,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.222222)
 			(net "VEE_ISO")
+			(pintype "passive")
 			(uuid "c4df986a-0f3b-4710-a086-9d6ec7600a0a")
 		)
 		(embedded_fonts no)
@@ -17828,6 +18754,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
+		(path "/28c5741f-a72a-4cba-8216-47d0fa4b8630")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -17889,6 +18825,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "Net-(U1-IN+)")
+			(pintype "passive")
 			(uuid "7f91c8e9-25ec-42b9-8f50-8a774cf6c945")
 		)
 		(pad "2" smd roundrect
@@ -17897,6 +18834,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "GND")
+			(pintype "passive")
 			(uuid "549d05db-f258-4500-a9af-13b06bfb5d36")
 		)
 		(embedded_fonts no)
@@ -17972,6 +18910,16 @@
 					(size 1 1)
 					(thickness 0.15)
 				)
+			)
+		)
+		(property ki_fp_filters "Connector*:*_1x??_*")
+		(path "/dd2a640b-0772-4547-bea3-18bd1c9d60ba")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "3")
 			)
 		)
 		(attr through_hole)
@@ -18271,6 +19219,8 @@
 			(remove_unused_layers no)
 			(roundrect_rratio 0.096154)
 			(net "/L_F")
+			(pinfunction "Pin_1_1")
+			(pintype "passive")
 			(uuid "f9376143-96e8-4c77-a725-a2669d2869ad")
 		)
 		(pad "2" thru_hole circle
@@ -18280,6 +19230,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/N")
+			(pinfunction "Pin_2_2")
+			(pintype "passive")
 			(uuid "1d695a9b-5dcc-45e0-9180-c170c81ef915")
 		)
 		(pad "3" thru_hole circle
@@ -18289,6 +19241,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/PE")
+			(pinfunction "Pin_3_3")
+			(pintype "passive")
 			(uuid "c2c16708-8328-4a4e-b2f9-c79ed5843d90")
 		)
 		(embedded_fonts no)
@@ -18366,6 +19320,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
+		(path "/b937c69d-d98d-4b95-861b-5690963c5e98")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -18427,6 +19391,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "Net-(U1-OUTL)")
+			(pintype "passive")
 			(uuid "a9ff4433-8d47-4fac-ab4d-4512a4f46b13")
 		)
 		(pad "2" smd roundrect
@@ -18435,10 +19400,169 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "Net-(Q1-G)")
+			(pintype "passive")
 			(uuid "0f940bf7-a7f6-4fb1-a0b6-84375cb1feb9")
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "Capacitor_SMD:C_0805_2012Metric"
+		(layer "F.Cu")
+		(uuid "c04f02ee-895c-4b28-be87-b3f6891083c8")
+		(at 148.5 90.55 -90)
+		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing)")
+		(tags "capacitor")
+		(property "Reference" "C31"
+			(at 0 -1.68 90)
+			(layer "F.SilkS")
+			(uuid "7e294c4b-3811-4c86-ab60-3e3bc1e171ea")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "1u"
+			(at 0 1.68 90)
+			(layer "F.Fab")
+			(uuid "1d7a2386-bb3e-4b46-897e-411268d05680")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fc2f93cb-78c9-4c5f-8569-a3ce8ae423d8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c9d1148a-4a56-4c95-8c48-a38d7df7feb3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
+			(at 0 0 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "50777846-f703-448b-a360-40aa817eeb86")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "C_*")
+		(path "/befefb3e-c59c-46bd-b031-5538012db460")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -0.261252 0.735)
+			(end 0.261252 0.735)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "d0590a19-717f-4db9-acde-cbabc4c502f1")
+		)
+		(fp_line
+			(start -0.261252 -0.735)
+			(end 0.261252 -0.735)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "2e44a2f6-1fd2-4e23-9423-7c42180960b5")
+		)
+		(fp_rect
+			(start -1.7 -0.98)
+			(end 1.7 0.98)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "ef341455-8840-46fb-890c-f7f005dc46ab")
+		)
+		(fp_rect
+			(start -1 -0.625)
+			(end 1 0.625)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "2891a2ac-1a8c-47c1-b1e9-d0a320368bb7")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(uuid "218b00ae-b4e3-4be4-8756-d9daa4001ae9")
+			(effects
+				(font
+					(size 0.5 0.5)
+					(thickness 0.08)
+				)
+			)
+		)
+		(pad "1" smd roundrect
+			(at -0.95 0 270)
+			(size 1 1.45)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net "+3V3")
+			(pintype "passive")
+			(uuid "00d62185-f1fa-458d-ac91-c1c4141849dd")
+		)
+		(pad "2" smd roundrect
+			(at 0.95 0 270)
+			(size 1 1.45)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net "GND")
+			(pintype "passive")
+			(uuid "7cdfc60c-ef50-4f55-a51d-8dbee95367fa")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -18512,6 +19636,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
+		(path "/f934158e-3eb9-4d58-80f0-21cd0387a70c")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -18573,6 +19707,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.222222)
 			(net "/PE")
+			(pintype "passive")
 			(uuid "5133ccb3-8587-46a0-badf-a4fe59a99286")
 		)
 		(pad "2" smd roundrect
@@ -18581,6 +19716,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.222222)
 			(net "GND")
+			(pintype "passive")
 			(uuid "f94678d4-5a6e-4668-909f-b74bef57dd26")
 		)
 		(embedded_fonts no)
@@ -18656,6 +19792,16 @@
 					(size 1 1)
 					(thickness 0.15)
 				)
+			)
+		)
+		(property ki_fp_filters "C_*")
+		(path "/4ce3072f-0069-431e-a67b-ae873d011013")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
 			)
 		)
 		(attr through_hole dnp)
@@ -18740,6 +19886,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "VBUS")
+			(pintype "passive")
 			(uuid "fba4f0e3-58f0-468d-9acc-e9a46b9f82ab")
 		)
 		(pad "2" thru_hole circle
@@ -18749,6 +19896,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(J2-Pin_2)")
+			(pintype "passive")
 			(uuid "d6099c76-583b-4fd3-ad94-fdbbbb596dec")
 		)
 		(embedded_fonts no)
@@ -18826,6 +19974,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
+		(path "/d6ccb662-b473-43d4-b982-271d5f271bb6")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -18887,6 +20045,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "Net-(J4-Pin_2)")
+			(pintype "passive")
 			(uuid "84682284-f144-4190-9910-ca553cdff292")
 		)
 		(pad "2" smd roundrect
@@ -18895,6 +20054,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/TACH_A")
+			(pintype "passive")
 			(uuid "c0e48bcf-2578-4acf-aadf-97295a2e27f3")
 		)
 		(embedded_fonts no)
@@ -18972,6 +20132,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "C_*")
+		(path "/7a2dd91f-5823-4eea-95d2-71c7bb88b818")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -19033,6 +20203,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/INDEX")
+			(pintype "passive")
 			(uuid "b18a50bd-b771-4442-9884-7fbc230d2cf0")
 		)
 		(pad "2" smd roundrect
@@ -19041,6 +20212,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "GND")
+			(pintype "passive")
 			(uuid "028f3cc1-9d6f-4184-953f-605019cec3d9")
 		)
 		(embedded_fonts no)
@@ -19118,6 +20290,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
+		(path "/a174f2c9-50cc-415d-b0b2-96bef82451e5")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -19179,6 +20361,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "Net-(J4-Pin_4)")
+			(pintype "passive")
 			(uuid "a544193b-57ab-4176-b3f1-0fc97c4589f3")
 		)
 		(pad "2" smd roundrect
@@ -19187,6 +20370,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/INDEX")
+			(pintype "passive")
 			(uuid "2fb3d26f-ddf4-4f1b-b6a2-731fdd716951")
 		)
 		(embedded_fonts no)
@@ -19264,6 +20448,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "C_*")
+		(path "/82b356c7-07c4-4176-98a1-7ec4c75ecdc9")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -19325,6 +20519,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "Net-(U4-INP)")
+			(pintype "passive")
 			(uuid "c29494df-f583-47f9-a85c-e46c4bcd8695")
 		)
 		(pad "2" smd roundrect
@@ -19333,6 +20528,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "HOT_GND")
+			(pintype "passive")
 			(uuid "8c10ce39-7f92-4db2-99e2-b07dc71fde26")
 		)
 		(embedded_fonts no)
@@ -19408,6 +20604,16 @@
 					(size 1 1)
 					(thickness 0.15)
 				)
+			)
+		)
+		(property ki_fp_filters "R_*")
+		(path "/0d34bef8-9912-4177-972d-299e32f548f4")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
 			)
 		)
 		(attr through_hole)
@@ -19503,6 +20709,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "VBUS")
+			(pintype "passive")
 			(uuid "d040b92d-76fa-4419-8656-9a17cafb6558")
 		)
 		(pad "2" thru_hole circle
@@ -19512,6 +20719,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "HOT_GND")
+			(pintype "passive")
 			(uuid "cdd1de19-3acb-427d-a6f9-fd0ab8f5e799")
 		)
 		(embedded_fonts no)
@@ -19579,6 +20787,15 @@
 					(size 1.27 1.27)
 					(thickness 0.15)
 				)
+			)
+		)
+		(path "/130c968a-ec92-4139-a825-4321f4a57351")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "7" "6" "5")
 			)
 		)
 		(attr through_hole)
@@ -19751,6 +20968,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/PS2_VIN")
+			(pinfunction "+VIN_1")
+			(pintype "power_in")
 			(uuid "045ab565-14bd-4b39-ad5b-7915ab9628b7")
 		)
 		(pad "2" thru_hole oval
@@ -19760,6 +20979,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "GND")
+			(pinfunction "-VIN_2")
+			(pintype "power_in")
 			(zone_connect 2)
 			(uuid "5cc1b1c3-c85d-4440-b776-5085145468af")
 		)
@@ -19770,6 +20991,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "VEE_ISO")
+			(pinfunction "-VOUT_5")
+			(pintype "power_out")
 			(uuid "205c8ecc-a453-47d2-b50c-64535a58b26e")
 		)
 		(pad "6" thru_hole oval
@@ -19779,6 +21002,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "HOT_GND")
+			(pinfunction "0V_6")
+			(pintype "power_out")
 			(uuid "6469f7f9-a956-41ea-937f-6a0bb61cd106")
 		)
 		(pad "7" thru_hole oval
@@ -19788,6 +21013,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "+15V_ISO")
+			(pinfunction "+VOUT_7")
+			(pintype "power_out")
 			(uuid "6d537281-0a2a-4d8b-91f3-8a12819d8f74")
 		)
 		(embedded_fonts no)
@@ -19972,6 +21199,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "C_*")
+		(path "/63152bc9-6ce1-46aa-b665-5c951745afa6")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -20054,6 +21291,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/PE")
+			(pintype "passive")
 			(uuid "a9c2280c-fde6-4a47-9dad-a4e598cdbdb0")
 		)
 		(pad "2" thru_hole circle
@@ -20063,6 +21301,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "GND")
+			(pintype "passive")
 			(uuid "98f594e6-0875-41bd-a19a-9160fc63418a")
 		)
 		(embedded_fonts no)
@@ -20140,6 +21379,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "C_*")
+		(path "/5f7aa805-80a4-46de-a885-0a9028521744")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -20201,6 +21450,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "HOT_GND")
+			(pintype "passive")
 			(uuid "64806127-dc11-448c-9fed-1d286622f906")
 		)
 		(pad "2" smd roundrect
@@ -20209,6 +21459,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "VEE_ISO")
+			(pintype "passive")
 			(uuid "df00e7f3-0f75-448d-b1a2-a60a04ba2c00")
 		)
 		(embedded_fonts no)
@@ -20284,6 +21535,16 @@
 					(size 1 1)
 					(thickness 0.15)
 				)
+			)
+		)
+		(property ki_fp_filters "TO-???* *_Diode_* *SingleDiode* D_*")
+		(path "/feeb528c-9a06-4c9d-94c0-4b051ab5c2d8")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
 			)
 		)
 		(attr through_hole)
@@ -20428,6 +21689,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "VBUS")
+			(pinfunction "K_1")
+			(pintype "passive")
 			(uuid "7f88d6be-f44b-4c48-9aa1-e58d292870ad")
 		)
 		(pad "2" thru_hole circle
@@ -20437,6 +21700,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/VSW")
+			(pinfunction "A_2")
+			(pintype "passive")
 			(uuid "60a42e88-c607-49a1-9c07-63e311010fc1")
 		)
 		(embedded_fonts no)
@@ -20514,6 +21779,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "R_*")
+		(path "/b24345b0-a1ed-4b29-89f1-5853ede1fbf8")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -20575,6 +21850,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "Net-(J3-Pin_2)")
+			(pintype "passive")
 			(uuid "3f5aa326-81bd-4b0d-ad60-16e627f105c2")
 		)
 		(pad "2" smd roundrect
@@ -20583,6 +21859,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.243902)
 			(net "/PEDAL")
+			(pintype "passive")
 			(uuid "6c12be1b-d43f-4d1e-a393-3c4d7dcdbee7")
 		)
 		(embedded_fonts no)
@@ -20767,6 +22044,16 @@
 				)
 			)
 		)
+		(property ki_fp_filters "C_*")
+		(path "/88604b75-f26e-4929-aaf7-181a5242cd20")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -20828,6 +22115,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "HOT_GND")
+			(pintype "passive")
 			(uuid "7af1028a-0e05-40b0-9409-7302a2428d7f")
 		)
 		(pad "2" smd roundrect
@@ -20836,6 +22124,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "VEE_ISO")
+			(pintype "passive")
 			(uuid "f910c977-0f34-4f3e-b03d-0eec8081b8c3")
 		)
 		(embedded_fonts no)
@@ -20916,6 +22205,18 @@
 					(thickness 0.15)
 				)
 				(justify mirror)
+			)
+		)
+		(path "/83bd8a8d-824e-4050-b882-2357d8284ca7")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "3" "5" "7" "9" "11" "13" "15" "17" "19" "21" "23" "25" "27"
+					"29" "31" "33" "35" "37" "2" "4" "6" "8" "10" "12" "14" "16" "18" "20"
+					"22" "24" "26" "28" "30" "32" "34" "36" "38"
+				)
 			)
 		)
 		(attr through_hole)
@@ -21109,6 +22410,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(CN7-PC10-Pad1)")
+			(pinfunction "PC10_1")
+			(pintype "no_connect")
 			(uuid "dbed71ab-8a09-479d-89f4-252c137ac989")
 		)
 		(pad "2" thru_hole circle
@@ -21118,6 +22421,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(CN7-PC11-Pad2)")
+			(pinfunction "PC11_2")
+			(pintype "no_connect")
 			(uuid "573c7946-de99-4289-96a6-1ed95a9914bd")
 		)
 		(pad "3" thru_hole circle
@@ -21127,6 +22432,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(CN7-PC12-Pad3)")
+			(pinfunction "PC12_3")
+			(pintype "no_connect")
 			(uuid "3ccc69f6-8929-450e-86f0-0e741f889539")
 		)
 		(pad "4" thru_hole circle
@@ -21136,6 +22443,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(CN7-PD2-Pad4)")
+			(pinfunction "PD2_4")
+			(pintype "no_connect")
 			(uuid "b502ea72-a395-4614-9571-f630b0aa882c")
 		)
 		(pad "5" thru_hole circle
@@ -21145,6 +22454,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(CN7-VDD-Pad5)")
+			(pinfunction "VDD_5")
+			(pintype "no_connect")
 			(uuid "6cb3b2e9-802f-4cc5-9ac5-820763072c0e")
 		)
 		(pad "6" thru_hole circle
@@ -21154,6 +22465,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "+5V")
+			(pinfunction "E5V_6")
+			(pintype "power_in")
 			(uuid "19a41e48-0013-4f0f-a93d-70db5e2c3d47")
 		)
 		(pad "7" thru_hole circle
@@ -21163,6 +22476,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(CN7-BOOT0-Pad7)")
+			(pinfunction "BOOT0_7")
+			(pintype "no_connect")
 			(uuid "7110e71e-7e69-4395-9629-f3913e8a7d7e")
 		)
 		(pad "8" thru_hole circle
@@ -21172,6 +22487,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(CN7-GND-Pad8)")
+			(pinfunction "GND_8")
+			(pintype "no_connect")
 			(uuid "4448f9b0-6a63-4180-be1d-d656ff19c70a")
 		)
 		(pad "9" thru_hole circle
@@ -21181,6 +22498,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(CN7-NC-Pad9)")
+			(pinfunction "NC_9")
+			(pintype "no_connect")
 			(uuid "88caf151-13de-4889-844e-b0edcbf37c77")
 		)
 		(pad "10" thru_hole circle
@@ -21190,6 +22509,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(CN7-NC-Pad10)")
+			(pinfunction "NC_10")
+			(pintype "no_connect")
 			(uuid "da611672-86df-4d2a-b473-acc2fb91106e")
 		)
 		(pad "11" thru_hole circle
@@ -21199,6 +22520,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(CN7-NC-Pad11)")
+			(pinfunction "NC_11")
+			(pintype "no_connect")
 			(uuid "4e9df2b5-dbad-4050-91da-7cd126af5553")
 		)
 		(pad "12" thru_hole circle
@@ -21208,6 +22531,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(CN7-IOREF-Pad12)")
+			(pinfunction "IOREF_12")
+			(pintype "no_connect")
 			(uuid "c7009f22-eaac-4cdb-b015-4205f32cbad1")
 		)
 		(pad "13" thru_hole circle
@@ -21217,6 +22542,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(CN7-PA13_SWDIO-Pad13)")
+			(pinfunction "PA13_SWDIO_13")
+			(pintype "no_connect")
 			(uuid "7d9f2d7d-efe7-4f76-b3bb-359a5475ac63")
 		)
 		(pad "14" thru_hole circle
@@ -21226,6 +22553,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(CN7-NRST-Pad14)")
+			(pinfunction "NRST_14")
+			(pintype "no_connect")
 			(uuid "7794c177-60a6-4731-bb37-2a2637aaadef")
 		)
 		(pad "15" thru_hole circle
@@ -21235,6 +22564,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(CN7-PA14_SWCLK-Pad15)")
+			(pinfunction "PA14_SWCLK_15")
+			(pintype "no_connect")
 			(uuid "1ef371c8-27ed-48e5-9802-2408dd849cfb")
 		)
 		(pad "16" thru_hole circle
@@ -21244,6 +22575,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "+3V3")
+			(pinfunction "3V3_16")
+			(pintype "power_out")
 			(uuid "5e8df0ee-f9b7-4914-8088-f35e11def6be")
 		)
 		(pad "17" thru_hole circle
@@ -21253,6 +22586,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(CN7-PA15-Pad17)")
+			(pinfunction "PA15_17")
+			(pintype "no_connect")
 			(uuid "f1958510-477f-4c62-9a57-8ebc53aceda7")
 		)
 		(pad "18" thru_hole circle
@@ -21262,6 +22597,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(CN7-5V-Pad18)")
+			(pinfunction "5V_18")
+			(pintype "no_connect")
 			(uuid "ea0db45e-187e-42e0-b96b-4edc3a33df5a")
 		)
 		(pad "19" thru_hole circle
@@ -21271,6 +22608,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "GND")
+			(pinfunction "GND_19")
+			(pintype "passive")
 			(uuid "9e8faa4d-ea3b-4055-8964-843f8b507302")
 		)
 		(pad "20" thru_hole circle
@@ -21280,6 +22619,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "GND")
+			(pinfunction "GND_20")
+			(pintype "passive")
 			(uuid "01c65ad5-67e7-4218-9a45-2113203f31ec")
 		)
 		(pad "21" thru_hole circle
@@ -21289,6 +22630,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/TACH_B")
+			(pinfunction "PB7_21")
+			(pintype "passive")
 			(uuid "50757eb6-a3c4-476a-9865-4919c6705959")
 		)
 		(pad "22" thru_hole circle
@@ -21298,6 +22641,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "GND")
+			(pinfunction "GND_22")
+			(pintype "passive")
 			(uuid "f8a9ffe5-e0a0-4878-9cbb-45ff77b81a7a")
 		)
 		(pad "23" thru_hole circle
@@ -21307,6 +22652,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(CN7-PC13-Pad23)")
+			(pinfunction "PC13_23")
+			(pintype "no_connect")
 			(uuid "b7ac9da2-ddc2-4238-895d-8d1a3172746c")
 		)
 		(pad "24" thru_hole circle
@@ -21316,6 +22663,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(CN7-VIN-Pad24)")
+			(pinfunction "VIN_24")
+			(pintype "no_connect")
 			(uuid "95067ddb-de14-432a-b304-e62a7eb947ba")
 		)
 		(pad "25" thru_hole circle
@@ -21325,6 +22674,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(CN7-PC14-Pad25)")
+			(pinfunction "PC14_25")
+			(pintype "no_connect")
 			(uuid "9a56033b-0449-4917-9c34-0c679f0882fa")
 		)
 		(pad "26" thru_hole circle
@@ -21334,6 +22685,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(CN7-NC-Pad26)")
+			(pinfunction "NC_26")
+			(pintype "no_connect")
 			(uuid "3e541855-27f9-46bc-aa91-be16b6064b30")
 		)
 		(pad "27" thru_hole circle
@@ -21343,6 +22696,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(CN7-PC15-Pad27)")
+			(pinfunction "PC15_27")
+			(pintype "no_connect")
 			(uuid "2aad4579-b85c-4838-9eff-f162af1a61ce")
 		)
 		(pad "28" thru_hole circle
@@ -21352,6 +22707,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/ISENSE")
+			(pinfunction "PA0_28")
+			(pintype "passive")
 			(uuid "3f6c0281-9bbd-48d3-8c65-1785b4eb656f")
 		)
 		(pad "29" thru_hole circle
@@ -21361,6 +22718,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(CN7-PF0-Pad29)")
+			(pinfunction "PF0_29")
+			(pintype "no_connect")
 			(uuid "a2d78c12-b852-4b2f-be68-a1865e7b7309")
 		)
 		(pad "30" thru_hole circle
@@ -21370,6 +22729,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/PEDAL")
+			(pinfunction "PA1_30")
+			(pintype "passive")
 			(uuid "122c91f3-7c61-4a65-958c-f9d9631ab124")
 		)
 		(pad "31" thru_hole circle
@@ -21379,6 +22740,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(CN7-PF1-Pad31)")
+			(pinfunction "PF1_31")
+			(pintype "no_connect")
 			(uuid "586d4b21-6014-4f52-84e2-6111e0831e83")
 		)
 		(pad "32" thru_hole circle
@@ -21388,6 +22751,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(CN7-PA4-Pad32)")
+			(pinfunction "PA4_32")
+			(pintype "no_connect")
 			(uuid "2097d9d8-80ae-4b4e-8652-1b684be4fb5c")
 		)
 		(pad "33" thru_hole circle
@@ -21397,6 +22762,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(CN7-VBAT-Pad33)")
+			(pinfunction "VBAT_33")
+			(pintype "no_connect")
 			(uuid "eea72282-b6bb-4b09-8559-e5a3117c8cc0")
 		)
 		(pad "34" thru_hole circle
@@ -21406,6 +22773,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(CN7-PB0-Pad34)")
+			(pinfunction "PB0_34")
+			(pintype "no_connect")
 			(uuid "7034d2cc-9bc1-4cc4-92a5-e190ba740d03")
 		)
 		(pad "35" thru_hole circle
@@ -21415,6 +22784,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/VSW_SENSE")
+			(pinfunction "PC2_35")
+			(pintype "passive")
 			(uuid "b97687ee-6213-4455-abbb-55dc4924ba9a")
 		)
 		(pad "36" thru_hole circle
@@ -21424,6 +22795,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(CN7-PC1_PB9-Pad36)")
+			(pinfunction "PC1_PB9_36")
+			(pintype "no_connect")
 			(uuid "b4713381-4f7a-419c-a8d2-d6a2aa3a3a64")
 		)
 		(pad "37" thru_hole circle
@@ -21433,6 +22806,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(CN7-PC3-Pad37)")
+			(pinfunction "PC3_37")
+			(pintype "no_connect")
 			(uuid "81b34f4d-a9dd-42aa-b430-ea41b401f03f")
 		)
 		(pad "38" thru_hole circle
@@ -21442,6 +22817,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(CN7-PC0_PA15-Pad38)")
+			(pinfunction "PC0_PA15_38")
+			(pintype "no_connect")
 			(uuid "44366f67-501b-49f6-b249-30fb4d773216")
 		)
 		(embedded_fonts no)
@@ -21522,6 +22899,18 @@
 					(thickness 0.15)
 				)
 				(justify mirror)
+			)
+		)
+		(path "/59eb990a-d938-472c-9e31-d53b8bea1814")
+		(sheetname "/")
+		(sheetfile "sewing-rev0.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "3" "5" "7" "9" "11" "13" "15" "17" "19" "21" "23" "25" "27"
+					"29" "31" "33" "35" "37" "2" "4" "6" "8" "10" "12" "14" "16" "18" "20"
+					"22" "24" "26" "28" "30" "32" "34" "36" "38"
+				)
 			)
 		)
 		(attr through_hole)
@@ -21715,6 +23104,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/MODE_DOWN")
+			(pinfunction "PC9_1")
+			(pintype "passive")
 			(uuid "d06506e9-3dc6-4b5a-ba16-32fe4dd76f9c")
 		)
 		(pad "2" thru_hole circle
@@ -21724,6 +23115,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/MODE_UP")
+			(pinfunction "PC8_2")
+			(pintype "passive")
 			(uuid "a85e1b9c-fce1-45c3-b753-3862b315c596")
 		)
 		(pad "3" thru_hole circle
@@ -21733,6 +23126,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(CN10-PB8-Pad3)")
+			(pinfunction "PB8_3")
+			(pintype "no_connect")
 			(uuid "be640c83-3918-42fb-9fdb-38ab7d5ea06f")
 		)
 		(pad "4" thru_hole circle
@@ -21742,6 +23137,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/SET")
+			(pinfunction "PC6_4")
+			(pintype "passive")
 			(uuid "60b14d37-9492-42a7-8ece-e0cff874af98")
 		)
 		(pad "5" thru_hole circle
@@ -21751,6 +23148,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(CN10-PB9-Pad5)")
+			(pinfunction "PB9_5")
+			(pintype "no_connect")
 			(uuid "af986689-0e31-4da6-a5d8-f644189294cf")
 		)
 		(pad "6" thru_hole circle
@@ -21760,6 +23159,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(CN10-PC5-Pad6)")
+			(pinfunction "PC5_6")
+			(pintype "no_connect")
 			(uuid "6122d785-9abb-490a-8ee1-73b9dc774ea9")
 		)
 		(pad "7" thru_hole circle
@@ -21769,6 +23170,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(CN10-VREFP-Pad7)")
+			(pinfunction "VREFP_7")
+			(pintype "no_connect")
 			(uuid "a47373ba-e3e7-468a-8a1e-a2a0a651d4ba")
 		)
 		(pad "8" thru_hole circle
@@ -21778,6 +23181,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(CN10-5V_USB_CHGR-Pad8)")
+			(pinfunction "5V_USB_CHGR_8")
+			(pintype "no_connect")
 			(uuid "014e8e92-9c1b-4247-8b0a-e5ea32186c51")
 		)
 		(pad "9" thru_hole circle
@@ -21787,6 +23192,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "GND")
+			(pinfunction "GND_9")
+			(pintype "passive")
 			(uuid "4a00d14f-4aa0-46c0-9658-0d4d54315fc2")
 		)
 		(pad "10" thru_hole circle
@@ -21796,6 +23203,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(CN10-NC-Pad10)")
+			(pinfunction "NC_10")
+			(pintype "no_connect")
 			(uuid "3aefeb07-1fd2-44b9-a7bb-c23889e421f9")
 		)
 		(pad "11" thru_hole circle
@@ -21805,6 +23214,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(CN10-PA5-Pad11)")
+			(pinfunction "PA5_11")
+			(pintype "no_connect")
 			(uuid "c8056b78-7347-4f89-a5b2-68ba05d5e79e")
 		)
 		(pad "12" thru_hole circle
@@ -21814,6 +23225,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/STATUS_LED")
+			(pinfunction "PA12_12")
+			(pintype "passive")
 			(uuid "a25b28d4-b0f8-425e-8f12-d6540f86c772")
 		)
 		(pad "13" thru_hole circle
@@ -21823,6 +23236,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(CN10-PA6-Pad13)")
+			(pinfunction "PA6_13")
+			(pintype "no_connect")
 			(uuid "5638d4b5-ed39-4e87-9d3c-0bcbbf7cd78a")
 		)
 		(pad "14" thru_hole circle
@@ -21832,6 +23247,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(CN10-PA11-Pad14)")
+			(pinfunction "PA11_14")
+			(pintype "no_connect")
 			(uuid "ecd3b28e-9f18-43c2-891d-15fd7fbeb119")
 		)
 		(pad "15" thru_hole circle
@@ -21841,6 +23258,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(CN10-PA7-Pad15)")
+			(pinfunction "PA7_15")
+			(pintype "no_connect")
 			(uuid "31a07dd5-4be4-4877-b9d1-13bb670a23c8")
 		)
 		(pad "16" thru_hole circle
@@ -21850,6 +23269,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(CN10-PB12-Pad16)")
+			(pinfunction "PB12_16")
+			(pintype "no_connect")
 			(uuid "9623a5bc-24e7-40cc-9050-ce94e7815f5a")
 		)
 		(pad "17" thru_hole circle
@@ -21859,6 +23280,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/TACH_A")
+			(pinfunction "PB6_17")
+			(pintype "passive")
 			(uuid "2d09deb6-4679-4ec9-b663-01c7a91e97e5")
 		)
 		(pad "18" thru_hole circle
@@ -21868,6 +23291,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(CN10-PB11-Pad18)")
+			(pinfunction "PB11_18")
+			(pintype "no_connect")
 			(uuid "67f73eef-f45b-42e7-9cdd-aca532c57c25")
 		)
 		(pad "19" thru_hole circle
@@ -21877,6 +23302,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/FAULT_LED")
+			(pinfunction "PC7_19")
+			(pintype "passive")
 			(uuid "e492b0cb-33ad-42d6-a13a-3ff8ca3535c6")
 		)
 		(pad "20" thru_hole circle
@@ -21886,6 +23313,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "GND")
+			(pinfunction "GND_20")
+			(pintype "passive")
 			(uuid "0a2170f2-4de8-4599-a721-0fc139494c1a")
 		)
 		(pad "21" thru_hole circle
@@ -21895,6 +23324,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(CN10-PA9-Pad21)")
+			(pinfunction "PA9_21")
+			(pintype "no_connect")
 			(uuid "627bf93b-9cd6-4f9a-81c6-8a7ab5606418")
 		)
 		(pad "22" thru_hole circle
@@ -21904,6 +23335,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(CN10-PB2-Pad22)")
+			(pinfunction "PB2_22")
+			(pintype "no_connect")
 			(uuid "0518cc5f-c192-4774-8e9b-9e8ace063601")
 		)
 		(pad "23" thru_hole circle
@@ -21913,6 +23346,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/PWM")
+			(pinfunction "PA8_23")
+			(pintype "passive")
 			(uuid "4ed7f2fa-5a25-4f28-bca0-0b0a89f271a2")
 		)
 		(pad "24" thru_hole circle
@@ -21922,6 +23357,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(CN10-PB1-Pad24)")
+			(pinfunction "PB1_24")
+			(pintype "no_connect")
 			(uuid "588959c7-3c63-4cfe-8e12-f6f62fb27f9d")
 		)
 		(pad "25" thru_hole circle
@@ -21931,6 +23368,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "/INDEX")
+			(pinfunction "PB10_25")
+			(pintype "passive")
 			(uuid "d1facdde-f687-4a5b-8b5f-54e0dd35ed91")
 		)
 		(pad "26" thru_hole circle
@@ -21940,6 +23379,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(CN10-PB15-Pad26)")
+			(pinfunction "PB15_26")
+			(pintype "no_connect")
 			(uuid "d34ad724-cbe6-4324-b282-a57f6f5dd76a")
 		)
 		(pad "27" thru_hole circle
@@ -21949,6 +23390,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(CN10-PB4-Pad27)")
+			(pinfunction "PB4_27")
+			(pintype "no_connect")
 			(uuid "2b00599a-3a4b-4edf-b333-3f9e64d7ff1d")
 		)
 		(pad "28" thru_hole circle
@@ -21958,6 +23401,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(CN10-PB14-Pad28)")
+			(pinfunction "PB14_28")
+			(pintype "no_connect")
 			(uuid "78255bba-3cc9-4d30-b8e9-f4e43cd79f46")
 		)
 		(pad "29" thru_hole circle
@@ -21967,6 +23412,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(CN10-PB5-Pad29)")
+			(pinfunction "PB5_29")
+			(pintype "no_connect")
 			(uuid "91feb720-9aa8-4096-b9df-44574da23b78")
 		)
 		(pad "30" thru_hole circle
@@ -21976,6 +23423,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(CN10-PB13-Pad30)")
+			(pinfunction "PB13_30")
+			(pintype "no_connect")
 			(uuid "3f6e8ff6-3be5-40d5-84d6-eaacaafc407a")
 		)
 		(pad "31" thru_hole circle
@@ -21985,6 +23434,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(CN10-PB3-Pad31)")
+			(pinfunction "PB3_31")
+			(pintype "no_connect")
 			(uuid "96bf540d-61be-4644-9052-c6810b68678a")
 		)
 		(pad "32" thru_hole circle
@@ -21994,6 +23445,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(CN10-AGND-Pad32)")
+			(pinfunction "AGND_32")
+			(pintype "no_connect")
 			(uuid "e6846d22-d706-4409-943f-19471b64ed1d")
 		)
 		(pad "33" thru_hole circle
@@ -22003,6 +23456,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(CN10-PA10-Pad33)")
+			(pinfunction "PA10_33")
+			(pintype "no_connect")
 			(uuid "5354fcdc-ad49-4a15-abf4-f93437c5768d")
 		)
 		(pad "34" thru_hole circle
@@ -22012,6 +23467,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(CN10-PC4-Pad34)")
+			(pinfunction "PC4_34")
+			(pintype "no_connect")
 			(uuid "94eea931-5111-424a-b77c-f505a3ee8a21")
 		)
 		(pad "35" thru_hole circle
@@ -22021,6 +23478,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(CN10-PA2_VCP_TX-Pad35)")
+			(pinfunction "PA2_VCP_TX_35")
+			(pintype "no_connect")
 			(uuid "87116a4a-2471-4c67-bb2d-a96835e32f80")
 		)
 		(pad "36" thru_hole circle
@@ -22030,6 +23489,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(CN10-NC-Pad36)")
+			(pinfunction "NC_36")
+			(pintype "no_connect")
 			(uuid "c1e9289d-3545-4915-9253-23885293149f")
 		)
 		(pad "37" thru_hole circle
@@ -22039,6 +23500,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(CN10-PA3_VCP_RX-Pad37)")
+			(pinfunction "PA3_VCP_RX_37")
+			(pintype "no_connect")
 			(uuid "4636390c-e9ef-496a-8fca-ce499735aff5")
 		)
 		(pad "38" thru_hole circle
@@ -22048,6 +23511,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "unconnected-(CN10-NC-Pad38)")
+			(pinfunction "NC_38")
+			(pintype "no_connect")
 			(uuid "e6ff14aa-752b-4071-aee0-cfb3ef02baff")
 		)
 		(embedded_fonts no)
@@ -22342,14 +23807,6 @@
 		(uuid "18d0ccd3-906a-41bd-a82c-3551dc67a828")
 	)
 	(segment
-		(start 129.241 88.641238)
-		(end 130.099762 89.5)
-		(width 0.5)
-		(layer "F.Cu")
-		(net "HOT_GND")
-		(uuid "20f7be5c-1b34-43ee-9a57-df12bdc60737")
-	)
-	(segment
 		(start 133.5 101.5)
 		(end 131.190685 101.5)
 		(width 0.5)
@@ -22430,14 +23887,6 @@
 		(uuid "843010d0-1f57-46c9-a289-2df9c60e6b04")
 	)
 	(segment
-		(start 130.099762 89.5)
-		(end 131 89.5)
-		(width 0.5)
-		(layer "F.Cu")
-		(net "HOT_GND")
-		(uuid "86ccc9ca-6a75-480b-833e-4284a99d6670")
-	)
-	(segment
 		(start 132.296741 89.45)
 		(end 131.6 89.45)
 		(width 0.2)
@@ -22460,6 +23909,14 @@
 		(layer "F.Cu")
 		(net "HOT_GND")
 		(uuid "aeb68515-7bc2-43a2-affb-ff63fd0a4522")
+	)
+	(segment
+		(start 130.099762 89.5)
+		(end 131 89.5)
+		(width 0.5)
+		(layer "F.Cu")
+		(net "HOT_GND")
+		(uuid "b2f7876a-f89c-4287-9f55-c62c9d789e5e")
 	)
 	(segment
 		(start 127.05 135.5)
@@ -22502,12 +23959,28 @@
 		(uuid "da8b3572-25c4-4027-842e-664ad807b494")
 	)
 	(segment
+		(start 130.087109 89.487347)
+		(end 130.099762 89.5)
+		(width 0.5)
+		(layer "F.Cu")
+		(net "HOT_GND")
+		(uuid "e25dd5ad-4c77-4a27-ad04-4174febe79e7")
+	)
+	(segment
 		(start 131.55 89.5)
 		(end 131 89.5)
 		(width 0.2)
 		(layer "F.Cu")
 		(net "HOT_GND")
 		(uuid "f7f5b1c7-7f5f-4706-a1ed-99182593f180")
+	)
+	(segment
+		(start 128.012653 89.487347)
+		(end 130.087109 89.487347)
+		(width 0.5)
+		(layer "F.Cu")
+		(net "HOT_GND")
+		(uuid "fa14e15a-50ef-4235-aaa7-d50619172f0c")
 	)
 	(via
 		(at 85 139.5)
@@ -22694,7 +24167,7 @@
 		(uuid "9e884d05-7f19-416d-9839-beb9007c7d05")
 	)
 	(via
-		(at 129.241 88.641238)
+		(at 128.012653 89.487347)
 		(size 0.8)
 		(drill 0.4)
 		(layers "F.Cu" "B.Cu")
@@ -23012,6 +24485,14 @@
 		(layer "F.Cu")
 		(net "GND")
 		(uuid "331fcc0b-ee83-41e9-9e94-2090efd9d36c")
+	)
+	(segment
+		(start 148.5 91.5)
+		(end 148.5 92.5)
+		(width 0.5)
+		(layer "F.Cu")
+		(net "GND")
+		(uuid "3404b27e-9646-4ac9-af5d-561e2bb78113")
 	)
 	(segment
 		(start 142.3194 111.515)
@@ -23639,6 +25120,14 @@
 		(uuid "4176878c-8377-4f7a-bd83-12c84e989ddd")
 	)
 	(via
+		(at 148.5 92.5)
+		(size 0.6)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(net "GND")
+		(uuid "4a6afed6-8296-42f8-8c40-40a88ce31b54")
+	)
+	(via
 		(at 148.7183 103)
 		(size 0.6)
 		(drill 0.3)
@@ -23879,14 +25368,6 @@
 		(uuid "30672ce1-74a6-4fcf-b96c-3d745a0b01f5")
 	)
 	(segment
-		(start 144.1104 88.6604)
-		(end 145 89.55)
-		(width 0.5)
-		(layer "F.Cu")
-		(net "+3V3")
-		(uuid "34db374b-126d-4afa-9836-70c93f95a411")
-	)
-	(segment
 		(start 174.1524 82.1576)
 		(end 174.1524 65.1787)
 		(width 0.5)
@@ -23927,12 +25408,20 @@
 		(uuid "495d0c41-2995-4b5b-98b3-5303f09bf8d7")
 	)
 	(segment
-		(start 144.1104 87.1104)
-		(end 144.1104 88.6604)
+		(start 144.3604 86.8604)
+		(end 143.3604 87.8604)
 		(width 0.5)
 		(layer "F.Cu")
 		(net "+3V3")
-		(uuid "52ffabc5-bddf-41f5-a78e-dd347f0c352b")
+		(uuid "4d7881a3-6d39-4425-b281-e9870bbe75bf")
+	)
+	(segment
+		(start 145.0604 86.1604)
+		(end 145.3604 85.8604)
+		(width 0.2)
+		(layer "F.Cu")
+		(net "+3V3")
+		(uuid "5654602e-e5ce-4b7d-bce0-fe0b083844d1")
 	)
 	(segment
 		(start 192.685 142.2275)
@@ -23944,7 +25433,7 @@
 	)
 	(segment
 		(start 157.551 73.6698)
-		(end 144.3604 86.8604)
+		(end 145.3604 85.8604)
 		(width 0.5)
 		(layer "F.Cu")
 		(net "+3V3")
@@ -23983,12 +25472,28 @@
 		(uuid "6c076c75-18c0-4a0e-9e5a-858b26110926")
 	)
 	(segment
+		(start 143.3604 87.9104)
+		(end 145 89.55)
+		(width 0.5)
+		(layer "F.Cu")
+		(net "+3V3")
+		(uuid "6df219c9-3288-466e-9451-1d349fc87d1e")
+	)
+	(segment
 		(start 189.0199 146.9551)
 		(end 190.5 145.475)
 		(width 0.5)
 		(layer "F.Cu")
 		(net "+3V3")
 		(uuid "7323c6a4-f91b-457a-a672-94c77388cde0")
+	)
+	(segment
+		(start 143.3604 87.8604)
+		(end 143.3604 87.9104)
+		(width 0.5)
+		(layer "F.Cu")
+		(net "+3V3")
+		(uuid "80f135e9-e998-4c87-8406-a89142dc8474")
 	)
 	(segment
 		(start 141.6937 92.635)
@@ -24047,14 +25552,6 @@
 		(uuid "a9de9a3e-bb96-44fe-8923-ad597e79e06c")
 	)
 	(segment
-		(start 144.3604 86.8604)
-		(end 144.1104 87.1104)
-		(width 0.5)
-		(layer "F.Cu")
-		(net "+3V3")
-		(uuid "b3cad32b-6fd1-4633-9ac6-52ec9c7cce06")
-	)
-	(segment
 		(start 172.79 83.52)
 		(end 174.1524 82.1576)
 		(width 0.5)
@@ -24095,6 +25592,14 @@
 		(uuid "c9c5c287-b608-4d9b-881f-071da84e6820")
 	)
 	(segment
+		(start 148.5 89.6)
+		(end 145.0604 86.1604)
+		(width 0.5)
+		(layer "F.Cu")
+		(net "+3V3")
+		(uuid "ccde7863-f104-4e36-b07e-95f5d342e79c")
+	)
+	(segment
 		(start 157.551 73.6698)
 		(end 157.6802 73.6698)
 		(width 0.5)
@@ -24125,6 +25630,14 @@
 		(layer "F.Cu")
 		(net "+3V3")
 		(uuid "d716d9ac-2d03-4443-b493-7ad0ad8db5db")
+	)
+	(segment
+		(start 145.3604 85.8604)
+		(end 144.3604 86.8604)
+		(width 0.5)
+		(layer "F.Cu")
+		(net "+3V3")
+		(uuid "ec11f703-18d6-474a-96ff-e098fac91a7f")
 	)
 	(segment
 		(start 155.2748 145.9502)
@@ -26831,36 +28344,52 @@
 		(uuid "9910fa9e-ca3a-4711-af88-adef556cbc57")
 	)
 	(segment
-		(start 135.525 91.365)
-		(end 132.1509 91.365)
-		(width 0.25)
-		(layer "F.Cu")
-		(net "Net-(U4-INP)")
-		(uuid "361effee-3e2d-4848-889f-59b1ea67cba5")
-	)
-	(segment
-		(start 130.327499 91.365)
-		(end 126 87.0375)
-		(width 0.25)
-		(layer "F.Cu")
-		(net "Net-(U4-INP)")
-		(uuid "4482046c-c9f2-475a-bf62-2f92b5101d4a")
-	)
-	(segment
-		(start 132.1509 91.365)
-		(end 130.327499 91.365)
-		(width 0.25)
-		(layer "F.Cu")
-		(net "Net-(U4-INP)")
-		(uuid "7722cca6-943e-4a7d-aafe-baa9554ee9b5")
-	)
-	(segment
 		(start 126 87.0375)
 		(end 126 82.9125)
 		(width 0.25)
 		(layer "F.Cu")
 		(net "Net-(U4-INP)")
 		(uuid "87f26cee-5463-4bc9-906f-cddb1c2fd9b2")
+	)
+	(segment
+		(start 127.2 89.4049)
+		(end 126 88.2049)
+		(width 0.25)
+		(layer "F.Cu")
+		(net "Net-(U4-INP)")
+		(uuid "8a24e333-513d-4816-aa34-fd3d4c05fed4")
+	)
+	(segment
+		(start 128.865 91.365)
+		(end 127.2 89.7)
+		(width 0.25)
+		(layer "F.Cu")
+		(net "Net-(U4-INP)")
+		(uuid "96ac2d0b-e31e-4a31-b7e1-03be3641593f")
+	)
+	(segment
+		(start 127.2 89.7)
+		(end 127.2 89.4049)
+		(width 0.25)
+		(layer "F.Cu")
+		(net "Net-(U4-INP)")
+		(uuid "b3b94086-76b0-4141-8c66-2ce2283cf3f2")
+	)
+	(segment
+		(start 135.525 91.365)
+		(end 128.865 91.365)
+		(width 0.25)
+		(layer "F.Cu")
+		(net "Net-(U4-INP)")
+		(uuid "ddb51229-0b9d-44ea-abd6-fc3ace8b4181")
+	)
+	(segment
+		(start 126 88.2049)
+		(end 126 87.0375)
+		(width 0.25)
+		(layer "F.Cu")
+		(net "Net-(U4-INP)")
+		(uuid "f8f4991b-e05d-4154-9870-c70d14c3b905")
 	)
 	(segment
 		(start 231.21 96.22)

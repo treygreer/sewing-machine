@@ -8,8 +8,12 @@
    class in sewing-rev0.kicad_pro, but KiCad rewrote that file on save and dropped it, twice, on 2026-12-27. KiCad only
    reads the .kicad_dru file. tools/set_netclasses.py writes it.)
 
+3. BOM: hw/rev0/BOM.csv (from tools/mk_bom.py) must list the same reference designators as the schematic, with
+   matching quantities and, for resistors and capacitors, matching values.
+
 Usage: "<KiCad>/bin/python.exe" -I tools/check_sources.py [--update]
 """
+import csv
 import json
 import os
 import re
@@ -68,6 +72,39 @@ def check_project():
     return []
 
 
+def check_bom(parts):
+    """The BOM (hw/rev0/BOM.csv, written by tools/mk_bom.py) must agree with the schematic.
+    - every reference designator in the schematic is in the BOM, and every designator in the BOM is in the schematic
+      (entries such as "(board)", "(panel)" or "D2 (FAULT)" are off-board items and are skipped);
+    - each row's Qty equals the number of references in the row;
+    - for resistors and capacitors the schematic value (first word) is one of the row's values."""
+    path = os.path.join(HW, "BOM.csv")
+    if not os.path.exists(path):
+        return ["BOM.csv is missing: run tools/mk_bom.py"]
+    problems = []
+    seen = {}
+    for row in csv.DictReader(open(path, encoding="utf-8", newline="")):
+        refs = [r.strip() for r in row["Ref"].split(",")]
+        board = [r for r in refs if re.fullmatch(r"[A-Z]{1,3}\d+", r)]
+        if board and len(board) != int(row["Qty"]):
+            problems.append("BOM row %s: Qty %s but %d references" % (row["Ref"], row["Qty"], len(board)))
+        words = set(re.split(r"[\s,]+", row["Value"].strip()))
+        for r in board:
+            if r in seen:
+                problems.append("BOM lists %s twice" % r)
+            seen[r] = row["Value"]
+            sch = parts.get(r)
+            if sch is not None and re.fullmatch(r"[RC]\d+", r):   # not RV (MOV) or RT (NTC): their BOM text is a description
+                first = sch[0].split()[0] if sch[0].split() else ""
+                if first not in words:
+                    problems.append("BOM value of %s is '%s' but the schematic has '%s'" % (r, row["Value"], sch[0]))
+    for r in sorted(set(seen) - set(parts)):
+        problems.append("BOM has %s but the schematic does not" % r)
+    for r in sorted(set(parts) - set(seen)):
+        problems.append("schematic has %s but the BOM does not" % r)
+    return problems
+
+
 def main():
     cur = export()
     if "--update" in sys.argv:
@@ -76,7 +113,7 @@ def main():
         return
     if not os.path.exists(REF):
         raise SystemExit("no reference netlist: run with --update once")
-    problems = compare(json.load(open(REF, encoding="utf-8")), cur) + check_project()
+    problems = compare(json.load(open(REF, encoding="utf-8")), cur) + check_bom(cur["parts"]) + check_project()
     if problems:
         print("check_sources FAILED:")
         for p in problems:
