@@ -6426,7 +6426,7 @@
 		)
 		(uuid "69b74e2a-8799-417e-a8bf-00e5bce521d0")
 	)
-	(text "U5: HOT_GND side, powers U4 high side from +15V_ISO."
+	(text "U5: HOT_GND side, powers U4 high side from HOT_15V."
 		(exclude_from_sim no)
 		(at 18 394 0)
 		(effects
@@ -12257,7 +12257,7 @@
 				)
 			)
 		)
-		(property "Value" "+15V_ISO"
+		(property "Value" "HOT_15V"
 			(at 233.68 160.33 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12565,7 +12565,7 @@
 				)
 			)
 		)
-		(property "Value" "+15V_ISO"
+		(property "Value" "HOT_15V"
 			(at 22.86 373.69 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14598,7 +14598,7 @@
 				)
 			)
 		)
-		(property "Value" "VEE_ISO"
+		(property "Value" "HOT_-5V"
 			(at 237.49 192.73 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16653,7 +16653,7 @@
 				)
 			)
 		)
-		(property "Value" "+15V_ISO"
+		(property "Value" "HOT_15V"
 			(at 218.44 162.87 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20515,7 +20515,7 @@
 				)
 			)
 		)
-		(property "Value" "+15V_ISO"
+		(property "Value" "HOT_15V"
 			(at 22.86 367.34 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22046,7 +22046,7 @@
 				)
 			)
 		)
-		(property "Value" "VEE_ISO"
+		(property "Value" "HOT_-5V"
 			(at 123.19 209.24 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22196,7 +22196,7 @@
 				)
 			)
 		)
-		(property "Value" "+15V_ISO"
+		(property "Value" "HOT_15V"
 			(at 94.234 161.798 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22346,7 +22346,7 @@
 				)
 			)
 		)
-		(property "Value" "VEE_ISO"
+		(property "Value" "HOT_-5V"
 			(at 220.98 195.27 0)
 			(show_name no)
 			(do_not_autoplace no)

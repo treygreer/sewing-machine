@@ -104,7 +104,7 @@ PLACE.update(CONNECTORS_COLD)
 # Nucleo sockets: fixed by the Nucleo, rotation 180 as in the template
 NUCLEO = {"CN7": (CN7_X, MORPHO_Y0), "CN10": (CN10_X, MORPHO_Y0)}
 DNP = {"CS1", "RS1", "C27"}
-HOT_NETS = {"VBUS", "HOT_GND", "/VSW", "/N", "/L_F", "HOT_3V3", "+15V_ISO", "VEE_ISO"}
+HOT_NETS = {"VBUS", "HOT_GND", "/VSW", "/N", "/L_F", "HOT_3V3", "HOT_15V", "HOT_-5V"}
 
 
 def net_export():

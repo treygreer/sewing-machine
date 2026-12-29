@@ -35,9 +35,9 @@ POWER = {
     "+3V3": ("power:+3V3", "up"),
     "VBUS": ("power:VBUS", "up"),
     "+5V": ("power:+5V", "up"),
-    "+15V_ISO": ("power:+15V", "up"),
+    "HOT_15V": ("power:+15V", "up"),
     "HOT_3V3": ("power:+3V3", "up"),
-    "VEE_ISO": ("power:-5V", "down"),
+    "HOT_-5V": ("power:-5V", "down"),
 }
 
 
@@ -579,8 +579,8 @@ def section_b(sh):
     sh.sigpath([sh.P("R6", 1), (sh.P("R6", 1)[0] - 5.08, inp[1])], "PWM")
     # output side
     vcc2, outh, outl, vee2 = (sh.P("U1", i) for i in (5, 6, 7, 8))
-    sh.pwr([vcc2, (vcc2[0] + 5.08, vcc2[1]), (vcc2[0] + 5.08, vcc2[1] - 7.62)], "+15V_ISO")
-    sh.pwr([vee2, (vee2[0] + 5.08, vee2[1]), (vee2[0] + 5.08, vee2[1] + 7.62)], "VEE_ISO")   # -5 V off-bias rail from PS2
+    sh.pwr([vcc2, (vcc2[0] + 5.08, vcc2[1]), (vcc2[0] + 5.08, vcc2[1] - 7.62)], "HOT_15V")
+    sh.pwr([vee2, (vee2[0] + 5.08, vee2[1]), (vee2[0] + 5.08, vee2[1] + 7.62)], "HOT_-5V")   # -5 V off-bias rail from PS2
     gx = outh[0] + 30.48
     y2 = outh[1] - 7.62
     y3 = outl[1] + 7.62
@@ -598,10 +598,10 @@ def section_b(sh):
     sh.W((gx, y2), (gx, g[1]), g)
     sh.note("R2, R3, R4: starting values only. Tune with a scope at bring-up.", 20, 211)
     sh.J(gx, y2)
-    decoupling(sh, "C5", "1u", gx + 16.51, y3 + 3.81, "+15V_ISO", "HOT_GND")
-    decoupling(sh, "C6", "100n", gx + 31.75, y3 + 3.81, "+15V_ISO", "HOT_GND")
-    decoupling(sh, "C28", "1u", gx + 47.0, y3 + 3.81, "HOT_GND", "VEE_ISO")
-    decoupling(sh, "C29", "100n", gx + 62.2, y3 + 3.81, "HOT_GND", "VEE_ISO")
+    decoupling(sh, "C5", "1u", gx + 16.51, y3 + 3.81, "HOT_15V", "HOT_GND")
+    decoupling(sh, "C6", "100n", gx + 31.75, y3 + 3.81, "HOT_15V", "HOT_GND")
+    decoupling(sh, "C28", "1u", gx + 47.0, y3 + 3.81, "HOT_GND", "HOT_-5V")
+    decoupling(sh, "C29", "100n", gx + 62.2, y3 + 3.81, "HOT_GND", "HOT_-5V")
     # isolated 5 V to 15 V supply for the gate driver
     sh.place(LIB + ":MGJ2D051505SC", "PS2", "MGJ2D051505SC", "Converter_DCDC:Converter_DCDC_Murata_MGJ2DxxxxxxSC_THT", 198.12, 175.26,
              extra={"Note": "Reinforced rating: 150 Vrms working voltage, confirmed on the Murata MGJ2 datasheet 2026-12-27 (barrier sees about 120 Vrms, 132 V high line)"})
@@ -620,18 +620,18 @@ def section_b(sh):
     sh.sigpath([t16, (t16[0], t16[1] - G)], "PS2_VIN")
     sh.pwr([b16, (b16[0], b16[1] + G)], "GND")
     po, p0, pn = sh.P("PS2", 7), sh.P("PS2", 6), sh.P("PS2", 5)
-    sh.pwr([po, (po[0] + 7.62, po[1]), (po[0] + 7.62, po[1] - 5.08)], "+15V_ISO")
+    sh.pwr([po, (po[0] + 7.62, po[1]), (po[0] + 7.62, po[1] - 5.08)], "HOT_15V")
     sh.pwr([p0, (p0[0] + 5.08, p0[1]), (p0[0] + 5.08, p0[1] + 5.08)], "HOT_GND")
-    sh.pwr([pn, (pn[0] + 10.16, pn[1]), (pn[0] + 10.16, pn[1] + 5.08)], "VEE_ISO")
+    sh.pwr([pn, (pn[0] + 10.16, pn[1]), (pn[0] + 10.16, pn[1] + 5.08)], "HOT_-5V")
     # unregulated brick: keep it at 10% load or more (spec needs 10-100%) so the output stays near 15 V
     sh.place(R, "R18", "2k2 min load", "Resistor_SMD:R_1206_3216Metric", 233.68, 177.8)
     t, b = sh.P("R18", 1), sh.P("R18", 2)
-    sh.pwr([t, (t[0], t[1] - 5.08)], "+15V_ISO")
+    sh.pwr([t, (t[0], t[1] - 5.08)], "HOT_15V")
     sh.pwr([b, (b[0], b[1] + 5.08)], "HOT_GND")
     sh.place(R, "R26", "1k2 min load (-5 V)", "Resistor_SMD:R_1206_3216Metric", 243.84, 177.8)
     t, b = sh.P("R26", 1), sh.P("R26", 2)
     sh.pwr([t, (t[0], t[1] - 5.08)], "HOT_GND")
-    sh.pwr([b, (b[0], b[1] + 5.08)], "VEE_ISO")
+    sh.pwr([b, (b[0], b[1] + 5.08)], "HOT_-5V")
 
 
 def section_c(sh):
@@ -826,10 +826,10 @@ def section_g(sh):
     # high-side supply of the amplifier: 15 V -> 3.3 V on the HOT_GND side
     sh.place(LIB + ":L78L33", "U5", "L78L33ACUTR", "Package_TO_SOT_SMD:SOT-89-3", 38.1, 380.0)
     li, lo, lg = sh.P("U5", 3), sh.P("U5", 1), sh.P("U5", 2)
-    sh.pwr([li, (li[0] - 5.08, li[1]), (li[0] - 5.08, li[1] - 5.08)], "+15V_ISO")
+    sh.pwr([li, (li[0] - 5.08, li[1]), (li[0] - 5.08, li[1] - 5.08)], "HOT_15V")
     sh.pwr([lo, (lo[0] + 5.08, lo[1]), (lo[0] + 5.08, lo[1] - 5.08)], "HOT_3V3")
     sh.pwr([lg, (lg[0], lg[1] + 5.08)], "HOT_GND")
-    decoupling(sh, "C23", "330n", 17.78 + 5.08, 385.0, "+15V_ISO", "HOT_GND")
+    decoupling(sh, "C23", "330n", 17.78 + 5.08, 385.0, "HOT_15V", "HOT_GND")
     decoupling(sh, "C24", "100n", 66.04, 385.0, "HOT_3V3", "HOT_GND")
     # amplifier pins
     sh.pwr([pin_vdd1, (pin_vdd1[0] - 5.08, pin_vdd1[1]), (pin_vdd1[0] - 5.08, pin_vdd1[1] - 5.08)], "HOT_3V3")
@@ -860,7 +860,7 @@ def section_g(sh):
     b = sh.P("C26", 2)
     sh.pwr([b, (b[0], b[1] + 3.81)], "GND")
     sh.sigpath([(x2, r_[1]), (x2 + 6.35, r_[1])], "VSW_SENSE")
-    sh.note("U5: HOT_GND side, powers U4 high side from +15V_ISO.", 18, 394)
+    sh.note("U5: HOT_GND side, powers U4 high side from HOT_15V.", 18, 394)
 
 
 def build(sh):

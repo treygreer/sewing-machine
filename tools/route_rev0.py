@@ -22,7 +22,7 @@ PCB = os.path.join(ROOT, "hw", "rev0", "sewing-rev0.kicad_pcb")
 # name -> (track width um, clearance um)
 POWER = {"VBUS", "/VSW", "Net-(J2-Pin_2)"}
 MAINS = {"/L_F", "/N", "Net-(BR1-Pad3)"}      # AC side of the bridge: routed at its final 1.5 mm width so the gaps are laid out for it
-AUX = {"+15V_ISO", "+3V3", "+5V", "GND", "HOT_3V3", "HOT_GND"}
+AUX = {"HOT_15V", "+3V3", "+5V", "GND", "HOT_3V3", "HOT_GND"}
 RULES = {"Power": (1000, 600), "Mains": (1500, 600), "Aux": (500, 250)}
 DEFAULT = (250, 250)
 
