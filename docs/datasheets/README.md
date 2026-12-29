@@ -23,3 +23,4 @@ Vendor PDFs used for this design. One large file is not committed:
 | Yageo_FMP_bleeder-resistor.pdf | R1 FMP200JR-52-47K | copy from a distributor mirror, 2020 revision |
 | ST_L78L_3v3-regulator.pdf | U5 L78L33ACUTR | L78L family sheet |
 | Microchip_MCP6001_op-amp.pdf | former U6 MCP6001 (removed) | |
+| STM32G431xx_datasheet.pdf | MCU | DS12589 Rev 6; G431CBT6 (LQFP48) is the bare-MCU candidate for the `rev0-bare-g431` branch |

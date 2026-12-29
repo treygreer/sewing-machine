@@ -1,68 +1,76 @@
-# Rev 0 pin map (NUCLEO-G491RE; originally written for the G474RE)
+# Rev 0 pin map (bare STM32G431CBT6, LQFP-48; branch `rev0-bare-g431`)
 
-**Board change (2026-12-24):** the target is now the **NUCLEO-G491RE** because the G474RE was unavailable in the US. Everything below was verified for the G474RE.
-Rechecked against the **STM32G491xC/xE datasheet DS13122 Rev 4** (in `docs/datasheets/`): PA8 TIM1_CH1, PA0 COMP3_INP, PA1 ADC12_IN2, PB6 TIM4_CH1, PB7 TIM4_CH2 (and COMP3_OUT, which stays disabled), PB10 EXTI, PA2/PA3 LPUART1, PC7 GPIO, PB0 ADC1_IN15, PA4 ADC2_IN17, PB12 TIM1_BKIN, and COMP3 plus DAC3 exist (four comparators, four DAC channels).
-The datasheet's pin and alternate-function tables extract with scrambled row alignment, so PB7, PB12 and the ADC-input entries were read from the stacked text and are consistent with the family's standard assignments; confirm with CubeMX when the board arrives.
-**TIM1 break routing:** RM0440 (all-G4 table of timer break inputs) maps comp3_out to **tim_brk_cmp6** for TIM1, so BKCMP6E is still correct on the G491. Table is family-wide.
-**Board:** ST's UM2505 (already in `docs/datasheets/NUCLEO-G474RE_UM2505.pdf`) covers the whole MB1367 family: NUCLEO-G431RB, G474RE and G491RE (STM32G491RET6, 512 KB flash, 96 KB SRAM). The Morpho tables, JP5 (E5V on 5-6) and JP8 notes apply to the G491RE too, so no change to the power or jumper notes.
-**Differences to remember:** the G491RE has no HRTIM and no TIM20, neither of which this design uses.
+Replaces the Nucleo-G491RE map (still in git history on `nucleo-top-mount`). The MCU is now soldered to the board, so there are no Morpho pins, solder bridges or on-board ST-LINK: programming is by an external SWD probe, telemetry by LPUART1 to a UART header.
 
-Sources, checked 2026-12-24:
-- **MCU alternate functions:** KiCad 10.0.6 symbol `STM32G474R_B-C-E_Tx` (pin alternates, ST-derived data).
-- **Morpho pin numbers, solder bridges, jumpers:** ST **UM2505 Rev 7**, Table 16 (Morpho), Table 17 (I/O assignment), Tables 4 and 12.
-  The PDF text extraction garbled some table layouts. Re-check jumper and solder-bridge defaults on the physical board.
+Sources, checked 2026-12-29:
+- **Pin numbers, package, which GPIOs are bonded out:** ST **DS12589 Rev 6** (`docs/datasheets/STM32G431xx_datasheet.pdf`), Table 12, LQFP48 column.
+- **Signal routing (COMP3 input on PA0, DAC3_CH1 as COMP3 inverting input, TIM1 break from comp3_out, OC5 blanking):** carried over from the G474/G491 checks in `nucleo-top-mount`'s PINMAP (RM0440 Rev 9, family-wide tables).
+- **The G431 datasheet's pin table extracts with scrambled row alignment**, so alternate functions below are read from the stacked text and from the family's standard assignments. **TO VERIFY in CubeMX** before the schematic is frozen: PA0 = COMP3_INP, PB11 = ADC12_IN14, PA8 = TIM1_CH1, PB6/PB7 = TIM4_CH1/CH2, PB12 = TIM1_BKIN.
+- The G431 has four comparators, DAC1 and DAC3 (DAC3_CH1 drives the COMP3 trip threshold), two ADCs, TIM1 and TIM8, no HRTIM.
 
-"Verified" means it matches both sources. The COMP3 trip path was checked against **RM0440 Rev 9**. Items still marked **TO VERIFY** were not checked.
+## What changed from the Nucleo map
+LQFP-48 does **not** bond out **PC2, PC4-PC9**, or ports D and E. Moved:
+
+| Signal | Was | Now | Why |
+|---|---|---|---|
+| Armature (switch-node) voltage sense | PC2 (ADC12_IN8) | **PB11** (ADC12_IN14) | ADC2 can sample it at the same instant as ADC1 reads current on PA0; PB11 is an FT_a analog-capable pin |
+| Fault LED | PC7 | **PB13** | any GPIO |
+| Needle mode UP | PC8 | **PB14** | any GPIO |
+| Needle mode DOWN | PC9 | **PB15** | any GPIO |
+| Set button | PC6 | **PA9** | any GPIO |
+
+Everything else keeps its pin: PA0, PA1, PA2/PA3, PA4, PA8, PA12, PB6, PB7, PB10, PB12, PA6, PA7.
 
 ## Assigned signals
 
-| Signal | MCU pin | Morpho | Function used | Status |
+| Signal | MCU pin | LQFP48 pin | Function used | Status |
 |---|---|---|---|---|
-| Chopper PWM (to gate driver IN) | PA8 | CN10-23 | TIM1_CH1 | Verified |
-| Motor current sense (TMCS1123 VOUT) | PA0 | CN7-28 | ADC1_IN1 and COMP3_INP (same pin) | Verified |
-| Foot pedal (3.3 V wiper) | PA1 | CN7-30 | ADC1_IN2 | Verified |
-| Tach / quadrature A | PB6 | CN10-17 | TIM4_CH1 | Verified |
-| Tach / quadrature B | PB7 | CN7-21 | TIM4_CH2 | Verified |
-| Needle index | PB10 | CN10-25 | EXTI10 (also TIM2_CH3) | Verified |
-| Fault LED (external, via J7 pin 4) | PC7 | CN10-19 | GPIO out | Verified |
-| Status LED (external, via J7 pin 5) | PA12 | CN10-12 | GPIO out | Morpho table lists PA12; check in CubeMX that nothing else claims it (USB D+ is unused on this Nucleo) |
-| Armature (switch-node) voltage sense, section G | PC2 | CN7-35 | ADC12_IN8 (ADC2 can sample it at the same instant as ADC1 reads current on PA0) | Verified (datasheet lists PC2 ADC12_IN8) |
-| Heatsink NTC (optional, reserve) | PA4 | CN7-32 | ADC2_IN17 | Verified |
-| Telemetry (leave to ST-LINK) | PA2 / PA3 | CN10-35 / CN10-37 | LPUART1 TX/RX via ST-LINK VCP | Verified (see corrections) |
-| Needle mode UP (J7 pin 1, active low) | PC8 | CN10-2 | GPIO in | Verified (Morpho table; plain GPIO) |
-| Needle mode DOWN (J7 pin 2, active low) | PC9 | CN10-1 | GPIO in | Verified (Morpho table; plain GPIO) |
-| Set button (J7 pin 3, active low) | PC6 | CN10-4 | GPIO in | Verified (Morpho table; plain GPIO) |
-| Spare external hardware break | PB12 | CN10-16 | TIM1_BKIN | Verified (optional) |
+| Chopper PWM (to gate driver IN) | PA8 | 30 | TIM1_CH1 | Carried over; verify in CubeMX |
+| Motor current sense (TMCS1123 VOUT) | PA0 | 8 | ADC1_IN1 and COMP3_INP (same pin) | Carried over; verify COMP3_INP on the G431 |
+| Foot pedal (3.3 V wiper) | PA1 | 9 | ADC1_IN2 | Carried over |
+| Tach / quadrature A | PB6 | 43 | TIM4_CH1 | Carried over |
+| Tach / quadrature B | PB7 | 44 | TIM4_CH2 (leave COMP3_OUT off this pin) | Carried over |
+| Needle index | PB10 | 22 | EXTI10 (also TIM2_CH3) | Carried over |
+| Armature voltage sense | PB11 | 25 | ADC12_IN14 (read on ADC2) | **New**; datasheet text lists ADC12_IN14 on PB11 |
+| Heatsink NTC (optional, reserve) | PA4 | 12 | ADC2_IN17 | Carried over |
+| Telemetry TX / RX | PA2 / PA3 | 10 / 11 | LPUART1 TX/RX to the UART header | Carried over; now goes to the probe's COM pins, not an on-board ST-LINK |
+| Fault LED (J7 pin 4) | PB13 | 27 | GPIO out | **New** |
+| Status LED (J7 pin 5) | PA12 | 34 | GPIO out (USB_DP is unused) | Carried over |
+| Needle mode UP (J7 pin 1, active low) | PB14 | 28 | GPIO in | **New** |
+| Needle mode DOWN (J7 pin 2, active low) | PB15 | 29 | GPIO in | **New** |
+| Set button (J7 pin 3, active low) | PA9 | 31 | GPIO in | **New** |
+| Spare external hardware break | PB12 | 26 | TIM1_BKIN | Optional |
 
-Power on Morpho: VIN CN7-24 (7-12 V), E5V CN7-6, 3V3 CN7-16, 5V CN7-18, GND CN7-8/19/20/22 and CN10-9/20, AGND CN10-32,
-VREF+ CN10-7, IOREF CN7-12.
+## Fixed by the chip
+| Pin | LQFP48 | Needs |
+|---|---|---|
+| PA13 / PA14 | 37 / 38 | SWDIO / SWCLK to the SWD header; keep free |
+| PB3 | 40 | SWO (optional trace to the header); keep free |
+| PG10-NRST | 7 | reset: 100 nF to GND, to the SWD header NRST |
+| PB8-BOOT0 | 45 | 10 k to GND (boots from flash); optional jumper to 3V3 for the system bootloader |
+| VDD (x3: pins 24, 36, 48), VSS (23, 35, 47) | | 100 nF at every VDD pin plus one 4.7 uF bulk |
+| VDDA / VREF+ / VSSA | 21 / 20 / 19 | VDDA from 3V3 through a ferrite or 10 ohm plus 1 uF and 100 nF; VREF+ tied to VDDA (ratiometric pedal reading; no on-board 3.25 V reference as on the Nucleo, so the old JP8 scale error is gone). The TMCS1123 is not ratiometric, so supply noise on VDDA shows in the current reading: keep this filter |
+| VBAT | 1 | tie to 3V3 (no RTC battery) |
+| PF0 / PF1 | 5 / 6 | free (no crystal: HSI plus PLL is enough for 170 MHz control, though less accurate for UART baud and timing; add an 8 MHz crystal only if needed) |
+| PC13-PC15 | 2-4 | free |
 
 ## Reserved for the Rev 0a field stage (not used in Rev 0)
-Checked against the G491 datasheet text (the tables extract scrambled, so confirm in CubeMX):
-- **Field PWM:** PA6 (CN10-13), TIM3_CH1 (alternate TIM16_CH1). Use TIM3 so the field chopper is not killed by the TIM1 break that protects the armature; synchronize it to TIM1 through TRGO if needed.
-- **Field current sense:** PA7 (CN10-15), ADC2_IN4 and COMP2_INP, mirroring the armature's PA0 arrangement. COMP2 can feed a field-loss trip into the TIM1 break (BKCMP4E, inverted polarity), so losing field current cuts the armature drive in hardware.
+- **Field PWM:** PA6 (pin 14), TIM3_CH1 (alternate TIM16_CH1). Use TIM3 so the field chopper is not killed by the TIM1 break that protects the armature; synchronize to TIM1 through TRGO if needed.
+- **Field current sense:** PA7 (pin 15), ADC2_IN4 and COMP2_INP, mirroring the armature's PA0 arrangement. COMP2 can feed a field-loss trip into the TIM1 break, so losing field current cuts the armature drive in hardware.
 - Do not use PA6 or PA7 for anything else in Rev 0.
 
-## Pins to avoid
-- **PA13, PA14** (SWD to ST-LINK), **PB3** (SWO, T_SWO), **PA15** (JTDI; Morpho CN7-17 and shared with PC0/ARD_A5 via solder bridges).
-- **PA5** (LD2 user LED, default on), **PC13** (user button), **PB8** (BOOT0), **PC14/PC15, PF0/PF1** (oscillator pins).
-- **PB4** is JTRST at reset; usable but I avoided it for the enable input.
-- **PC4/PC5** are USART1 on the Arduino D0/D1 side; leave them out of the design.
+## Free after this map
+PA5, PA10, PA11, PA15, PB0, PB1, PB2, PB4, PB5, PB9, PC13-PC15, PF0, PF1 (PA11 is USB_DM, PA10 is USART1 RX). That is enough headroom for a field-stage input or two and a spare UART.
 
-## Corrections to the Gemini conversation
-- **Virtual COM port is LPUART1 on PA2/PA3**, not USART2. Keep PA2/PA3 free either way.
-- **Tach on PA15/TIM2 is dropped.** PA15 is JTDI and part of the Morpho solder-bridge sharing. All tach, quadrature and index use PB6/PB7/PB10.
-- **BKIN on PB12 via LM393 is replaced** by the internal COMP3 path. PB12 stays free as an optional external break input.
+## COMP3 over-current trip (unchanged; checked against RM0440 Rev 9 for the G4 family)
+- Non-inverting input: PA0 (COMP3_INP).
+- Inverting input: INMSEL selects **DAC3_CH1**, so the trip threshold comes from the on-chip DAC3 (RM0440 Table 200). No external reference or LM393.
+- Break: comp3_out feeds TIM1 as **tim_brk_cmp6**, enabled with BKCMP6E in TIM1_AF1 (Table 269); set the polarity bit and BKE too. Confirm the BKCMP6 row at first bring-up.
+- Blanking: BLANKSEL selects **TIM1_OC5** for COMP3 (Table 201), masking the turn-on current spike.
+- Cycle-by-cycle limiting is also possible: comp3_out feeds TIM1 tim_ocref_clr2 (Table 272).
+- **Do not enable the COMP3 GPIO output** on PB7, which is also quadrature B.
 
-## Things to set up on the Nucleo and check
-- **VREF+ jumper:** the factory setting appears to supply VREF+ from the on-board reference (about 3.25 V), not VDD (UM2505 Table 4, JP8).
-  The pedal is ratiometric to the 3.3 V supply, so set the jumper to VDD to avoid a roughly 1.5% scale error. (The TMCS1123 has a fixed mV/A sensitivity and its own 1.65 V zero-current reference, so it is not ratiometric.) TO VERIFY on the board.
-- **Nucleo power:** fed from the 5 V aux rail into **E5V (CN7-6)**, with JP5 on pins 5-6. VIN (CN7-24, 7-12 V) is unused. Per UM2505, E5V accepts 4.75-5.25 V up to 500 mA. Power the board before connecting USB.
-- **COMP3 wiring (verified against RM0440 Rev 9, 2026-12-24):**
-  - Non-inverting input: PA0 is COMP3_INP (Table 199).
-  - Inverting input: INMSEL=000 selects **DAC3_CH1** (Table 200), so the trip threshold comes from the on-chip DAC3. No external reference or pin is needed. PF1 and PC0 are alternate pins only.
-  - Break: comp3_out feeds TIM1 as **tim_brk_cmp6**, enabled with BKCMP6E in TIM1_AF1 (Table 269). Set the polarity bit and BKE too. The text extraction scrambled this table's row alignment, so confirm the BKCMP6 row at first bring-up.
-  - Blanking: BLANKSEL=001 selects **TIM1_OC5** for COMP3 (Table 201). Use OC5 to mask the turn-on current spike.
-  - Cycle-by-cycle limiting is also possible: comp3_out feeds TIM1 tim_ocref_clr2 (Table 272), which can clear OC1REF each cycle instead of a full break.
-  - Result: no external trimpot or LM393 is needed. PB12/BKIN stays an optional external input.
-- **Do not enable the COMP3 GPIO output** on PB7, which is also the quadrature B input.
+## Debug and programming connectors
+- **SWD header (5 pin, 2.54 mm):** 3V3, SWDIO (PA13), SWCLK (PA14), NRST, GND. SWO (PB3) optional on a 6th pin. Supply the probe's reference voltage from 3V3; the Pi Debug Probe needs 3V3 I/O.
+- **UART header (3 pin):** TX (PA2), RX (PA3), GND, for the probe's UART or a USB-serial adapter.
+- Both are on the cold side only.
