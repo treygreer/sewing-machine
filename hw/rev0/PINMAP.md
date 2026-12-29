@@ -71,7 +71,7 @@ PA5, PA10, PA11, PA15, PB0, PB1, PB2, PB4, PB5, PB9, PC13-PC15, PF0, PF1 (PA11 i
 - **Do not enable the COMP3 GPIO output** on PB7, which is also quadrature B.
 
 ## Debug and programming connector (J8, STDC14)
-One 1.27 mm 2x7 header (`Connector_PinHeader_1.27mm:PinHeader_2x07_P1.27mm_Vertical`) in the ST **STDC14** pinout, for an **ST-LINK-V3MINIE** with its flat cable. Pin order is from KiCad's `Connector:Conn_ST_STDC14` symbol (which cites ST's document); **check it against UM2910 before ordering boards** (the UM2910 download failed on 2026-12-29).
+One 1.27 mm 2x7 header (`Connector_PinHeader_1.27mm:PinHeader_2x07_P1.27mm_Vertical`) in the ST **STDC14** pinout, for an **ST-LINK-V3MINIE** with its flat cable. Pin order is from KiCad's `Connector:Conn_ST_STDC14` symbol (which cites ST's document); **checked against UM2910 Rev 5, Table 4 (page 11), on 2026-12-29: all 14 pins match** (pins 1, 2 and 9 are reserved, do not connect).
 
 | STDC14 pin | Name | Board net |
 |---|---|---|
@@ -87,4 +87,4 @@ One 1.27 mm 2x7 header (`Connector_PinHeader_1.27mm:PinHeader_2x07_P1.27mm_Verti
 | 13 | VCP_RX (target RX) | PA3, LPUART1_RX |
 | 14 | VCP_TX (target TX) | PA2, LPUART1_TX |
 
-**VCP direction:** pin 13 is the target's receive line (driven by the probe) and pin 14 the target's transmit line, as KiCad types them. Confirm in UM2910. The former 2.54 mm SWD header and UART header are gone. Cold side only.
+**VCP direction (confirmed in UM2910 Table 4, types are from the probe side):** pin 13 T_VCP_RX is a probe output, so it drives the target's receive pin (PA3); pin 14 T_VCP_TX is a probe input, so it takes the target's transmit pin (PA2). The former 2.54 mm SWD header and UART header are gone. Cold side only.
