@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "sewing")(type "KiCad")(uri "${KIPRJMOD}/fp/sewing.pretty")(options "")(descr "Rev 0 project footprints (hand-solder LQFP-48)"))
+)
