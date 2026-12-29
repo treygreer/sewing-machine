@@ -101,7 +101,7 @@ ORIGIN = {
 }
 CONNECTORS_COLD = {"J3": (MOAT_X + 55, 116, 0), "J4": (MOAT_X + 24, 116, 0), "J7": (MOAT_X + 82, 116, 0)}
 PLACE.update(CONNECTORS_COLD)
-# Nucleo sockets: fixed by the Nucleo, rotation 180 as in the template
+# Nucleo sockets: fixed by the Nucleo, top side, pin 1 at the Nucleo's pin 1 seen from above (see main())
 NUCLEO = {"CN7": (CN7_X, MORPHO_Y0), "CN10": (CN10_X, MORPHO_Y0)}
 DNP = {"CS1", "RS1", "C27"}
 HOT_NETS = {"VBUS", "HOT_GND", "/VSW", "/N", "/L_F", "HOT_3V3", "HOT_15V", "HOT_-5V"}
@@ -163,6 +163,20 @@ def load_fp(libname, ref=""):
         raise SystemExit("no footprint for %s" % ref)
     lib, name = libname.split(":")
     return pcbnew.FootprintLoad(os.path.join(FPDIR, lib + ".pretty"), name)
+
+
+def mirror_footprint(fp):
+    """Mirror a library footprint left-right IN PLACE while keeping it on its own layer: pin 2 goes to +x of pin 1 and pin 3
+    stays below it. ST's face-up pin numbering for the Nucleo morpho headers (ODB++ of MB1367) is the mirror image of KiCad's
+    2x19 header (pin 2 at -x)."""
+    c = pcbnew.VECTOR2I(0, 0)
+    fp.SetPosition(c)
+    fp.SetOrientationDegrees(0)
+    for pad in fp.Pads():
+        pad.SetPosition(pcbnew.VECTOR2I(-pad.GetX(), pad.GetY()))
+    for g in fp.GraphicalItems():
+        g.Mirror(c, pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
+    fp.SetFPID(pcbnew.LIB_ID("", str(fp.GetFPID().GetLibItemName()) + "_NucleoFaceUp"))
 
 
 def courtyard_bbox(fp):
@@ -387,18 +401,22 @@ def main():
     missing = []
     for ref, (val, fpname) in sorted(comps.items()):
         fp = load_fp(fpname, ref)
+        if ref in NUCLEO:
+            mirror_footprint(fp)
         if ref == "U1":   # TI DWV0008A land pattern is 10.9 mm between pad columns; KiCad's generic 7.5 mm SOIC-8 has 10.65
             for p in fp.Pads():
                 p.SetX(p.GetX() + MM(0.125 if p.GetX() > 0 else -0.125))
         fp.SetReference(ref)
         fp.SetValue(val)
         if ref in NUCLEO:
-            # The Nucleo plugs in from the BACK (as in KiCad's template), so the top side above it stays usable.
+            # The Nucleo plugs in from the TOP, face up (2026-12-29): its morpho pins point down, so the sockets go on F.Cu,
+            # unrotated and mirrored (mirror_footprint), and its USB, buttons, jumpers and LEDs stay reachable through a lid cutout. The origin
+            # is pin 1 as seen from above (ST MB1367 ODB++: CN7 pin 1 at x 3.25, CN10 pin 1 at x 64.21 from the left edge,
+            # pin 2 to its right, pin 3 below); KiCad's 2x19 socket is the mirror image (pin 2 on the left). The pads were already in
+            # the face-up positions, so a real Nucleo hung under the board (mirrored) would not have fitted.
             board.Add(fp)
             x, y = NUCLEO[ref]
             fp.SetPosition(pcbnew.VECTOR2I(0, 0))
-            fp.Flip(pcbnew.VECTOR2I(0, 0), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
-            fp.SetOrientationDegrees(180)
             fp.SetPosition(pcbnew.VECTOR2I(MM(x + SHEET_OFFSET[0]), MM(y + SHEET_OFFSET[1])))
         elif ref in ORIGIN:
             ox, oy, rot = ORIGIN[ref]

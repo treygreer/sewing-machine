@@ -36,6 +36,7 @@ step("fix_vsw_tap.py")
 step("link_bridge_dcminus.py")
 step("finish_routes.py")   # last: joins a leftover unconnected net with a short track if DRC stays clean
 step("finish_pour.py")   # then bridges any B.Cu HOT_GND pour regions the router walled apart (HOT_GND itself is not routed)
+step("add_3d_models.py")   # last: block 3D models for PS1, PS2, F2, U3 (the library has none), linked from hw/rev0/3d
 out = os.path.join(tempfile.gettempdir(), "pipeline_drc.json")
 subprocess.run([os.path.join(KICAD, "bin", "kicad-cli.exe"), "pcb", "drc", "--format", "json", "-o", out, PCB], capture_output=True)
 d = json.load(open(out))

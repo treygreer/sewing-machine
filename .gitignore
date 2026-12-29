@@ -14,3 +14,6 @@ docs/gemini-motor-controller-conversation.pdf
 # KiCad local history snapshots
 hw/rev0/.history/
 hw/rev0/report.txt
+
+# ST board model (Open Platform License): download mb1367_manufacturing.zip from st.com, take MB1367C/Mechanical/mb1367-G491RE-C05.step
+hw/rev0/3d/nucleo-g491re_MB1367C05.step
