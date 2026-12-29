@@ -4785,6 +4785,17 @@
 		)
 		(uuid "d715b07c-c7ca-4de6-9825-141ff7b868f1")
 	)
+	(text "E. MCU: STM32G431CBT6 (sheet MCU, mcu.kicad_sch)"
+		(exclude_from_sim no)
+		(at 351 28 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left bottom)
+		)
+		(uuid "09fed32e-e454-4a36-98ad-3ff696dcb6ba")
+	)
 	(text "GND to PE reference"
 		(exclude_from_sim no)
 		(at 130 243 0)
@@ -4928,6 +4939,17 @@
 		)
 		(uuid "89006913-1de4-4e70-a739-125b11567347")
 	)
+	(text "Reserved for Rev 0a field stage: PA6 field PWM, PA7 field current (spare, see PINMAP.md)."
+		(exclude_from_sim no)
+		(at 351 228 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "89b5a8aa-c7ff-474b-b092-79b33ae76a84")
+	)
 	(text "VIN below about 0.12 V (VSW below about 12 V) is not linear: the FET-on state is not measured."
 		(exclude_from_sim no)
 		(at 100 371 0)
@@ -4971,6 +4993,17 @@
 			(justify left bottom)
 		)
 		(uuid "d5cc9043-9ba3-4fa7-a322-e23ee9ab5a6b")
+	)
+	(text "Bare STM32G431 on the MCU sheet; 3V3 comes from U7 there. STDC14 debug header J8."
+		(exclude_from_sim no)
+		(at 351 220 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "dc523589-785d-4a1b-95ce-2b8e9f084c46")
 	)
 	(text "Pin 2 = M- (through U3 to Q1 / D1)."
 		(exclude_from_sim no)
@@ -5551,6 +5584,16 @@
 	)
 	(wire
 		(pts
+			(xy 365.76 73.66) (xy 360.68 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "135f5e73-b72f-48ea-93b2-75476464dba9")
+	)
+	(wire
+		(pts
 			(xy 335.28 123.19) (xy 335.28 124.46)
 		)
 		(stroke
@@ -5691,6 +5734,16 @@
 	)
 	(wire
 		(pts
+			(xy 365.76 63.5) (xy 360.68 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "261026a4-51be-4338-8cc3-da4aa6f73d23")
+	)
+	(wire
+		(pts
 			(xy 99.06 180.34) (xy 109.22 180.34)
 		)
 		(stroke
@@ -5778,6 +5831,16 @@
 			(type default)
 		)
 		(uuid "2fddfa8b-f693-49b1-a3c3-1a70c7d754ba")
+	)
+	(wire
+		(pts
+			(xy 365.76 66.04) (xy 360.68 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2ffa23f3-eff4-433f-8ef1-1f3ea7d63ea6")
 	)
 	(wire
 		(pts
@@ -5981,6 +6044,16 @@
 	)
 	(wire
 		(pts
+			(xy 365.76 68.58) (xy 360.68 68.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "412e6e68-fb57-4b6b-9db0-a4395ade22c6")
+	)
+	(wire
+		(pts
 			(xy 86.36 124.46) (xy 86.36 119.38)
 		)
 		(stroke
@@ -6148,6 +6221,16 @@
 			(type default)
 		)
 		(uuid "4f2328ec-0c4d-412e-92a8-049321fe283e")
+	)
+	(wire
+		(pts
+			(xy 396.24 66.04) (xy 401.32 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4f25af87-684f-424f-8182-4f14fccb1bef")
 	)
 	(wire
 		(pts
@@ -6368,6 +6451,16 @@
 			(type default)
 		)
 		(uuid "6595db31-0749-489f-ba3d-df5352c42a9f")
+	)
+	(wire
+		(pts
+			(xy 396.24 73.66) (xy 401.32 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "65a4d147-ace1-44bf-875a-5a64a77563a8")
 	)
 	(wire
 		(pts
@@ -7191,6 +7284,16 @@
 	)
 	(wire
 		(pts
+			(xy 365.76 76.2) (xy 360.68 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b0ce1cdb-46b5-4059-9681-1fbe8a8b6140")
+	)
+	(wire
+		(pts
 			(xy 280.67 93.98) (xy 292.1 93.98)
 		)
 		(stroke
@@ -7218,6 +7321,16 @@
 			(type default)
 		)
 		(uuid "b1cbbd9e-3a52-41f8-b6f7-4a86f2d1d392")
+	)
+	(wire
+		(pts
+			(xy 365.76 71.12) (xy 360.68 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b34142d5-f036-4f45-bdea-a82c952d1e80")
 	)
 	(wire
 		(pts
@@ -7328,6 +7441,16 @@
 			(type default)
 		)
 		(uuid "bbf7c5c8-aa08-42a9-a9bc-524faa8f86fb")
+	)
+	(wire
+		(pts
+			(xy 396.24 76.2) (xy 401.32 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bc714c98-338f-49c2-b330-f41f0eea5412")
 	)
 	(wire
 		(pts
@@ -7511,6 +7634,16 @@
 	)
 	(wire
 		(pts
+			(xy 396.24 63.5) (xy 401.32 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d486fb77-8994-4a37-b498-33af6ab5c67f")
+	)
+	(wire
+		(pts
 			(xy 443.23 106.68) (xy 459.74 106.68)
 		)
 		(stroke
@@ -7578,6 +7711,16 @@
 			(type default)
 		)
 		(uuid "daf12f7e-1579-4afc-9d71-17e797a95155")
+	)
+	(wire
+		(pts
+			(xy 396.24 71.12) (xy 401.32 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dc4427ea-c22e-4707-8836-199bc7aef370")
 	)
 	(wire
 		(pts
@@ -7738,6 +7881,16 @@
 			(type default)
 		)
 		(uuid "e8a64d26-2355-44b0-ae51-614840eceead")
+	)
+	(wire
+		(pts
+			(xy 396.24 68.58) (xy 401.32 68.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e8ecb970-8d8c-4b04-8482-5ba8668d2708")
 	)
 	(wire
 		(pts
@@ -7939,6 +8092,16 @@
 		)
 		(uuid "fe82a229-c22c-4044-a061-b171022d8e5c")
 	)
+	(label "PEDAL"
+		(at 360.68 71.12 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "0681f057-0cb3-43c4-a612-39c63f167c5f")
+	)
 	(label "PS2_VIN"
 		(at 175.26 177.8 180)
 		(effects
@@ -7948,6 +8111,26 @@
 			(justify right bottom)
 		)
 		(uuid "0c9f4eb4-c718-46a6-b114-e6826a74d54f")
+	)
+	(label "TACH_B"
+		(at 360.68 76.2 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "108b7ade-a7a4-4790-a187-195b4ac1e423")
+	)
+	(label "VSW_SENSE"
+		(at 360.68 68.58 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "1301316a-add8-4808-858b-ba3b91a2888a")
 	)
 	(label "N"
 		(at 114.3 83.82 0)
@@ -7979,6 +8162,26 @@
 		)
 		(uuid "33886f56-4e49-431c-b449-1ec99d8f2616")
 	)
+	(label "ISENSE"
+		(at 360.68 66.04 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "3cbda732-44d8-4781-8ba2-51c11fa8d80e")
+	)
+	(label "MODE_DOWN"
+		(at 401.32 68.58 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "46037ef3-3043-41f1-a3dc-5ab27a2f8f62")
+	)
 	(label "INDEX"
 		(at 342.9 195.58 0)
 		(effects
@@ -8008,6 +8211,16 @@
 			(justify left bottom)
 		)
 		(uuid "56551c40-50c5-4cba-801d-763e60b85acd")
+	)
+	(label "INDEX"
+		(at 401.32 63.5 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "65b0b7c0-495e-4dc9-81b3-e0d181d59486")
 	)
 	(label "N"
 		(at 33.02 251.46 180)
@@ -8089,6 +8302,26 @@
 		)
 		(uuid "833b20a9-d995-4661-9507-6161808dab9f")
 	)
+	(label "STATUS_LED"
+		(at 401.32 73.66 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "83daa3f5-382e-4f04-a7ac-52730a5a724c")
+	)
+	(label "SET"
+		(at 401.32 71.12 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "84115996-8090-4754-90c9-669534d6dadd")
+	)
 	(label "VSW"
 		(at 226.06 142.24 90)
 		(effects
@@ -8129,6 +8362,16 @@
 		)
 		(uuid "9aae4a38-f85c-473a-8355-b804caae70ab")
 	)
+	(label "TACH_A"
+		(at 360.68 73.66 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "a36f3154-845c-4895-8924-35c21e7d5507")
+	)
 	(label "LED_F_A"
 		(at 439.42 134.62 0)
 		(effects
@@ -8148,6 +8391,26 @@
 			(justify left bottom)
 		)
 		(uuid "b08706ea-6459-4a58-94b8-d1306470dafe")
+	)
+	(label "FAULT_LED"
+		(at 401.32 76.2 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b43e3fb8-a697-45ae-8a00-b092f3859bf4")
+	)
+	(label "PWM"
+		(at 360.68 63.5 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "bda92d64-86d2-4d87-a228-c22a07a2a9d5")
 	)
 	(label "STATUS_LED"
 		(at 363.22 200.66 180)
@@ -8178,6 +8441,16 @@
 			(justify left bottom)
 		)
 		(uuid "d0afe938-e220-4bb9-8104-7a292b5c4cb7")
+	)
+	(label "MODE_UP"
+		(at 401.32 66.04 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "d44a89c8-fc44-4ea1-ac9c-8ad8d90580dc")
 	)
 	(label "TACH_A"
 		(at 342.9 124.46 0)
@@ -20538,52 +20811,164 @@
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(stroke (width 0.1524) (type solid))
-		(fill (color 0 0 0 0.0))
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
 		(uuid "a7eb39c8-e1b3-4b06-a674-a75d94701e00")
-		(property "Sheetname" "MCU" (at 365.76 57.72 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
-		(property "Sheetfile" "mcu.kicad_sch" (at 365.76 84.52 0) (effects (font (size 1.27 1.27)) (justify left top)))
-		(pin "PWM" output (at 365.76 63.5 180) (uuid "f2c99afe-b865-4b3f-9a3d-6b06c07ccd0d") (effects (font (size 1.27 1.27)) (justify left)))
-		(pin "ISENSE" input (at 365.76 66.04 180) (uuid "38f9bb53-104d-4fda-b756-225ee9d32d9e") (effects (font (size 1.27 1.27)) (justify left)))
-		(pin "VSW_SENSE" input (at 365.76 68.58 180) (uuid "7c4e7a96-52ab-4c1c-bd28-3b752ed11c0d") (effects (font (size 1.27 1.27)) (justify left)))
-		(pin "PEDAL" input (at 365.76 71.12 180) (uuid "1381ad92-4ed2-4728-a675-97b74f879ce9") (effects (font (size 1.27 1.27)) (justify left)))
-		(pin "TACH_A" input (at 365.76 73.66 180) (uuid "67ce40ad-0f99-4a04-a0aa-5efdf243f365") (effects (font (size 1.27 1.27)) (justify left)))
-		(pin "TACH_B" input (at 365.76 76.2 180) (uuid "7df3b1ac-c9ea-42c2-a38a-f2a5174ff758") (effects (font (size 1.27 1.27)) (justify left)))
-		(pin "INDEX" input (at 396.24 63.5 0) (uuid "a1933c09-da05-44cb-8006-ba1722e1b630") (effects (font (size 1.27 1.27)) (justify right)))
-		(pin "MODE_UP" input (at 396.24 66.04 0) (uuid "d20a75a7-9e2f-468b-9ca6-42cc82e0c666") (effects (font (size 1.27 1.27)) (justify right)))
-		(pin "MODE_DOWN" input (at 396.24 68.58 0) (uuid "328997b3-bd0a-48d2-a2da-5e6104878b58") (effects (font (size 1.27 1.27)) (justify right)))
-		(pin "SET" input (at 396.24 71.12 0) (uuid "439bbd77-b40c-48a9-8808-f27157f3083c") (effects (font (size 1.27 1.27)) (justify right)))
-		(pin "STATUS_LED" output (at 396.24 73.66 0) (uuid "6e0d4c3b-e865-4812-a7e8-055b4d3fcc85") (effects (font (size 1.27 1.27)) (justify right)))
-		(pin "FAULT_LED" output (at 396.24 76.2 0) (uuid "602e34c9-104b-44ae-a20a-9cb98a177a22") (effects (font (size 1.27 1.27)) (justify right)))
-		(instances (project "sewing-rev0" (path "/da5a1e6a-2605-436b-a30c-1027586d5c0a" (page "2"))))
+		(property "Sheetname" "MCU"
+			(at 365.76 57.72 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "mcu.kicad_sch"
+			(at 365.76 84.52 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "PWM" output
+			(at 365.76 63.5 180)
+			(uuid "f2c99afe-b865-4b3f-9a3d-6b06c07ccd0d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "ISENSE" input
+			(at 365.76 66.04 180)
+			(uuid "38f9bb53-104d-4fda-b756-225ee9d32d9e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "VSW_SENSE" input
+			(at 365.76 68.58 180)
+			(uuid "7c4e7a96-52ab-4c1c-bd28-3b752ed11c0d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "PEDAL" input
+			(at 365.76 71.12 180)
+			(uuid "1381ad92-4ed2-4728-a675-97b74f879ce9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "TACH_A" input
+			(at 365.76 73.66 180)
+			(uuid "67ce40ad-0f99-4a04-a0aa-5efdf243f365")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "TACH_B" input
+			(at 365.76 76.2 180)
+			(uuid "7df3b1ac-c9ea-42c2-a38a-f2a5174ff758")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "INDEX" input
+			(at 396.24 63.5 0)
+			(uuid "a1933c09-da05-44cb-8006-ba1722e1b630")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "MODE_UP" input
+			(at 396.24 66.04 0)
+			(uuid "d20a75a7-9e2f-468b-9ca6-42cc82e0c666")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "MODE_DOWN" input
+			(at 396.24 68.58 0)
+			(uuid "328997b3-bd0a-48d2-a2da-5e6104878b58")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "SET" input
+			(at 396.24 71.12 0)
+			(uuid "439bbd77-b40c-48a9-8808-f27157f3083c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "STATUS_LED" output
+			(at 396.24 73.66 0)
+			(uuid "6e0d4c3b-e865-4812-a7e8-055b4d3fcc85")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "FAULT_LED" output
+			(at 396.24 76.2 0)
+			(uuid "602e34c9-104b-44ae-a20a-9cb98a177a22")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project "sewing-rev0"
+				(path "/da5a1e6a-2605-436b-a30c-1027586d5c0a"
+					(page "2")
+				)
+			)
+		)
 	)
-	(wire (pts (xy 365.76 63.5) (xy 360.68 63.5)) (stroke (width 0) (type default)) (uuid "261026a4-51be-4338-8cc3-da4aa6f73d23"))
-	(label "PWM" (at 360.68 63.5 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "bda92d64-86d2-4d87-a228-c22a07a2a9d5"))
-	(wire (pts (xy 365.76 66.04) (xy 360.68 66.04)) (stroke (width 0) (type default)) (uuid "2ffa23f3-eff4-433f-8ef1-1f3ea7d63ea6"))
-	(label "ISENSE" (at 360.68 66.04 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "3cbda732-44d8-4781-8ba2-51c11fa8d80e"))
-	(wire (pts (xy 365.76 68.58) (xy 360.68 68.58)) (stroke (width 0) (type default)) (uuid "412e6e68-fb57-4b6b-9db0-a4395ade22c6"))
-	(label "VSW_SENSE" (at 360.68 68.58 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "1301316a-add8-4808-858b-ba3b91a2888a"))
-	(wire (pts (xy 365.76 71.12) (xy 360.68 71.12)) (stroke (width 0) (type default)) (uuid "b34142d5-f036-4f45-bdea-a82c952d1e80"))
-	(label "PEDAL" (at 360.68 71.12 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "0681f057-0cb3-43c4-a612-39c63f167c5f"))
-	(wire (pts (xy 365.76 73.66) (xy 360.68 73.66)) (stroke (width 0) (type default)) (uuid "135f5e73-b72f-48ea-93b2-75476464dba9"))
-	(label "TACH_A" (at 360.68 73.66 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "a36f3154-845c-4895-8924-35c21e7d5507"))
-	(wire (pts (xy 365.76 76.2) (xy 360.68 76.2)) (stroke (width 0) (type default)) (uuid "b0ce1cdb-46b5-4059-9681-1fbe8a8b6140"))
-	(label "TACH_B" (at 360.68 76.2 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "108b7ade-a7a4-4790-a187-195b4ac1e423"))
-	(wire (pts (xy 396.24 63.5) (xy 401.32 63.5)) (stroke (width 0) (type default)) (uuid "d486fb77-8994-4a37-b498-33af6ab5c67f"))
-	(label "INDEX" (at 401.32 63.5 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "65b0b7c0-495e-4dc9-81b3-e0d181d59486"))
-	(wire (pts (xy 396.24 66.04) (xy 401.32 66.04)) (stroke (width 0) (type default)) (uuid "4f25af87-684f-424f-8182-4f14fccb1bef"))
-	(label "MODE_UP" (at 401.32 66.04 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "d44a89c8-fc44-4ea1-ac9c-8ad8d90580dc"))
-	(wire (pts (xy 396.24 68.58) (xy 401.32 68.58)) (stroke (width 0) (type default)) (uuid "e8ecb970-8d8c-4b04-8482-5ba8668d2708"))
-	(label "MODE_DOWN" (at 401.32 68.58 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "46037ef3-3043-41f1-a3dc-5ab27a2f8f62"))
-	(wire (pts (xy 396.24 71.12) (xy 401.32 71.12)) (stroke (width 0) (type default)) (uuid "dc4427ea-c22e-4707-8836-199bc7aef370"))
-	(label "SET" (at 401.32 71.12 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "84115996-8090-4754-90c9-669534d6dadd"))
-	(wire (pts (xy 396.24 73.66) (xy 401.32 73.66)) (stroke (width 0) (type default)) (uuid "65a4d147-ace1-44bf-875a-5a64a77563a8"))
-	(label "STATUS_LED" (at 401.32 73.66 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "83daa3f5-382e-4f04-a7ac-52730a5a724c"))
-	(wire (pts (xy 396.24 76.2) (xy 401.32 76.2)) (stroke (width 0) (type default)) (uuid "bc714c98-338f-49c2-b330-f41f0eea5412"))
-	(label "FAULT_LED" (at 401.32 76.2 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "b43e3fb8-a697-45ae-8a00-b092f3859bf4"))
-	(text "E. MCU: STM32G431CBT6 (sheet MCU, mcu.kicad_sch)" (exclude_from_sim no) (at 351 28 0) (effects (font (size 2 2)) (justify left bottom)) (uuid "09fed32e-e454-4a36-98ad-3ff696dcb6ba"))
-	(text "Bare STM32G431 on the MCU sheet; 3V3 comes from U7 there. STDC14 debug header J8." (exclude_from_sim no) (at 351 220 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "dc523589-785d-4a1b-95ce-2b8e9f084c46"))
-	(text "Reserved for Rev 0a field stage: PA6 field PWM, PA7 field current (spare, see PINMAP.md)." (exclude_from_sim no) (at 351 228 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "89b5a8aa-c7ff-474b-b092-79b33ae76a84"))
 	(sheet_instances
 		(path "/"
 			(page "1")

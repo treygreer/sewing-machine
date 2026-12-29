@@ -19,7 +19,9 @@ LQFP-48 does **not** bond out **PC2, PC4-PC9**, or ports D and E. Moved:
 | Needle mode DOWN | PC9 | **PB15** | any GPIO |
 | Set button | PC6 | **PA9** | any GPIO |
 
-Everything else keeps its pin: PA0, PA1, PA2/PA3, PA4, PA8, PA12, PB6, PB7, PB10, PB12, PA6, PA7.
+Everything else keeps its pin: PA0, PA1, PA2/PA3, PA4, PA8, PB6, PB7, PB12, PA6, PA7.
+
+**Layout remap, 2026-12-29** (after the MCU and connectors were placed; `tools/remap_mcu_pins.py`): the five UI signals moved to the top-right pins 2-6 in the order UP, DOWN, SET, FAULT, STATUS so their wires fan out to J7 and the LED resistors without crossing; INDEX to PB9 beside the tach pins; armature sense to PA5. PC13-PC15 are low-speed and weakly driven, so they carry only inputs (the active-low buttons); the LEDs are on PF0/PF1. The three button pins are EXTI lines 13/14/15, INDEX is EXTI9, so no two inputs share an EXTI line.
 
 ## Assigned signals
 
@@ -30,15 +32,15 @@ Everything else keeps its pin: PA0, PA1, PA2/PA3, PA4, PA8, PA12, PB6, PB7, PB10
 | Foot pedal (3.3 V wiper) | PA1 | 9 | ADC1_IN2 | Carried over |
 | Tach / quadrature A | PB6 | 43 | TIM4_CH1 | Carried over |
 | Tach / quadrature B | PB7 | 44 | TIM4_CH2 (leave COMP3_OUT off this pin) | Carried over |
-| Needle index | PB10 | 22 | EXTI10 (also TIM2_CH3) | Carried over |
-| Armature voltage sense | PB11 | 25 | ADC12_IN14 (read on ADC2) | **New**; datasheet text lists ADC12_IN14 on PB11 |
+| Needle index | PB9 | 46 | EXTI9 (also TIM4_CH4) | **Moved 2026-12-29** from PB10 (pin 22) to the tach side of the chip |
+| Armature voltage sense | PA5 | 13 | ADC2_IN13 (read on ADC2) | **Moved 2026-12-29** from PB11 (pin 25, bottom edge); verify ADC2_IN13 in CubeMX |
 | Heatsink NTC (optional, reserve) | PA4 | 12 | ADC2_IN17 | Carried over |
 | Telemetry TX / RX | PA2 / PA3 | 10 / 11 | LPUART1 TX/RX to J8 pins 14 / 13 | Carried over; now goes to the probe's COM pins, not an on-board ST-LINK |
-| Fault LED (J7 pin 4) | PB13 | 27 | GPIO out | **New** |
-| Status LED (J7 pin 5) | PA12 | 34 | GPIO out (USB_DP is unused) | Carried over |
-| Needle mode UP (J7 pin 1, active low) | PB14 | 28 | GPIO in | **New** |
-| Needle mode DOWN (J7 pin 2, active low) | PB15 | 29 | GPIO in | **New** |
-| Set button (J7 pin 3, active low) | PA9 | 31 | GPIO in | **New** |
+| Fault LED (J7 pin 4) | PF0 | 5 | GPIO out | **Moved 2026-12-29** (was PB13) |
+| Status LED (J7 pin 5) | PF1 | 6 | GPIO out | **Moved 2026-12-29** (was PA12) |
+| Needle mode UP (J7 pin 1, active low) | PC13 | 2 | GPIO in (EXTI13) | **Moved 2026-12-29** (was PB14) |
+| Needle mode DOWN (J7 pin 2, active low) | PC14 | 3 | GPIO in (EXTI14) | **Moved 2026-12-29** (was PB15) |
+| Set button (J7 pin 3, active low) | PC15 | 4 | GPIO in (EXTI15) | **Moved 2026-12-29** (was PA9) |
 | Spare external hardware break | PB12 | 26 | TIM1_BKIN | Optional |
 
 ## Fixed by the chip
@@ -60,7 +62,7 @@ Everything else keeps its pin: PA0, PA1, PA2/PA3, PA4, PA8, PA12, PB6, PB7, PB10
 - Do not use PA6 or PA7 for anything else in Rev 0.
 
 ## Free after this map
-PA5, PA10, PA11, PA15, PB0, PB1, PB2, PB4, PB5, PB9, PC13-PC15, PF0, PF1 (PA11 is USB_DM, PA10 is USART1 RX). That is enough headroom for a field-stage input or two and a spare UART.
+PA9, PA10, PA11, PA12, PA15, PB0, PB1, PB2, PB4, PB5, PB10, PB11, PB13, PB14, PB15 (PA11 is USB_DM, PA10 is USART1 RX; PA4 is the heatsink-NTC reserve, PB12 the spare break input). That is enough headroom for a field-stage input or two and a spare UART.
 
 ## COMP3 over-current trip (unchanged; checked against RM0440 Rev 9 for the G4 family)
 - Non-inverting input: PA0 (COMP3_INP).
