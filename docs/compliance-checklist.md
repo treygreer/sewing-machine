@@ -109,3 +109,18 @@ Do these on a built board, in this order, behind the isolation transformer with 
 5. Placeholder footprints for U4 and PS2.
 6. Bleeder speed and leakage current.
 7. EMC filtering and motor-lead emissions.
+
+## 11. Datasheet checks, 2026-12-28
+
+Read from the datasheets (TI SBOSA24D, SLLSER8J, AMC0311R-Q1; Murata MGJ2 older copy; L78L; SiHP15N50E). Estimates are marked.
+
+| Part | Result | Status |
+|---|---|---|
+| U1 UCC5320SC | VCC2-VEE2 recommended 13.2 to 33 V; we run about 20 V (minimum about 19.2 V). Bypass: 220 nF to 10 uF plus 100 nF on VCC2-VEE2, at least 100 nF on VCC1; C3/C4 and C5/C6 meet this and now sit 3 to 4 mm from the pins | done |
+| Q1 gate loop | Ciss 1162 pF typ, internal Rg 0.85 ohm. Turn-on loop about 14 ohm (overdamped); turn-off about 6 ohm, zeta about 0.6, about 9 % overshoot (assumes 30 nH loop, **estimated**). Bench-check the gate waveform and VEE2 bounce | open |
+| U3 TMCS1123 | Pinout and ALERT/OC/VOC/VREF wiring match. 0.1 uF on VS fitted; an extra 10 uF is optional where common-mode edges are fast. VOUT load limit 4.7 nF | partial |
+| U4 AMC0311R | Linear range 0.077 to 2.25 V (VSW/100 max 1.87 V), so the dead zone is VSW below about 7.7 V. REFIN minimum 2.7 V. CLOAD max 500 pF (ours 1 nF behind R30 100 ohm). C30 (VDD1) and C31 (VDD2) 1 uF added alongside C21/C22 100 nF as the datasheet shows. C20 22 pF input filter gives about 720 kHz, well above the 100 to 160 kHz the datasheet suggests; ask why it was chosen | partial |
+| PS2 MGJ2 | Rated 80 mA (+15 V) and 40 mA (-5 V). Minimum load 10 %: R26 1k on -5 V gives 5 mA against the 4 mA minimum. Below 5 % load the output can rise to 1.25 times. No external output cap required. 1.25 A input fuse recommended. This older copy says reinforced 200 Vrms, the newer one 150 Vrms: **keep 150 until the current official PDF is read** | open |
+| U5 L78L | Pinout (SOT-89: 1 VOUT, 2 GND, 3 VIN) matches; C23/C24 within 3 to 5 mm | done |
+
+Net names: the isolated rails were renamed HOT_15V and HOT_-5V on 2026-12-28 to match HOT_3V3 and HOT_GND.
