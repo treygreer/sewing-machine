@@ -20582,7 +20582,7 @@
 	(wire (pts (xy 396.24 76.2) (xy 401.32 76.2)) (stroke (width 0) (type default)) (uuid "bc714c98-338f-49c2-b330-f41f0eea5412"))
 	(label "FAULT_LED" (at 401.32 76.2 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "b43e3fb8-a697-45ae-8a00-b092f3859bf4"))
 	(text "E. MCU: STM32G431CBT6 (sheet MCU, mcu.kicad_sch)" (exclude_from_sim no) (at 351 28 0) (effects (font (size 2 2)) (justify left bottom)) (uuid "09fed32e-e454-4a36-98ad-3ff696dcb6ba"))
-	(text "Bare STM32G431 on the MCU sheet; 3V3 comes from U7 there. SWD header J8, UART header J9." (exclude_from_sim no) (at 351 220 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "dc523589-785d-4a1b-95ce-2b8e9f084c46"))
+	(text "Bare STM32G431 on the MCU sheet; 3V3 comes from U7 there. STDC14 debug header J8." (exclude_from_sim no) (at 351 220 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "dc523589-785d-4a1b-95ce-2b8e9f084c46"))
 	(text "Reserved for Rev 0a field stage: PA6 field PWM, PA7 field current (spare, see PINMAP.md)." (exclude_from_sim no) (at 351 228 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "89b5a8aa-c7ff-474b-b092-79b33ae76a84"))
 	(sheet_instances
 		(path "/"

@@ -190,7 +190,7 @@ def main():
         extra.append('\t(wire (pts (xy %s %s) (xy %s %s)) (stroke (width 0) (type default)) (uuid "%s"))' % (x2, y, round(x2 + 5.08, 2), y, g.uid()))
         extra.append('\t(label "%s" (at %s %s 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "%s"))' % (net, round(x2 + 5.08, 2), y, g.uid()))
     for txt, x, y, size in (("E. MCU: STM32G431CBT6 (sheet MCU, mcu.kicad_sch)", 351, 28, 2),
-                            ("Bare STM32G431 on the MCU sheet; 3V3 comes from U7 there. SWD header J8, UART header J9.", 351, 220, 1.27),
+                            ("Bare STM32G431 on the MCU sheet; 3V3 comes from U7 there. STDC14 debug header J8.", 351, 220, 1.27),
                             ("Reserved for Rev 0a field stage: PA6 field PWM, PA7 field current (spare, see PINMAP.md).", 351, 228, 1.27)):
         extra.append('\t(text "%s" (exclude_from_sim no) (at %s %s 0) (effects (font (size %s %s)) (justify left bottom)) (uuid "%s"))'
                      % (txt, x, y, size, size, g.uid()))

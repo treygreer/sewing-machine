@@ -22,7 +22,7 @@ Unchanged and present: PA0, PA1, PA2/PA3 (LPUART1), PA4, PA8 (TIM1_CH1), PA12, P
 ## Debug probe
 - **ST-LINK-V3MINIE:** per ST's product page (as summarised by a web search, not yet opened directly): USB Type-C, STDC14 1.27 mm debug connector, VCP up to 15 Mbps. Full ST tool support. Prices seen: about EUR 10 (Farnell IE) to about $33 (element14 AU); Avnet US showed no stock. Check live.
 - **Raspberry Pi Debug Probe:** about $12-13 (SparkFun US), CMSIS-DAP, 3-pin JST-SH SWD plus 3-pin JST-SH UART, OpenOCD / pyOCD. Needs 3V3 SWD I/O.
-- Board side: 5-pin 2.54 mm SWD header (3V3, SWDIO, SWCLK, NRST, GND) plus a 3-pin UART header (TX, RX, GND) for LPUART1. Cold side only. Tag-Connect TC2030 footprints are in KiCad if a connector-less option is wanted later.
+- **Decision 2026-12-29: ST-LINK-V3MINIE.** The board has one STDC14 header (J8, 1.27 mm 2x7) carrying SWD, SWO, reset, the 3V3 reference and the VCP UART; the probe's own flat cable plugs straight in. See PINMAP.md. The earlier 5-pin SWD and 3-pin UART headers (J8, J9) were dropped. A Raspberry Pi Debug Probe would need an adapter.
 
 ## Hand-solder footprint
 KiCad 10 has no HandSolder variant for QFP. `tools/mk_lqfp48_hand.py` copies `Package_QFP:LQFP-48_7x7mm_P0.5mm` and lengthens every pad 0.6 mm outward (pad 0.3 x 2.075 mm), courtyard grown to match. Output: `hw/rev0/fp/sewing.pretty/LQFP-48_7x7mm_P0.5mm_HandSolder.kicad_mod` (the library still has to be added to a `fp-lib-table`).

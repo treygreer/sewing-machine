@@ -1,6 +1,6 @@
 # Rev 0 pin map (bare STM32G431CBT6, LQFP-48; branch `rev0-bare-g431`)
 
-Replaces the Nucleo-G491RE map (still in git history on `nucleo-top-mount`). The MCU is now soldered to the board, so there are no Morpho pins, solder bridges or on-board ST-LINK: programming is by an external SWD probe, telemetry by LPUART1 to a UART header.
+Replaces the Nucleo-G491RE map (still in git history on `nucleo-top-mount`). The MCU is now soldered to the board, so there are no Morpho pins, solder bridges or on-board ST-LINK: programming and telemetry are by an ST-LINK-V3MINIE on the STDC14 header J8 (SWD plus the LPUART1 virtual COM port).
 
 Sources, checked 2026-12-29:
 - **Pin numbers, package, which GPIOs are bonded out:** ST **DS12589 Rev 6** (`docs/datasheets/STM32G431xx_datasheet.pdf`), Table 12, LQFP48 column.
@@ -33,7 +33,7 @@ Everything else keeps its pin: PA0, PA1, PA2/PA3, PA4, PA8, PA12, PB6, PB7, PB10
 | Needle index | PB10 | 22 | EXTI10 (also TIM2_CH3) | Carried over |
 | Armature voltage sense | PB11 | 25 | ADC12_IN14 (read on ADC2) | **New**; datasheet text lists ADC12_IN14 on PB11 |
 | Heatsink NTC (optional, reserve) | PA4 | 12 | ADC2_IN17 | Carried over |
-| Telemetry TX / RX | PA2 / PA3 | 10 / 11 | LPUART1 TX/RX to the UART header | Carried over; now goes to the probe's COM pins, not an on-board ST-LINK |
+| Telemetry TX / RX | PA2 / PA3 | 10 / 11 | LPUART1 TX/RX to J8 pins 14 / 13 | Carried over; now goes to the probe's COM pins, not an on-board ST-LINK |
 | Fault LED (J7 pin 4) | PB13 | 27 | GPIO out | **New** |
 | Status LED (J7 pin 5) | PA12 | 34 | GPIO out (USB_DP is unused) | Carried over |
 | Needle mode UP (J7 pin 1, active low) | PB14 | 28 | GPIO in | **New** |
@@ -44,9 +44,9 @@ Everything else keeps its pin: PA0, PA1, PA2/PA3, PA4, PA8, PA12, PB6, PB7, PB10
 ## Fixed by the chip
 | Pin | LQFP48 | Needs |
 |---|---|---|
-| PA13 / PA14 | 37 / 38 | SWDIO / SWCLK to the SWD header; keep free |
+| PA13 / PA14 | 37 / 38 | SWDIO / SWCLK to J8 pins 4 / 6; keep free |
 | PB3 | 40 | SWO (optional trace to the header); keep free |
-| PG10-NRST | 7 | reset: 100 nF to GND, to the SWD header NRST |
+| PG10-NRST | 7 | reset: 100 nF to GND, to J8 pin 12 (NRST) |
 | PB8-BOOT0 | 45 | 10 k to GND (boots from flash); optional jumper to 3V3 for the system bootloader |
 | VDD (x3: pins 24, 36, 48), VSS (23, 35, 47) | | 100 nF at every VDD pin plus one 4.7 uF bulk |
 | VDDA / VREF+ / VSSA | 21 / 20 / 19 | VDDA from 3V3 through a ferrite or 10 ohm plus 1 uF and 100 nF; VREF+ tied to VDDA (ratiometric pedal reading; no on-board 3.25 V reference as on the Nucleo, so the old JP8 scale error is gone). The TMCS1123 is not ratiometric, so supply noise on VDDA shows in the current reading: keep this filter |
@@ -70,7 +70,21 @@ PA5, PA10, PA11, PA15, PB0, PB1, PB2, PB4, PB5, PB9, PC13-PC15, PF0, PF1 (PA11 i
 - Cycle-by-cycle limiting is also possible: comp3_out feeds TIM1 tim_ocref_clr2 (Table 272).
 - **Do not enable the COMP3 GPIO output** on PB7, which is also quadrature B.
 
-## Debug and programming connectors
-- **SWD header (5 pin, 2.54 mm):** 3V3, SWDIO (PA13), SWCLK (PA14), NRST, GND. SWO (PB3) optional on a 6th pin. Supply the probe's reference voltage from 3V3; the Pi Debug Probe needs 3V3 I/O.
-- **UART header (3 pin):** TX (PA2), RX (PA3), GND, for the probe's UART or a USB-serial adapter.
-- Both are on the cold side only.
+## Debug and programming connector (J8, STDC14)
+One 1.27 mm 2x7 header (`Connector_PinHeader_1.27mm:PinHeader_2x07_P1.27mm_Vertical`) in the ST **STDC14** pinout, for an **ST-LINK-V3MINIE** with its flat cable. Pin order is from KiCad's `Connector:Conn_ST_STDC14` symbol (which cites ST's document); **check it against UM2910 before ordering boards** (the UM2910 download failed on 2026-12-29).
+
+| STDC14 pin | Name | Board net |
+|---|---|---|
+| 1, 2 | reserved | NC |
+| 3 | VCC (target voltage reference) | +3V3 |
+| 4 | SWDIO | PA13 |
+| 5, 7 | GND | GND |
+| 6 | SWCLK | PA14 |
+| 8 | SWO | PB3 |
+| 9, 10 | JRCLK / JTDI | NC (SWD only) |
+| 11 | GNDDetect | GND |
+| 12 | NRST | PG10 / NRST |
+| 13 | VCP_RX (target RX) | PA3, LPUART1_RX |
+| 14 | VCP_TX (target TX) | PA2, LPUART1_TX |
+
+**VCP direction:** pin 13 is the target's receive line (driven by the probe) and pin 14 the target's transmit line, as KiCad types them. Confirm in UM2910. The former 2.54 mm SWD header and UART header are gone. Cold side only.
