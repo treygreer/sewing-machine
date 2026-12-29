@@ -26,3 +26,4 @@ Vendor PDFs used for this design. One large file is not committed:
 | STM32G431xx_datasheet.pdf | MCU | DS12589 Rev 6; G431CBT6 (LQFP48) is the bare-MCU candidate for the `rev0-bare-g431` branch |
 | Samtec_FTSH_through-hole-micro-header.pdf | J8 STDC14 header | FTSH-107-01-L-D-K: 0.40 mm square pins, 1.27 mm pitch, -K = keying shroud for the FFSD cable (Samtec F-224, Rev 11MAR25) |
 | ST_UM2910_STLINK-V3MINIE.pdf | J8 STDC14 pinout, probe | UM2910 Rev 5: STDC14 table 4 (page 11), pin types are from the probe side |
+| Diodes_AP2112.pdf | U7 3V3 regulator | AP2112 datasheet DS39724 Rev 2-2 (June 2017): SOT25 thermal resistance 184 C/W, no copper-area or layout guidance |

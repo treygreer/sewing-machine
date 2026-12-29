@@ -91,11 +91,11 @@
   ],
   "/MCU/UART_RX": [
    "J8.13",
-   "U6.11"
+   "U6.32"
   ],
   "/MCU/UART_TX": [
    "J8.14",
-   "U6.10"
+   "U6.31"
   ],
   "/MCU/VDDA": [
    "C36.1",
@@ -369,9 +369,6 @@
   "unconnected-(U3-VREF-Pad5)": [
    "U3.5"
   ],
-  "unconnected-(U6-PA10-Pad32)": [
-   "U6.32"
-  ],
   "unconnected-(U6-PA11-Pad33)": [
    "U6.33"
   ],
@@ -381,6 +378,12 @@
   "unconnected-(U6-PA15-Pad39)": [
    "U6.39"
   ],
+  "unconnected-(U6-PA2-Pad10)": [
+   "U6.10"
+  ],
+  "unconnected-(U6-PA3-Pad11)": [
+   "U6.11"
+  ],
   "unconnected-(U6-PA4-Pad12)": [
    "U6.12"
   ],
@@ -389,9 +392,6 @@
   ],
   "unconnected-(U6-PA7-Pad15)": [
    "U6.15"
-  ],
-  "unconnected-(U6-PA9-Pad31)": [
-   "U6.31"
   ],
   "unconnected-(U6-PB0-Pad16)": [
    "U6.16"

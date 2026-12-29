@@ -19,7 +19,9 @@ LQFP-48 does **not** bond out **PC2, PC4-PC9**, or ports D and E. Moved:
 | Needle mode DOWN | PC9 | **PB15** | any GPIO |
 | Set button | PC6 | **PA9** | any GPIO |
 
-Everything else keeps its pin: PA0, PA1, PA2/PA3, PA4, PA8, PB6, PB7, PB12, PA6, PA7.
+Everything else keeps its pin: PA0, PA1, PA4, PA8, PB6, PB7, PB12, PA6, PA7.
+
+**Second layout pass, 2026-12-29** (`tools/remap_uart.py`): J8 moved to the southeast, so the virtual-COM UART moved from PA2/PA3 (top edge) to USART1 on PA9/PA10 (bottom edge). Firmware uses USART1, not LPUART1. NRST stays on its fixed pin 7.
 
 **Layout remap, 2026-12-29** (after the MCU and connectors were placed; `tools/remap_mcu_pins.py`): the five UI signals moved to the top-right pins 2-6 in the order UP, DOWN, SET, FAULT, STATUS so their wires fan out to J7 and the LED resistors without crossing; INDEX to PB9 beside the tach pins; armature sense to PA5. PC13-PC15 are low-speed and weakly driven, so they carry only inputs (the active-low buttons); the LEDs are on PF0/PF1. The three button pins are EXTI lines 13/14/15, INDEX is EXTI9, so no two inputs share an EXTI line.
 
@@ -35,7 +37,7 @@ Everything else keeps its pin: PA0, PA1, PA2/PA3, PA4, PA8, PB6, PB7, PB12, PA6,
 | Needle index | PB9 | 46 | EXTI9 (also TIM4_CH4) | **Moved 2026-12-29** from PB10 (pin 22) to the tach side of the chip |
 | Armature voltage sense | PA5 | 13 | ADC2_IN13 (read on ADC2) | **Moved 2026-12-29** from PB11 (pin 25, bottom edge); verify ADC2_IN13 in CubeMX |
 | Heatsink NTC (optional, reserve) | PA4 | 12 | ADC2_IN17 | Carried over |
-| Telemetry TX / RX | PA2 / PA3 | 10 / 11 | LPUART1 TX/RX to J8 pins 14 / 13 | Carried over; now goes to the probe's COM pins, not an on-board ST-LINK |
+| Telemetry TX / RX | PA9 / PA10 | 31 / 32 | USART1 TX/RX (AF7) to J8 pins 14 / 13 | **Moved 2026-12-29** from PA2/PA3 (LPUART1) to the bottom edge, facing J8; goes to the probe's COM pins, not an on-board ST-LINK |
 | Fault LED (J7 pin 4) | PF0 | 5 | GPIO out | **Moved 2026-12-29** (was PB13) |
 | Status LED (J7 pin 5) | PF1 | 6 | GPIO out | **Moved 2026-12-29** (was PA12) |
 | Needle mode UP (J7 pin 1, active low) | PC13 | 2 | GPIO in (EXTI13) | **Moved 2026-12-29** (was PB14) |
@@ -62,7 +64,7 @@ Everything else keeps its pin: PA0, PA1, PA2/PA3, PA4, PA8, PB6, PB7, PB12, PA6,
 - Do not use PA6 or PA7 for anything else in Rev 0.
 
 ## Free after this map
-PA9, PA10, PA11, PA12, PA15, PB0, PB1, PB2, PB4, PB5, PB10, PB11, PB13, PB14, PB15 (PA11 is USB_DM, PA10 is USART1 RX; PA4 is the heatsink-NTC reserve, PB12 the spare break input). That is enough headroom for a field-stage input or two and a spare UART.
+PA2, PA3, PA11, PA12, PA15, PB0, PB1, PB2, PB4, PB5, PB10, PB11, PB13, PB14, PB15 (PA11 is USB_DM; PA2/PA3 can still be LPUART1 or USART2; PA4 is the heatsink-NTC reserve, PB12 the spare break input). That is enough headroom for a field-stage input or two and a spare UART.
 
 ## COMP3 over-current trip (unchanged; checked against RM0440 Rev 9 for the G4 family)
 - Non-inverting input: PA0 (COMP3_INP).
@@ -86,7 +88,7 @@ One 1.27 mm 2x7 header (`Connector_PinHeader_1.27mm:PinHeader_2x07_P1.27mm_Verti
 | 9, 10 | JRCLK / JTDI | NC (SWD only) |
 | 11 | GNDDetect | GND |
 | 12 | NRST | PG10 / NRST |
-| 13 | VCP_RX (target RX) | PA3, LPUART1_RX |
-| 14 | VCP_TX (target TX) | PA2, LPUART1_TX |
+| 13 | VCP_RX (target RX) | PA10, USART1_RX |
+| 14 | VCP_TX (target TX) | PA9, USART1_TX |
 
-**VCP direction (confirmed in UM2910 Table 4, types are from the probe side):** pin 13 T_VCP_RX is a probe output, so it drives the target's receive pin (PA3); pin 14 T_VCP_TX is a probe input, so it takes the target's transmit pin (PA2). The former 2.54 mm SWD header and UART header are gone. Cold side only.
+**VCP direction (confirmed in UM2910 Table 4, types are from the probe side):** pin 13 T_VCP_RX is a probe output, so it drives the target's receive pin (PA10); pin 14 T_VCP_TX is a probe input, so it takes the target's transmit pin (PA9). The former 2.54 mm SWD header and UART header are gone. Cold side only.
