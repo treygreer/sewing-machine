@@ -18,7 +18,7 @@ One microcontroller-based motor-control architecture that scales across three ma
 | Machine | Motor | Rating |
 |---|---|---|
 | Sailrite LS-1 | Series-wound universal, 2-pole (TM-1150) | 110 V, 1.5 A, 150 W in / 75 W out, ~6,000-6,600 RPM |
-| Brent wheel | Permanent-magnet DC | ~100 V, ~3-4 A, 1/3 HP |
+| Brent wheel | Permanent-magnet DC (probable) | about 100 V armature, 5-7 A, 1/2-3/4 HP (estimate from photos, 2026-12-30; see the wheel section) |
 | 10EE | Reliance Type T, frame CT-225, 3 HP, 60-min duty | Armature 230 V / 12 A; shunt field 115 V / 0.97 A; 1150-4000 RPM (field weakening) |
 
 The 10EE motor is stamped "shunt" but also has a light series stabilizing field (S1/S2).
@@ -157,7 +157,7 @@ My own engineering judgment, not from the Gemini conversation.
 2. **Sewing machine, single board spin:** a single **4-layer board with a bare STM32G491RET6 or G474RET6**, replacing the Nucleo.
    The user hand solders well (including 208-pin MQUAD EMCs on PixelFlow rasterizer boards), so the old 30-50 mil rule is relaxed to about **20 mil**.
    Dropping the dev board also removes the connector-longevity concern (see below).
-3. **Potter's wheel:** a variant of the same board. Build two boards from one spin, with the wheel-specific parts (higher current, Brent pedal, 1/3 HP motor) as population options. The user may back-fit the wheel's single-PCB design into the sewing machine for longevity.
+3. **Potter's wheel:** a variant of the same board. Build two boards from one spin, with the wheel-specific parts (higher current, Brent pedal, about 1/2-3/4 hp PM DC motor at 5-7 A; see the wheel section) as population options. The user may back-fit the wheel's single-PCB design into the sewing machine for longevity.
 4. **10EE lathe:** a whole new design, reusing the STM32G4 family and the portable control core.
 
 ### Nucleo connector and sensing notes (Rev 0 only)
@@ -281,16 +281,74 @@ All of this is cold side (3.3 V logic). All front-panel parts share one short ha
 - Nucleo power: a 12 V rail would exceed VIN's 7-12 V limit. Resolved by feeding **E5V from the 5 V rail** (set JP5 to E5V, pins 5-6; power the board before plugging in USB).
 - The Nucleo's ADC reference (JP8) may default to its on-board ~3.25 V reference. Set it to VDD for ratiometric pedal and current readings. Check on the physical board.
 
-## Potter's wheel (Brent, 1/3 hp PMDC): parts that differ from the sewing machine (note 2026-12-25)
-The sewing-machine parts are sized for about 1-2 A at the line. The wheel is a separate build; do not carry these over. Figures are estimates: read the motor nameplate (voltage, amps) first.
-- **Line current at full load:** about 4-5 A rms (about 250 W shaft, roughly 360 W in at 70% efficiency, power factor 0.6-0.7 with the bus capacitor).
-- **Fuse:** 2 A is too small; the 3.15 A noted earlier is borderline. Likely a 6.3 A slow-blow (T), chosen from the nameplate current.
-- **Inrush NTC:** the sewing machine part (RT1, TDK B57237S0509M000) is 5 A max, too small for 4-5 A continuous. Use a larger NTC, or a relay that bypasses it after start-up.
-- **Bridge (GBU8J-E3/45, 8 A):** adequate, but check heat sinking at 4-5 A.
-- **Inlet module (10 A, 120 VAC):** adequate.
-- **Q1 / D1 heat:** more loss at 4-5 A than at 1-2 A, so recheck the aluminum box heat sinking.
-- **Firmware current trip:** 12-15 A (the Brent value); fuse and trip do different jobs (wiring vs motor).
+## Potter's wheel (Brent, about 1/2 to 3/4 hp PM DC, 5-7 A): one board for both machines (rewritten 2026-12-30)
+Evidence is in `docs/potters-wheel/README.md`: the old controller is a triac (RCA T4120B, 15 A) plus a bridge feeding a permanent-magnet motor, so the motor is probably PM DC at about 100 V armature, 5-7 A (user confirmed 5-7 A as the working figure). The older 1/3 hp, 3-4 A estimate was too low. Still an inference: confirm with the motor's resistance and Brent/AMACO before the wheel build.
+
+**Goal (user, 2026-12-30):** one PCB for the sewing machine and the wheel, with different parts where needed, and the same footprints wherever possible. The sewing machine stays the first build (Rev 0).
+
+Numbers used below: Va 100 V on a 165 V bus (duty 0.61), drive efficiency 90%, power factor 0.65. All are estimates.
+
+| Quantity | 5 A | 7 A | Sewing machine |
+|---|---|---|---|
+| Motor power in | about 500 W | about 700 W | 150 W |
+| Line current, rms | about 7 A | about 10 A | 1-2 A |
+| Average bus current | 3.0 A | 4.2 A | under 1 A |
+| Q1 rms current | 3.9 A | 5.4 A | |
+| D1 rms current | 3.1 A | 4.4 A | |
+| 20 kHz ripple current in the bus caps | 2.4 A rms | 3.4 A rms | |
+
+### Parts: same footprint, different part (or no footprint at all)
+| Part | Sewing machine | Wheel | Footprint change? |
+|---|---|---|---|
+| Inlet module (panel) | 10 A (Corcom 4-6609959-3, fuse, switch, filter) | 15 A. Candidates: Schurter 5120.1007.0 (15 A, 250 V, filtered, fuse drawer ordered separately, no switch) or 5110.1543.1 (15 A, 125 V, snap-in, quick-connect, no fuse or switch); a 15 A part with fuse and switch together was not found. Cutouts differ; confirm on the datasheet | No: panel part, wired with quick-connects |
+| Line fuse (in the inlet module) | T2A | about 12 A slow-blow, within the wall circuit; 5x20 mm fuses may not reach 12 A slow-blow, so check the holder (1/4 x 1-1/4 in is the alternative) | No |
+| RT1 inrush NTC | 5 A, 14.5 mm disc, 7.5 mm pitch | a larger NTC rated 10 A or more (no such part found at 7.5 mm pitch: TDK S237 tops out well below 10 A), soldered to RT1's two through-hole pads with short leads or mounted on the wall; needs max switchable capacitance of about 940 uF at 120 V and an energy rating above about 16 J (0.5 x 940 uF x 187 V squared). Alternative: leave RT1's pads for a wire to an external bypass relay | No board change: RT1 is two through-hole pads, so a bigger part wires in. Select from the TDK inrush selector; unverified |
+| BR1 | GBU8J (8 A) | same GBU8J, bolted to the wall through its insulating pad (corrected 2026-12-30: the 8 A rating is average current; the wheel's average is about 4.2 A and the part dissipates about 7-8 W at 7 A. Vishay's GBU8 datasheet gives Vf under 1.0 V per diode at 8 A and a typical junction-to-case 4.0 C/W, so with an assumed 2-3 C/W for the pad the junction sits about 50 C above the wall; fine, but less margin than first estimated. A same-case GBU10 or GBU15 might have a bigger die and a lower Vf; their datasheets were not found, so unverified. A lower-Vf bridge in the same case saves about 1 W per 0.1 V, so it is a small gain) | No |
+| Q1 (TO-220-3) | SIHP15N50E, 0.28 ohm | a 600-650 V TO-220 part at about 0.1 ohm: candidate Infineon IPP60R099P7 (650 V, 99 mohm max, 77 mohm typ, 180 mohm at 150 C, Qg 45 nC) or IPP65R095C7 (700 V, 95 mohm, Qg 45 nC); at 5.4 A rms and about 0.15 ohm hot, conduction loss is about 4-5 W instead of about 15 W for the SIHP15N50E (hot Rds about 0.5 ohm) | No: still TO-220-3, G-D-S pinout. Check the 1ED3121 drive current for 45 nC at 20 kHz, and the IPP datasheet (the figures above came from the TO-247 and FullPAK versions) |
+| D1 (TO-220-2) | STPSC10G065DY, 10 A | same part works (about 2.7 A average at 7 A); a 16-20 A part is the same footprint if needed | No |
+| C1 + C9 (snap-in 35 mm, 470 uF 450 V) | C1 populated (B43548B5477M060, ripple 3.38 A at 105 C); C9 DNP | both populated, same part so each takes half the ripple (about 6.8 A at 105 C, more at cabinet temperatures); 120 Hz ripple at 7 A is estimated at 5-7 A rms | Decided 2026-12-30: C9 added as a second footprint (see the C9 note below). Higher-ripple single cans were searched: no 35 mm 450 V snap-in beats about 3.4 A, so two cans |
+| C2 (box film, 2.2 uF, P15) | same | same, check the ripple rating against 3.4 A rms at 20 kHz | No |
+| J1, J2 (Phoenix MKDS 1,5, 17.5 A) | same | same, wire up to 1.5 mm2 (16 AWG) | No |
+| U3 current sensor (TMCS1123B4, 100 mV/A, 1.65 V at zero) | same | same, range about +-16 A; the 12-15 A trip fits | No, but confirm primary pad current rating in the datasheet |
+| Firmware | Sailrite series motor, current trip 5-6 A | PM DC at about 100 V, trip 12-15 A | n/a |
+
+### Trace audit of `sewing-rev0.kicad_pcb` (2026-12-30)
+Read with pcbnew (script: scratchpad only, nothing saved to the repo). The board is 2-layer, 1 oz. Capacity from IPC-2221 for external copper, which is conservative: a 3 mm trace carries 5.3 A at a 10 C rise, 7.2 A at 20 C, 8.6 A at 30 C. Width needed at 1 oz for a 20 C rise: 2.9 mm at 7 A, 4.7 mm at 10 A (4.4 mm at 7 A for a 10 C rise).
+
+**Update, saved board at 16:23 on 2026-12-30 (DRC clean: 0 violations, 0 unconnected; the tables below were first filled at 16:19, only Net-(BR1-Pad3) changed since):** the first audit (earlier the same day) found every power trace at 3 mm. Since then `/N` was widened to 5 mm over long runs, `Net-(J2-Pin_2)` (motor M-) is 5 mm for about 137 mm, `/VSW` is mostly 5 mm (95 mm, 3 mm for the other 29.5 mm), VBUS has 5 mm sections (62 mm) from the bridge east to D1, and `/L_F` now has parallel 3 mm runs on the top and bottom layers from J1.2 to RT1.1. The 1 mm `/L_F` and `/N` segments feed PS1 (small current) and the 1 mm `/VSW` bits are the R22 sense branch, so they don't matter. The table below is the first audit's verdict with the 16:19 status in the last column.
+
+**Copper model (second pass, same day):** each hot net, including the HOT_GND pours, vias and pads, was rasterised at 0.5 mm (1 oz, 20 C, script in the scratchpad only) and solved as a resistor grid for the 7 A wheel currents: 4.2 A average motor return, 10 A rms 120 Hz charging pulses, 5.4 A at 20 kHz. Limits: diagonal tracks are drawn about 17% too narrow, current crowds at pad edges and bends (overstates peaks), the temperatures use the single-trace IPC formula (overstates pours), and the currents are estimates. Results:
+- **HOT_GND:** motor return 19 mV and 0.08 W, 20 kHz loop 6 mV and 0.03 W, charging pulses 41 mV and 0.41 W. No hot spot except a small pad-edge crowding at x 67-71, y 145-147 (next to BR1.2, about 4 A/mm). An earlier pinch (the pour reduced to a 3-4 mm band by the void around the VBUS tracks, 48-57 mV and 0.53 W) was relieved by the later edits.
+- **Net-(BR1-Pad3) (RT1.2 to BR1.3), 16:23:** now a single route (decided 2026-12-30): top layer only, 5 mm for about 164 mm, with a 3 mm neck of about 5 mm at the BR1.3 pad (no room for 5 mm between the bridge pads at the 0.6 mm hot clearance); no vias, nothing on the bottom. All 10 A on one 5 mm layer is about 18 C (about 28 C at a 12 A trip). The only spot above 20 C is the 3 mm neck at the pad (about 3.3 A/mm nominal, short). The other modelled flags (3-4 A/mm) sit at the 45 degree bends, where the model crowds current; nominal there is about 2 A/mm. Earlier it was two 3 mm routes splitting 5.9 A and 4.1 A (about 13 C and 6 C).
+- **VBUS:** the 3 mm bottom-layer branch from BR1.1 north to C1.1 (x 60.4, y 134 to 118.6, then a dogleg through the C27 pad at (63, 116) to x 59, up to y 92) carries about 6.3 A of the 10 A pulses (C9 is fed from the east side, from D1 and C2, and only partly through C1). About 15 C nominal; the dogleg bends at (59, 112), (63, 116) and (60.5, 118.5) concentrate the current, so up to about 25-30 C locally. The east 5 mm run from BR1.1 to D1 carries about 3.4 A and the feed to C9 about 3.7 A: fine. Motor current out of J2.1 (average): fine.
+- **/L_F:** fixed, about 8 C nominal (modelled peaks of 2.9 A/mm at the pad corners).
+- **/N and Net-(J2-Pin_2):** no hot spot.
+
+| Net | What it carries | Copper as routed | Verdict at 5 A | Verdict at 7 A | Status 16:19 |
+|---|---|---|---|---|---|
+| /N (line neutral, J1.1 to BR1.4) | line rms | 3 mm on both layers, 8 parallel 0.6 mm vias | fine | fine (both layers share the current) | Now also 5 mm over long runs: fine |
+| /L_F (line, J1.2 to RT1.1) | line rms: 7 A / 10 A | first audit: 3 mm on one layer per section, no vias | about 10-20 C rise | about 40 C rise at 10 A: too hot | Fixed: parallel 3 mm on top and bottom, about 8 C at 10 A |
+| Net-(BR1-Pad3) (line, RT1.2 to BR1.3) | line rms: 7 A / 10 A | single top-layer route, 5 mm for about 164 mm plus a 3 mm neck of about 5 mm at the BR1.3 pad, no vias | about 6 C | about 18 C at 10 A (28 C at a 12 A trip) | Changed 16:23 from two 3 mm routes; acceptable, the 3 mm neck at the pad is the only part above 20 C |
+| VBUS (BR1, C1, C9, D1, R1, J2.1) | bridge and cap pulses, motor current to J2.1 | 3 mm, about 195 mm bottom plus 40 mm top to C9, no vias | about 10-15 C | 20-40 C: marginal to too hot | East run to D1 is 5 mm and fine. The 3 mm C1 branch (about 6.3 A of the pulses) is about 15 C, up to 25-30 C at the dogleg through the C27 pad: widen to 5 mm or straighten it. C9 is fed from the east (D1/C2 side), not through C1 |
+| Net-(J2-Pin_2) (motor M- to U3) | armature current, DC | 5 mm on the top for about 137 mm, 3 mm for about 35 mm | about 9 C | about 19 C at 3 mm, under 10 C at 5 mm | Widened: fine |
+| /VSW (Q1, D1, U3.2) | armature current | mostly 3 mm on the top, a 5 mm section, a 1 mm bottom sense branch | about 9 C | about 19 C: acceptable, no margin | Now mostly 5 mm (95 mm), 3 mm for 29.5 mm: fine |
+| HOT_GND | Q1 source return, bridge and cap return | large bottom pour plus small top zones, through-hole source pad, 8 large and 14 small vias | fine | fine | Fine: 19-41 mV drops, 0.08-0.41 W; only pad-edge crowding at BR1.2 |
+| Cold side, signals, 15 V and 5 V rails | under 1 A | 0.2-0.5 mm | fine | fine | Not re-checked |
+
+Conclusion (16:19): the board as routed now carries the 7 A wheel case within about 15 C on every net, with one remaining item: the 3 mm VBUS branch to C1 and its dogleg through the C27 pad (up to 25-30 C locally). `/L_F`, Net-(BR1-Pad3), HOT_GND, the armature path and `/N` are acceptable. No footprint has to change except C9, which is added. Open: widen or straighten the C1 branch; measure real temperatures at bring-up.
+
+**C9 (second bus capacitor, added 2026-12-30):** a second D35 P10 snap-in at (90.1, 70.5), VBUS to HOT_GND, pads in line with C1's (pitch 10 mm, horizontal). Populate C1 only for the sewing machine, C1 and C9 (same part) for the wheel. The cans are round: centres 37.8 mm apart against 35 mm diameter, so a gap of about 2.8 mm (tight; the footprints have no courtyard, so DRC does not see the rectangle overlap). The wheel's RT1 and inrush limit must suit about 940 uF.
+
+**DRC (saved file, 16:19):** 0 violations, 0 unconnected pads, 0 footprint errors. (At 15:27 there were 10 violations from half-finished 5 mm VBUS edits, and at 16:06 a dangling stub on Net-(BR1-Pad3); both were fixed in later saves.)
+
+### Copper options (written before the 5 mm widening and the /L_F parallel runs; most are now done, what is left is the VBUS branch to C1 listed above)
+1. Add a second copper layer under each single-layer power run (/L_F, VBUS, Net-(J2-Pin_2), VSW top run) with 0.6 mm vias every 10-15 mm. The bottom pours would have to give way, with the 0.6 mm hot-net clearance kept.
+2. Open the solder mask along those runs so the wheel build can flood them with solder or lay 14-16 AWG bare wire on them. This costs nothing for the sewing machine and keeps one layout. Check that the mask openings don't shrink creepage to cold-side copper.
+3. Widen the runs where room allows (7 A at a 20 C rise needs 2.9 mm single-layer, so 3 mm is already enough for the armature paths if the 20 C rise is accepted; /L_F at 10 A needs about 4.1 mm).
+
+### Other wheel requirements (carry-over from the 2026-12-25 note, still valid)
 - **Wet environment:** sealed box with gaskets and glands, no vent holes on top, mounted off the floor, drip loops, GFCI outlet. Check the inlet module's filter leakage current (Y capacitors) against the GFCI trip threshold.
+- **Mains and a 15 A branch circuit:** about 10 A rms at 7 A is most of a 15 A wall circuit. Keep the fuse below the circuit rating.
 - **Open:** nameplate current and voltage, motor Ra/La/Ke/J, and whether the existing connector and cord suit the wheel's motor current.
 
 ## 10EE path (deferred)
@@ -323,7 +381,7 @@ an analog SCR phase-angle drive with back-EMF/IR compensation and no tach. The c
 
 - **50 uF film DC-link cap looks too small.** At about 0.9 A average bus current, 120 Hz ripple is roughly
   I / (2 f C) = 0.9 / (120 x 50 uF), about 150 V. The bus would sag far below the motor's needs each half-cycle, and the Brent at
-  3-4 A is worse. The Gemini claim that the universal motor "doesn't mind" is doubtful. Size it from ripple and peak-current requirements
+  5-7 A wheel is worse. The Gemini claim that the universal motor "doesn't mind" is doubtful. Size it from ripple and peak-current requirements
   (hundreds of uF) or accept a long-life electrolytic.
 - **Series current sensor placement:** the TMCS1100 sits between motor negative and SW_NODE, so its primary swings with
   the 20 kHz switch node. Check its isolation and common-mode (CMTI) limits for this location against the datasheet.
