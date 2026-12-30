@@ -4480,7 +4480,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "sewing-rev0:UCC5320SC"
+		(symbol "sewing-rev0:1ED3121MC12H"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -4496,7 +4496,7 @@
 					)
 				)
 			)
-			(property "Value" "UCC5320SCDWVR"
+			(property "Value" "1ED3121MC12HXUMA1"
 				(at 0 -7.62 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -4517,7 +4517,7 @@
 					)
 				)
 			)
-			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/ucc5320.pdf"
+			(property "Datasheet" "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8409/1ED3120MC12HXUMA1.pdf"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -4528,7 +4528,7 @@
 					)
 				)
 			)
-			(property "Description" "Reinforced-isolation (5 kVrms, 8.5 mm DWV) single-channel gate driver, split outputs, 12 V UVLO, 8-SOIC wide"
+			(property "Description" "Reinforced-isolation (VDE 0884-11, over 8 mm creepage, 5.7 kVrms UL) single-channel gate driver, split outputs, UVLO 10.5/12.5 V, PG-DSO-8 300 mil"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -4539,7 +4539,7 @@
 					)
 				)
 			)
-			(symbol "UCC5320SC_0_1"
+			(symbol "1ED3121MC12H_0_1"
 				(rectangle
 					(start -7.62 6.35)
 					(end 7.62 -6.35)
@@ -4552,7 +4552,7 @@
 					)
 				)
 			)
-			(symbol "UCC5320SC_1_1"
+			(symbol "1ED3121MC12H_1_1"
 				(pin power_in line
 					(at -12.7 3.81 0)
 					(length 5.08)
@@ -4635,7 +4635,7 @@
 							)
 						)
 					)
-					(number "5"
+					(number "8"
 						(effects
 							(font
 								(size 1 1)
@@ -4646,7 +4646,7 @@
 				(pin output line
 					(at 12.7 1.27 180)
 					(length 5.08)
-					(name "OUTH"
+					(name "OUT-"
 						(effects
 							(font
 								(size 1 1)
@@ -4664,7 +4664,7 @@
 				(pin output line
 					(at 12.7 -1.27 180)
 					(length 5.08)
-					(name "OUTL"
+					(name "OUT+"
 						(effects
 							(font
 								(size 1 1)
@@ -4689,7 +4689,7 @@
 							)
 						)
 					)
-					(number "8"
+					(number "5"
 						(effects
 							(font
 								(size 1 1)
@@ -10986,7 +10986,7 @@
 				)
 			)
 		)
-		(property "Value" "10R turn-on"
+		(property "Value" "4R7 turn-off"
 			(at 137.16 168.656 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13426,7 +13426,7 @@
 		)
 	)
 	(symbol
-		(lib_id "sewing-rev0:UCC5320SC")
+		(lib_id "sewing-rev0:1ED3121MC12H")
 		(at 73.66 175.26 0)
 		(unit 1)
 		(body_style 1)
@@ -13446,7 +13446,7 @@
 				)
 			)
 		)
-		(property "Value" "UCC5320SCDWVR"
+		(property "Value" "1ED3121MC12HXUMA1"
 			(at 73.66 182.88 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16755,7 +16755,7 @@
 				)
 			)
 		)
-		(property "Value" "4R7 turn-off"
+		(property "Value" "10R turn-on"
 			(at 137.16 178.816 90)
 			(show_name no)
 			(do_not_autoplace no)

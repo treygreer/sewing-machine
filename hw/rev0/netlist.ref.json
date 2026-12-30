@@ -226,7 +226,7 @@
    "C29.2",
    "PS2.5",
    "R26.2",
-   "U1.8"
+   "U1.5"
   ],
   "HOT_15V": [
    "C23.1",
@@ -234,7 +234,7 @@
    "C6.1",
    "PS2.7",
    "R18.1",
-   "U1.5",
+   "U1.8",
    "U5.3"
   ],
   "HOT_3V3": [
@@ -316,13 +316,13 @@
    "R6.2",
    "U1.2"
   ],
-  "Net-(U1-OUTH)": [
-   "R2.1",
-   "U1.6"
-  ],
-  "Net-(U1-OUTL)": [
+  "Net-(U1-OUT+)": [
    "R3.1",
    "U1.7"
+  ],
+  "Net-(U1-OUT-)": [
+   "R2.1",
+   "U1.6"
   ],
   "Net-(U4-INP)": [
    "C20.1",
@@ -661,7 +661,7 @@
    "Resistor_SMD:R_0805_2012Metric"
   ],
   "R2": [
-   "10R turn-on",
+   "4R7 turn-off",
    "Resistor_SMD:R_0805_2012Metric"
   ],
   "R20": [
@@ -693,7 +693,7 @@
    "Resistor_SMD:R_1206_3216Metric"
   ],
   "R3": [
-   "4R7 turn-off",
+   "10R turn-on",
    "Resistor_SMD:R_0805_2012Metric"
   ],
   "R30": [
@@ -749,7 +749,7 @@
    "Varistor:RV_Disc_D15.5mm_W5.4mm_P7.5mm"
   ],
   "U1": [
-   "UCC5320SCDWVR",
+   "1ED3121MC12HXUMA1",
    "Package_SO:SOIC-8_7.5x5.85mm_P1.27mm"
   ],
   "U3": [

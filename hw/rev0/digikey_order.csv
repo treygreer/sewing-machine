@@ -1,5 +1,4 @@
 Quantity,Part Number,Customer Reference
-2,497-19473-ND,U6 STM32G431CBT6 LQFP-48 (1 + 1 spare) [price and stock from search snippets 2026-12-29: confirm on the US page]
 2,612-FTSH-107-01-L-D-K-ND,J8 STDC14 debug header Samtec FTSH-107-01-L-D-K through-hole 2x7 1.27 mm (1 + 1 spare) [DigiKey page 2026-12-29: 2669 in stock; $3.53]
 3,AP2112K-3.3TRG1DICT-ND,U7 AP2112K-3.3 3.3 V LDO SOT-23-5 (1 + spares) [from search listing 2026-12-29; confirm]
 3,SIHP15N50E-GE3-ND,Q1 500 V MOSFET [verified]
@@ -46,8 +45,8 @@ Quantity,Part Number,Customer Reference
 1,EG5136-ND,S1 needle mode toggle ON-OFF-ON E-Switch [function and actuator not verified]
 1,2223-PB5-M-R-R-67-ND,S2 SET pushbutton Same Sky 12 mm [momentary action not verified]
 10,WM3734CT-ND,Molex 0190030020 0.187 in female quick-connect straight 18-22 AWG insulated [240 in stock; $0.455 at 10]
-3,UCC5320SCDWVR,"U1 reinforced gate driver SOIC-8 wide DWV (1 + 2 spare) [price and stock not checked; DigiKey number unknown, MPN match]"
+3,448-1ED3121MC12HXUMA1CT-ND,"U1 Infineon 1ED3121MC12H reinforced gate driver PG-DSO-8 300 mil (1 + 2 spare) [DigiKey page 2026-12-30: 3442 in stock; $2.58; 52 week factory lead time]"
 3,TMCS1123B4AQDVGR,U3 reinforced Hall current sensor SOIC-10 DVG (1 + 2 spare) [price and stock not checked]
 2,MGJ2D051505SC,"PS2 Murata 5 V in, +15/-5 V out, 5.2 kVDC SIP-7 (1 + 1 spare) [stock not checked; footprint is still a placeholder: check before soldering]"
-3,0452001.MRL,"F2 1.25 A slow-blow 1812 fuse for PS2 input (candidate, UL-recognised anti-surge 125 V or more; verify before ordering)"
+3,04431.25ERE,"F2 1.25 A slow-blow fuse for PS2 input, Littelfuse 0443 series (candidate: confirm slow-blow, UL recognition, 250 V and case size on the datasheet before ordering; 0452001.MRL was a 1 A fast-acting part)"
 10,RC1206FR-071KL,R26 1k 1206 -5 V minimum load [MPN not checked]
