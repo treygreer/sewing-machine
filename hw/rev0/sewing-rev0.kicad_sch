@@ -5434,16 +5434,6 @@
 	)
 	(wire
 		(pts
-			(xy 142.24 260.35) (xy 142.24 265.43)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "05227c61-1b7c-4b98-a5ea-40218569ab03")
-	)
-	(wire
-		(pts
 			(xy 39.37 344.17) (xy 39.37 346.71)
 		)
 		(stroke
@@ -6844,16 +6834,6 @@
 	)
 	(wire
 		(pts
-			(xy 35.56 58.42) (xy 40.64 58.42)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8c5be629-64a7-47f9-8b66-f1415516bed5")
-	)
-	(wire
-		(pts
 			(xy 280.67 53.34) (xy 284.48 53.34)
 		)
 		(stroke
@@ -7364,16 +7344,6 @@
 	)
 	(wire
 		(pts
-			(xy 40.64 58.42) (xy 40.64 93.98)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ba2d8e6f-173e-4a35-8543-e6aec576c8b9")
-	)
-	(wire
-		(pts
 			(xy 210.82 172.72) (xy 218.44 172.72)
 		)
 		(stroke
@@ -7591,16 +7561,6 @@
 			(type default)
 		)
 		(uuid "cf92decb-863a-46c1-ae61-177334f0207d")
-	)
-	(wire
-		(pts
-			(xy 142.24 252.73) (xy 142.24 247.65)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d22317c5-2e7c-4b5a-b9b0-2386e74ef966")
 	)
 	(wire
 		(pts
@@ -8112,16 +8072,6 @@
 		)
 		(uuid "2a162c1c-370e-473b-bab8-3511e6289cbf")
 	)
-	(label "PE"
-		(at 142.24 247.65 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "2e05f2da-719b-4337-b4bd-2a1a5276ebb4")
-	)
 	(label "PEDAL"
 		(at 326.39 50.8 0)
 		(effects
@@ -8251,16 +8201,6 @@
 			(justify left bottom)
 		)
 		(uuid "76d6cbd2-b2ec-474f-8b96-349f33ab5885")
-	)
-	(label "PE"
-		(at 40.64 88.9 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "8024f25b-b7c4-4ca2-bae3-6ac6f58ff257")
 	)
 	(label "MODE_DOWN"
 		(at 477.52 81.28 0)
@@ -9476,7 +9416,7 @@
 				)
 			)
 		)
-		(property "Value" "PE lug"
+		(property "Value" "GND lug (PE)"
 			(at 48.26 96.52 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9486,7 +9426,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical"
+		(property "Footprint" "sewing:TerminalBlock_Phoenix_MKDS-1,5-1-5.08_1x01_P5.08mm_Horizontal"
 			(at 48.26 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -13337,7 +13277,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 142.24 265.43 0)
+		(at 40.64 93.98 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13345,9 +13285,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "7c754028-f56e-442c-818b-ad474a769492")
-		(property "Reference" "#PWR057"
-			(at 142.24 265.43 0)
+		(uuid "95fa360d-3b41-42c8-95b8-c34b799f497a")
+		(property "Reference" "#PWR102"
+			(at 40.64 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13358,7 +13298,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 142.24 270.2 0)
+			(at 43.18 98.75 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13369,7 +13309,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 142.24 265.43 0)
+			(at 40.64 93.98 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13379,7 +13319,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 142.24 265.43 0)
+			(at 40.64 93.98 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13389,7 +13329,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 142.24 265.43 0)
+			(at 40.64 93.98 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13399,12 +13339,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "59688233-457b-430b-8162-b8efb60cb493")
+			(uuid "75ace41d-a785-403b-9f7d-037dcf7a07b4")
 		)
 		(instances
 			(project "sewing-rev0"
 				(path "/da5a1e6a-2605-436b-a30c-1027586d5c0a"
-					(reference "#PWR057")
+					(reference "#PWR102")
 					(unit 1)
 				)
 			)
@@ -18216,8 +18156,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector_Generic:Conn_01x03")
-		(at 30.48 55.88 0)
+		(lib_id "Connector_Generic:Conn_01x02")
+		(at 30.48 53.34 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
@@ -18237,7 +18177,7 @@
 				)
 			)
 		)
-		(property "Value" "AC IN: L / N / PE"
+		(property "Value" "AC IN: L / N"
 			(at 30.48 60.96 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18247,7 +18187,7 @@
 				)
 			)
 		)
-		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal"
+		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
 			(at 30.48 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -18284,9 +18224,6 @@
 		)
 		(pin "2"
 			(uuid "cfac77cb-0ac3-48c4-9007-6e18610e33cd")
-		)
-		(pin "3"
-			(uuid "2bf69d7d-0304-45f8-b015-4e5cdd42d1ed")
 		)
 		(instances
 			(project "sewing-rev0"
@@ -20054,86 +19991,6 @@
 			(project "sewing-rev0"
 				(path "/da5a1e6a-2605-436b-a30c-1027586d5c0a"
 					(reference "#PWR025")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 142.24 256.54 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "f934158e-3eb9-4d58-80f0-21cd0387a70c")
-		(property "Reference" "R17"
-			(at 138.43 248.92 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "0R GND-PE link"
-			(at 138.43 265.54 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
-			(at 142.24 256.54 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 142.24 256.54 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 142.24 256.54 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "772eca79-34f8-4170-8083-6dee1cf24bf7")
-		)
-		(pin "2"
-			(uuid "a13f1176-5c1b-4a80-94c7-9bc96887ce94")
-		)
-		(instances
-			(project "sewing-rev0"
-				(path "/da5a1e6a-2605-436b-a30c-1027586d5c0a"
-					(reference "R17")
 					(unit 1)
 				)
 			)

@@ -122,11 +122,6 @@
    "PS1.1",
    "RV1.2"
   ],
-  "/PE": [
-   "J1.3",
-   "J6.1",
-   "R17.1"
-  ],
   "/PEDAL": [
    "C10.1",
    "R7.2",
@@ -204,13 +199,13 @@
    "J3.3",
    "J4.5",
    "J4.6",
+   "J6.1",
    "J7.6",
    "J8.11",
    "J8.5",
    "J8.7",
    "PS1.3",
    "PS2.2",
-   "R17.2",
    "R33.2",
    "R5.2",
    "R8.2",
@@ -590,8 +585,8 @@
    "Fuse:Fuse_1812_4532Metric"
   ],
   "J1": [
-   "AC IN: L / N / PE",
-   "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal"
+   "AC IN: L / N",
+   "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
   ],
   "J2": [
    "MOTOR 1=M+ 2=M-",
@@ -606,8 +601,8 @@
    "Connector_JST:JST_XH_B6B-XH-A_1x06_P2.50mm_Vertical"
   ],
   "J6": [
-   "PE lug",
-   "Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical"
+   "GND lug (PE)",
+   "sewing:TerminalBlock_Phoenix_MKDS-1,5-1-5.08_1x01_P5.08mm_Horizontal"
   ],
   "J7": [
    "FRONT PANEL",
@@ -656,10 +651,6 @@
   "R16": [
    "330R",
    "Resistor_SMD:R_0805_2012Metric"
-  ],
-  "R17": [
-   "0R GND-PE link",
-   "Resistor_SMD:R_1206_3216Metric"
   ],
   "R18": [
    "2k2 min load",
