@@ -46,7 +46,7 @@ Decision for the owner: confirm the standard first. The clause numbers and limit
 | FET shorted on | The motor then sees full bus voltage with no electronic protection. The fuse is the only protection; confirm its rating and speed and that it fits both the motor and the thermal limits. Standards usually require a single-fault test of this | open |
 | Motor stall | Trip at about 5 to 6 A; temperature and the fuse need to be shown | open |
 | Fuse position | The inlet module holds a single fuse; check which conductor it protects and whether line and neutral must both be fused | open |
-| MOV | The schematic has MOV-14D241K but the notes say V150LA20AP (a 150 V part). **Reconcile.** A 240 V part on a 120 V line gives little clamping. The "thermal fuse" is only a note on the schematic part | open |
+| MOV | RV1 is the Bourns MOV-14D241K (150 VAC class), decided 2026-12-30 over a 130 VAC part because high line is about 132 V rms. Footprint now on the board across L and N. Check the datasheet clamp voltage (about 390 to 400 V, from memory) against the 450 V bus cap. The "thermal fuse" is still only a note on the schematic part | partial |
 | Controller reset / hang | 10 k pull-down on the PWM line, watchdog, fail-safe pedal reading (open pedal reads 0 V = stop) | done in design |
 | Runaway on pedal or tach fault | Out-of-range sense inputs should trip a fail-safe, not read as zero | partial |
 | Firmware safety | If the lab rules the firmware is a safety function, UL 60730-1 expects specific software measures (self-test, redundancy). For a hobby build, document that hardware limits stand alone | open |
