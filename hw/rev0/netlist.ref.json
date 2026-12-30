@@ -123,7 +123,6 @@
    "RV1.2"
   ],
   "/PE": [
-   "C15.1",
    "J1.3",
    "J6.1",
    "R17.1"
@@ -182,7 +181,6 @@
    "C11.2",
    "C12.2",
    "C13.2",
-   "C15.2",
    "C16.2",
    "C17.2",
    "C18.2",
@@ -455,10 +453,6 @@
    "1n",
    "Capacitor_SMD:C_0805_2012Metric"
   ],
-  "C15": [
-   "4n7 Y2 250VAC",
-   "Capacitor_THT:C_Disc_D7.0mm_W2.5mm_P5.00mm"
-  ],
   "C16": [
    "4u7 (input)",
    "Capacitor_SMD:C_0805_2012Metric"
@@ -664,7 +658,7 @@
    "Resistor_SMD:R_0805_2012Metric"
   ],
   "R17": [
-   "1M GND-PE bleed",
+   "0R GND-PE link",
    "Resistor_SMD:R_1206_3216Metric"
   ],
   "R18": [

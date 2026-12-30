@@ -207,7 +207,7 @@ My own engineering judgment, not from the Gemini conversation.
 ### Bring-up checklist
 
 **0. Insulation checks with a megger, before any mains power (do these with the controller board disconnected).**
-- **Never connect the board:** 500 V across the semiconductors, the Y capacitor (C15) or the isolated parts can destroy them. Disconnect the motor and cord from the board first. Discharge anything you tested before touching it.
+- **Never connect the board:** 500 V across the semiconductors or the isolated parts can destroy them. Disconnect the motor and cord from the board first. Discharge anything you tested before touching it.
 - **Motors:** each winding to the frame at 500 V DC (500-1000 V for the 240 V lathe motor): the wheel motor, the Sailrite motor and the 10EE motor. Armature and field separately, brushes lifted if you can. Aim for hundreds of megohms or more; a reading that is only a few megohms, or that falls while the voltage is applied, means damp or carbon-tracked insulation. Do the 10EE motor before anything else on the lathe.
 - **Map the inlet module tabs first (before any wiring, unplugged):** the TE Corcom 4-6609959-3 (kept 2026-12-25) shows four rear blades in its CAD, which appear to come from its voltage-selection hardware (interconnection block / conversion clip). With the selector in the 115 V position and the switch on, use continuity to find which rear tabs connect to the C14 line, neutral and earth blades. Mark them and wire only those to J1; leave the others open and insulated, or jumpered exactly as the datasheet shows for 115 V. Then continue with the checks below.
 - **Cord, inlet and box:** with the switch on, L and N to PE (the box) at 500 V. Check that the inlet's earth tab really is bonded to the box (continuity, not megohms).
@@ -340,3 +340,7 @@ an analog SCR phase-angle drive with back-EMF/IR compensation and no tach. The c
 - Rev 0 schematic: drawn (see `hw/README.md`). Open choices: bus-cap type and size (about 400 uF equivalent), FET voltage margin (consider 300-400 V parts).
 - Create project symbol/footprint libraries for parts missing from stock KiCad: TMCS1100, UCC5350, DRV5023, SIHP15N50E, STPSC10G065DY, V150LA20AP, ROE-0515S (footprint).
 - Count the 10EE spindle-lock teeth; borrow a megger and run the armature tests.
+
+## PE tied to cold GND (2026-12-29)
+
+PE (inlet earth J1.3, lug J6) is now tied directly to the cold GND through R17, a 0 ohm 1206 link. The 1M bleed and the 4n7 Y2 cap C15 are gone. Why a link and not a track: the moat keepouts forbid tracks across the 8 mm gap, and a part body is the only thing that straddles it. Consequences: cold GND is earthed, so common-mode noise from the Q1 tab (and any PC earth difference through the ST-LINK USB cable) can return through GND traces. Check the ISENSE/COMP3 reference and ADC readings for 20 kHz pickup at bring-up. The 0 ohm link can be fitted with a 1M resistor or cap again to float the cold side.

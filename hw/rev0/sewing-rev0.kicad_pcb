@@ -19427,7 +19427,7 @@
 				)
 			)
 		)
-		(property "Value" "1M GND-PE bleed"
+		(property "Value" "0R GND-PE link"
 			(at 0 1.83 0)
 			(layer "F.Fab")
 			(uuid "54080dd7-5275-4a98-98b2-bbccc4311861")
@@ -20979,186 +20979,6 @@
 			(uuid "b0ed77e8-68e3-4344-b674-efe86128435b")
 		)
 		(embedded_fonts no)
-	)
-	(footprint "C_Disc_D7.0mm_W2.5mm_P5.00mm"
-		(layer "F.Cu")
-		(uuid "e7aaac27-0d41-49a6-8698-ca7b92fbb63a")
-		(at 135.5 77)
-		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=7*2.5mm^2, Capacitor, http://cdn-reichelt.de/documents/datenblatt/B300/DS_KERKO_TC.pdf")
-		(tags "C Disc series Radial pin pitch 5.00mm diameter 7mm width 2.5mm Capacitor")
-		(property "Reference" "C15"
-			(at 2.5 -2.5 0)
-			(layer "F.SilkS")
-			(uuid "2d6d85cf-5144-4ff7-b736-a66636f3a383")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" "4n7 Y2 250VAC"
-			(at 2.5 2.5 0)
-			(layer "F.Fab")
-			(uuid "51fb99b8-03ee-4bef-8f9d-0d5ee770e598")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "56a8765f-4dd3-4cc7-95c8-4cb4e1cd3bc0")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "87bdef72-ae7b-4eed-ba6b-c1fa3f20cebb")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "KiLib_Generator" "capacitor/THT/other"
-			(at 0 0 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "26ca8acb-1379-4b5e-b71e-823b8a4efb0f")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property ki_fp_filters "C_*")
-		(path "/63152bc9-6ce1-46aa-b665-5c951745afa6")
-		(sheetname "/")
-		(sheetfile "sewing-rev0.kicad_sch")
-		(units
-			(unit
-				(name "A")
-				(pins "1" "2")
-			)
-		)
-		(attr through_hole)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -1.12 -1.37)
-			(end 6.12 -1.37)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "446dd1e7-63a4-42e4-b3dc-65ecd24a28b7")
-		)
-		(fp_line
-			(start -1.12 1.37)
-			(end -1.12 -1.37)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "c204698a-8a17-4144-8880-18b43ac628ae")
-		)
-		(fp_line
-			(start 6.12 -1.37)
-			(end 6.12 1.37)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "ae8136d5-0e13-45e4-b30f-20c59e7910b9")
-		)
-		(fp_line
-			(start 6.12 1.37)
-			(end -1.12 1.37)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "2b422656-97ba-4c3f-b692-92ba0feae065")
-		)
-		(fp_rect
-			(start -1.25 -1.5)
-			(end 6.25 1.5)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "d7c51942-23cb-4abd-9ebd-3cc725a00c50")
-		)
-		(fp_rect
-			(start -1 -1.25)
-			(end 6 1.25)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.Fab")
-			(uuid "fe841c2d-f403-4b67-a08c-383a18e7d635")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 2.5 0 0)
-			(layer "F.Fab")
-			(uuid "339abb5a-ddbd-4c76-9394-a873ac48dc6d")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(pad "1" thru_hole circle
-			(at 0 0)
-			(size 1.6 1.6)
-			(drill 0.8)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net "/PE")
-			(pintype "passive")
-			(uuid "a9c2280c-fde6-4a47-9dad-a4e598cdbdb0")
-		)
-		(pad "2" thru_hole circle
-			(at 5 0)
-			(size 1.6 1.6)
-			(drill 0.8)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net "GND")
-			(pintype "passive")
-			(uuid "98f594e6-0875-41bd-a19a-9160fc63418a")
-		)
-		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Capacitor_THT.3dshapes/C_Disc_D7.0mm_W2.5mm_P5.00mm.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
 	)
 	(footprint "C_0805_2012Metric"
 		(layer "F.Cu")
@@ -26939,20 +26759,20 @@
 		(uuid "3c11228a-693a-4e82-a278-94d7e277d1c7")
 	)
 	(segment
-		(start 140.5 77)
-		(end 142.5219 74.9781)
-		(width 0.5)
-		(layer "F.Cu")
-		(net "GND")
-		(uuid "3cc9840f-5acb-40bf-96b1-ba61f7a95bc9")
-	)
-	(segment
 		(start 154.5375 127.25)
 		(end 153.25 127.25)
 		(width 0.2)
 		(layer "F.Cu")
 		(net "GND")
 		(uuid "3f64fecb-c829-40f8-82d7-3a775bffa24f")
+	)
+	(segment
+		(start 142.5448 79.0448)
+		(end 140.5 77)
+		(width 0.5)
+		(layer "F.Cu")
+		(net "GND")
+		(uuid "4f056221-5eec-4868-8c13-0127d262a5c7")
 	)
 	(segment
 		(start 144.095 94)
@@ -27105,14 +26925,6 @@
 		(layer "F.Cu")
 		(net "GND")
 		(uuid "b7cdb382-ad41-4483-9def-b3063386a451")
-	)
-	(segment
-		(start 142.5448 79.0448)
-		(end 140.5 77)
-		(width 0.5)
-		(layer "F.Cu")
-		(net "GND")
-		(uuid "c1389717-9d64-49a3-b1ff-0b16938ba399")
 	)
 	(segment
 		(start 158.45 61.8)
@@ -27274,6 +27086,14 @@
 		(net "GND")
 		(uuid "f8992a93-a138-4775-8293-7d957bd43001")
 	)
+	(segment
+		(start 140.5 77)
+		(end 142.5219 74.9781)
+		(width 0.5)
+		(layer "F.Cu")
+		(net "GND")
+		(uuid "fa11f9f2-e281-4457-b10d-83b987c82787")
+	)
 	(via
 		(at 153 127.5)
 		(size 0.6)
@@ -27386,14 +27206,6 @@
 		(layer "B.Cu")
 		(net "GND")
 		(uuid "c67e1e0a-1d05-467f-a56b-b146d0e8bd1e")
-	)
-	(segment
-		(start 140.5 77)
-		(end 142.5 77)
-		(width 0.5)
-		(layer "B.Cu")
-		(net "GND")
-		(uuid "ebe30f9b-c33a-4291-a161-dbbea360f9c6")
 	)
 	(segment
 		(start 143.45 143.905)
@@ -31957,6 +31769,14 @@
 		(net "/PE")
 		(uuid "c82be2ee-69be-4cd4-b593-bd021b0857aa")
 	)
+	(via
+		(at 135.5 77)
+		(size 0.8)
+		(drill 0.4)
+		(layers "F.Cu" "B.Cu")
+		(net "/PE")
+		(uuid "fb1cff97-210d-4118-b5db-5caa2e692479")
+	)
 	(segment
 		(start 46.7733 65.5466)
 		(end 48 66.7733)
@@ -32110,7 +31930,7 @@
 				(xy 127.999123 71.164061) (xy 128 71.178783) (xy 128 72.661029) (xy 127.980315 72.728068) (xy 127.967959 72.744213)
 				(xy 124.154962 76.959458) (xy 124.095391 76.995969) (xy 124.025538 76.994479) (xy 123.975322 76.963955)
 				(xy 123.636818 76.625451) (xy 123.603333 76.564128) (xy 123.600499 76.53777) (xy 123.600499 76.226662)
-				(xy 123.600498 76.226644) (xy 123.590349 76.127292) (xy 123.590348 76.127289) (xy 123.550831 76.008034)
+				(xy 123.600498 76.226644) (xy 123.590349 76.127292) (xy 123.590348 76.127289) (xy 123.58114 76.0995)
 				(xy 123.537003 75.966303) (xy 123.536999 75.966297) (xy 123.536998 75.966294) (xy 123.44797 75.821959)
 				(xy 123.447967 75.821955) (xy 123.328044 75.702032) (xy 123.32804 75.702029) (xy 123.183705 75.613001)
 				(xy 123.183699 75.612998) (xy 123.183697 75.612997) (xy 123.183694 75.612996) (xy 123.022709 75.559651)

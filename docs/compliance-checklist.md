@@ -21,11 +21,11 @@ Decision for the owner: confirm the standard first. The clause numbers and limit
 | Item | Requirement (verify) | This design | Status |
 |---|---|---|---|
 | Hot side to earthed box (basic insulation) | about 1.5 mm creepage and less air clearance at 120 V, pollution degree 2 | 2.2 mm minimum at the BR1 pads; 2.0 mm floor accepted for Rev 0 (design-decisions.md, Enclosure); worst case about 1.7 mm with 0.5 mm of board and standoff tolerance | partial |
-| Hot side to touchable cold side (reinforced) | about twice basic, about 3 mm or more, plus about 3 kV hipot | Moat 8 mm. Straddlers (U1, U3, U4, PS2, C15, R17) cross at only about 3 to 3.5 mm pad spacing | partial |
+| Hot side to touchable cold side (reinforced) | about twice basic, about 3 mm or more, plus about 3 kV hipot | Moat 8 mm. Straddlers (U1, U3, U4, PS2, R17) cross at only about 3 to 3.5 mm pad spacing | partial |
 | Insulating pads under Q1, D1, BR1 | rated for the voltage, overhang each tab by at least the creepage floor; BR1 needs about 1.5 mm | specified, not purchased or measured | open |
 | Isolation parts rated for the barrier | reinforced rating from the datasheet | **Swapped 2026-12-27:** U1 UCC5320SCDWVR (5 kVrms, 8.5 mm, TI datasheet checked), U3 TMCS1123B4AQDVGR (5 kVrms reinforced, 8.1 mm land pattern, TI datasheet checked), PS2 Murata MGJ2D051505SC (5.2 kVDC; **checked 2026-12-27 on the Murata MGJ2 datasheet (kdc_mgj2.pdf, E151252): reinforced insulation to UL60950 at a working voltage of 150 Vrms max, basic/supplementary 300 Vrms; ES60601-1 1 MOOP at 300 Vrms or 2 MOOP at 200 Vrms; internal creepage/clearance 2 mm, OVC II; pinout matches the footprint**. The barrier sees HOT_GND (the bridge DC-, 0 to -187 V against N, about 120 Vrms) against cold GND, so 150 Vrms covers 120 V and 132 V high line but with thin margin; it is below the 187 V DC peak, so do not treat HOT_GND as a steady DC level. The unit also wants a 1.25 A anti-surge UL-recognised input fuse on +5 V (not fitted yet). U4 AMC0311R-Q1 reinforced; PS1 IRM-10 Class II. Parts not yet bought: stock and prices unchecked | partial |
-| Placeholder footprints | real footprints with real creepage | PS2 is a placeholder; U4 now has the real DWV0008A land pattern (10.9 mm pad spacing, swapped 2026-12-29; its neighbours C20, C21 and the U4 routing still need rework) | open |
-| Y capacitor C15 | safety-rated Y1/Y2 part, correct value for leakage | part and rating to confirm | open |
+| Placeholder footprints | real footprints with real creepage | PS2 is a placeholder; U4 now has the real DWV0008A land pattern (10.9 mm pad spacing, swapped 2026-12-29; neighbours moved and U4 routed, DRC clean 2026-12-29) | open |
+| Y capacitor | none: PE is tied to cold GND through R17 (0 ohm link across the moat; C15 and the 1M bleed removed 2026-12-29) | no Y cap to rate; the cold side is now earthed, so the touch-current question moves to the Q1 tab and filter leakage | closed |
 | Hot-side track spacing | about 0.6 mm between uncoated outer-layer conductors at 101-300 V (IPC-2221B figure, from memory) | enforced in DRC since 2026-12-27 by a 0.6 mm rule in `hw/rev0/sewing-rev0.kicad_dru` for the VBUS, VSW, L_F, N, J2 and BR1 nets (a net class in the project file was dropped by KiCad on save); the router has its own copy | done |
 | Conformal coating | do not count on it for spacing | agreed in design notes | done |
 
@@ -56,7 +56,7 @@ Decision for the owner: confirm the standard first. The clause numbers and limit
 | Item | This design | Status |
 |---|---|---|
 | Bus capacitor discharge after unplugging | R1 47 k 2 W bleeder across the bus: time constant about 22 s with C1 at 470 uF, so about 23 s to fall from 170 V to 60 V. Standards usually care about discharge of capacitors reachable at the plug, within about 1 to 2 s (that is the filter in the inlet module, not C1); for C1 the box is closed, so label it and consider a faster bleeder | partial |
-| Touch (leakage) current | Filter leakage under 0.5 mA per the inlet datasheet; C15 and the Q1 tab capacitance to the wall add to it. Measure with the standard network | open |
+| Touch (leakage) current | Filter leakage under 0.5 mA per the inlet datasheet; the Q1 tab capacitance to the wall adds to it. Measure with the standard network | open |
 | Inrush | NTC RT1 sized for about 7 to 8 J per switch-on | done in design |
 | Hot HOT_GND with a scope | HOT_GND floats with the mains: isolation transformer or isolated probe only (bench safety) | done |
 
@@ -106,7 +106,7 @@ Do these on a built board, in this order, behind the isolation transformer with 
 2. Straddler spacing of about 3 to 3.5 mm.
 3. Single-fault behavior with a shorted FET, and fuse choice.
 4. MOV part and thermal fuse inconsistency.
-5. Placeholder footprints for U4 and PS2.
+5. Placeholder footprint for PS2 (U4 is done).
 6. Bleeder speed and leakage current.
 7. EMC filtering and motor-lead emissions.
 

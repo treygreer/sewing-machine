@@ -5844,16 +5844,6 @@
 	)
 	(wire
 		(pts
-			(xy 152.4 260.35) (xy 152.4 265.43)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "303cf073-375a-47c7-a1a8-497b37060730")
-	)
-	(wire
-		(pts
 			(xy 469.9 55.88) (xy 459.74 55.88)
 		)
 		(stroke
@@ -6071,16 +6061,6 @@
 			(type default)
 		)
 		(uuid "428f5cf4-9dea-4f6d-9bee-a5cc5eebc0cf")
-	)
-	(wire
-		(pts
-			(xy 142.24 247.65) (xy 152.4 247.65)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "436a3dda-bffb-4646-ace4-45e325c4a3dd")
 	)
 	(wire
 		(pts
@@ -6741,16 +6721,6 @@
 			(type default)
 		)
 		(uuid "7d2b886e-1d4f-4ff8-acf1-85ce690ec6c1")
-	)
-	(wire
-		(pts
-			(xy 152.4 247.65) (xy 152.4 252.73)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7d3133ea-8309-4bc6-a2ad-87eb3989c7fb")
 	)
 	(wire
 		(pts
@@ -8143,7 +8113,7 @@
 		(uuid "2a162c1c-370e-473b-bab8-3511e6289cbf")
 	)
 	(label "PE"
-		(at 146.05 247.65 0)
+		(at 142.24 247.65 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -11530,81 +11500,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 152.4 265.43 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "4e8de6e2-622e-4174-8c5c-496f195ff368")
-		(property "Reference" "#PWR058"
-			(at 152.4 265.43 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 152.4 270.2 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 152.4 265.43 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 152.4 265.43 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 152.4 265.43 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "06a6cd31-9d0c-494f-b106-86dddef65a12")
-		)
-		(instances
-			(project "sewing-rev0"
-				(path "/da5a1e6a-2605-436b-a30c-1027586d5c0a"
-					(reference "#PWR058")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:R")
 		(at 469.9 101.6 0)
 		(unit 1)
@@ -12367,86 +12262,6 @@
 			(project "sewing-rev0"
 				(path "/da5a1e6a-2605-436b-a30c-1027586d5c0a"
 					(reference "#PWR008")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 152.4 256.54 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "63152bc9-6ce1-46aa-b665-5c951745afa6")
-		(property "Reference" "C15"
-			(at 154.94 252.73 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "4n7 Y2 250VAC"
-			(at 154.94 256.54 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_THT:C_Disc_D7.0mm_W2.5mm_P5.00mm"
-			(at 152.4 256.54 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 152.4 256.54 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 152.4 256.54 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "e25753bf-d9d7-495f-b0dd-c4e8d67b9730")
-		)
-		(pin "2"
-			(uuid "332eb4e6-4e70-475a-93e7-d03e93b909bb")
-		)
-		(instances
-			(project "sewing-rev0"
-				(path "/da5a1e6a-2605-436b-a30c-1027586d5c0a"
-					(reference "C15")
 					(unit 1)
 				)
 			)
@@ -20266,7 +20081,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1M GND-PE bleed"
+		(property "Value" "0R GND-PE link"
 			(at 138.43 265.54 0)
 			(show_name no)
 			(do_not_autoplace no)

@@ -21,7 +21,6 @@ Quantity,Part Number,Customer Reference
 3,XHP-6,mating XH 6-pin housing [MPN not checked]
 100,455-1135-100-ND,XH crimp contacts JST SXH-001T-P0.6 strip of 100 minimum (22-28 AWG; about 15 needed) [verified in DigiKey export 2026-12-25: 10100 in stock; $0.0471 each = $4.71]
 2,EEU-FR1A101,C7 100 uF 10 V Panasonic 5000 h 105 C (check lead spacing: -B is 5 mm) [from search listing]
-2,DE2E3SA472MN3AT02F,C15 4n7 Y2 Murata (check lead spacing) [from search listing]
 25,CL21B104KBCNNNC,100n 0805 X7R (18 needed) [MPN not checked]
 10,C0805C105K3RACTU,C5 C36 C39 C40 1u 0805 X7R 25 V Kemet (6 needed; replaces CL21B105KAFNNNE) [stock from search snapshot, unverified]
 10,CL21B102KBANNNC,1n 0805 (4 needed) [MPN not checked]
