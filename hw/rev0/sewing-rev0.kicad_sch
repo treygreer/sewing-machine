@@ -3430,6 +3430,226 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "sewing-rev0:1ED3121MC12H"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at 0 7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "1ED3121MC12HXUMA1"
+				(at 0 -7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "Package_SO:SOIC-8_7.5x5.85mm_P1.27mm"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8409/1ED3120MC12HXUMA1.pdf"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Reinforced-isolation (VDE 0884-11, over 8 mm creepage, 5.7 kVrms UL) single-channel gate driver, split outputs, UVLO 10.5/12.5 V, PG-DSO-8 300 mil"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "1ED3121MC12H_0_1"
+				(rectangle
+					(start -7.62 6.35)
+					(end 7.62 -6.35)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "1ED3121MC12H_1_1"
+				(pin power_in line
+					(at -12.7 3.81 0)
+					(length 5.08)
+					(name "VCC1"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -12.7 1.27 0)
+					(length 5.08)
+					(name "IN+"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -12.7 -1.27 0)
+					(length 5.08)
+					(name "IN-"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -12.7 -3.81 0)
+					(length 5.08)
+					(name "GND1"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 12.7 -3.81 180)
+					(length 5.08)
+					(name "VEE2"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 12.7 1.27 180)
+					(length 5.08)
+					(name "OUT-"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 12.7 -1.27 180)
+					(length 5.08)
+					(name "OUT+"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 12.7 3.81 180)
+					(length 5.08)
+					(name "VCC2"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "sewing-rev0:AMC0311R"
 			(exclude_from_sim no)
 			(in_bom yes)
@@ -4480,226 +4700,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "sewing-rev0:1ED3121MC12H"
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "U"
-				(at 0 7.62 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "1ED3121MC12HXUMA1"
-				(at 0 -7.62 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" "Package_SO:SOIC-8_7.5x5.85mm_P1.27mm"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8409/1ED3120MC12HXUMA1.pdf"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Reinforced-isolation (VDE 0884-11, over 8 mm creepage, 5.7 kVrms UL) single-channel gate driver, split outputs, UVLO 10.5/12.5 V, PG-DSO-8 300 mil"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "1ED3121MC12H_0_1"
-				(rectangle
-					(start -7.62 6.35)
-					(end 7.62 -6.35)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-			)
-			(symbol "1ED3121MC12H_1_1"
-				(pin power_in line
-					(at -12.7 3.81 0)
-					(length 5.08)
-					(name "VCC1"
-						(effects
-							(font
-								(size 1 1)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1 1)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -12.7 1.27 0)
-					(length 5.08)
-					(name "IN+"
-						(effects
-							(font
-								(size 1 1)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1 1)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -12.7 -1.27 0)
-					(length 5.08)
-					(name "IN-"
-						(effects
-							(font
-								(size 1 1)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1 1)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at -12.7 -3.81 0)
-					(length 5.08)
-					(name "GND1"
-						(effects
-							(font
-								(size 1 1)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1 1)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 12.7 3.81 180)
-					(length 5.08)
-					(name "VCC2"
-						(effects
-							(font
-								(size 1 1)
-							)
-						)
-					)
-					(number "8"
-						(effects
-							(font
-								(size 1 1)
-							)
-						)
-					)
-				)
-				(pin output line
-					(at 12.7 1.27 180)
-					(length 5.08)
-					(name "OUT-"
-						(effects
-							(font
-								(size 1 1)
-							)
-						)
-					)
-					(number "6"
-						(effects
-							(font
-								(size 1 1)
-							)
-						)
-					)
-				)
-				(pin output line
-					(at 12.7 -1.27 180)
-					(length 5.08)
-					(name "OUT+"
-						(effects
-							(font
-								(size 1 1)
-							)
-						)
-					)
-					(number "7"
-						(effects
-							(font
-								(size 1 1)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 12.7 -3.81 180)
-					(length 5.08)
-					(name "VEE2"
-						(effects
-							(font
-								(size 1 1)
-							)
-						)
-					)
-					(number "5"
-						(effects
-							(font
-								(size 1 1)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 	)
 	(rectangle
 		(start 348 22)
@@ -5259,6 +5259,12 @@
 		(uuid "aec1030b-371b-4e07-839b-0898c35137d3")
 	)
 	(junction
+		(at 83.82 53.34)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "b1f4b4ee-8771-4861-909b-cdc511ec76ff")
+	)
+	(junction
 		(at 184.15 172.72)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -5299,12 +5305,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "e6d369c3-4779-4c59-80f2-889df2c6889f")
-	)
-	(junction
-		(at 83.82 53.34)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "ea3f01c7-75db-45de-8a0e-dd433fe86c34")
 	)
 	(junction
 		(at 116.84 193.04)
@@ -5474,6 +5474,16 @@
 	)
 	(wire
 		(pts
+			(xy 35.56 55.88) (xy 40.64 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0865c35b-e10f-4845-8545-eac143d6ccc0")
+	)
+	(wire
+		(pts
 			(xy 142.24 53.34) (xy 142.24 58.42)
 		)
 		(stroke
@@ -5614,16 +5624,6 @@
 	)
 	(wire
 		(pts
-			(xy 35.56 53.34) (xy 83.82 53.34)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1d7a00bc-5f9f-420d-9132-6cbfde2923fe")
-	)
-	(wire
-		(pts
 			(xy 35.56 129.54) (xy 64.77 129.54)
 		)
 		(stroke
@@ -5674,6 +5674,16 @@
 	)
 	(wire
 		(pts
+			(xy 36.83 53.34) (xy 36.83 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "213a92f3-ef6d-4277-a1ec-06a822e85927")
+	)
+	(wire
+		(pts
 			(xy 248.92 166.37) (xy 248.92 160.02)
 		)
 		(stroke
@@ -5711,6 +5721,16 @@
 			(type default)
 		)
 		(uuid "24134646-90c7-4cf1-9eff-b5574f032464")
+	)
+	(wire
+		(pts
+			(xy 35.56 53.34) (xy 36.83 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "257a1486-71bf-419f-be94-eb69e4a40fab")
 	)
 	(wire
 		(pts
@@ -5781,6 +5801,16 @@
 			(type default)
 		)
 		(uuid "2a5952f6-bec3-4b27-8380-06fe69c5dfb1")
+	)
+	(wire
+		(pts
+			(xy 40.64 55.88) (xy 40.64 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2b8c216f-2279-43be-b1cf-4dd5481b66b6")
 	)
 	(wire
 		(pts
@@ -6444,16 +6474,6 @@
 	)
 	(wire
 		(pts
-			(xy 45.72 55.88) (xy 45.72 83.82)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "686677cf-d823-413a-a827-74fb22514826")
-	)
-	(wire
-		(pts
 			(xy 83.82 53.34) (xy 100.33 53.34)
 		)
 		(stroke
@@ -7044,6 +7064,16 @@
 	)
 	(wire
 		(pts
+			(xy 45.72 58.42) (xy 45.72 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9f3c503d-1ac7-4d75-81da-d4d90bfb01d0")
+	)
+	(wire
+		(pts
 			(xy 43.18 332.74) (xy 54.61 332.74)
 		)
 		(stroke
@@ -7161,6 +7191,16 @@
 			(type default)
 		)
 		(uuid "a8c7e859-0fc7-4ec7-901b-d8b3c09af114")
+	)
+	(wire
+		(pts
+			(xy 40.64 53.34) (xy 83.82 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a8ca6b13-553a-4425-852e-37f1ed236d51")
 	)
 	(wire
 		(pts
@@ -7584,6 +7624,16 @@
 	)
 	(wire
 		(pts
+			(xy 36.83 58.42) (xy 45.72 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d61a164b-2633-41a5-af54-d14399b16925")
+	)
+	(wire
+		(pts
 			(xy 218.44 172.72) (xy 218.44 167.64)
 		)
 		(stroke
@@ -7831,16 +7881,6 @@
 			(type default)
 		)
 		(uuid "e905e81b-593d-406d-a955-d87bf715d183")
-	)
-	(wire
-		(pts
-			(xy 35.56 55.88) (xy 45.72 55.88)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ea56820a-dc7f-4855-9110-51c9b9a06cee")
 	)
 	(wire
 		(pts
@@ -13276,81 +13316,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 40.64 93.98 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "95fa360d-3b41-42c8-95b8-c34b799f497a")
-		(property "Reference" "#PWR102"
-			(at 40.64 93.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 43.18 98.75 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 40.64 93.98 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 40.64 93.98 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 40.64 93.98 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "75ace41d-a785-403b-9f7d-037dcf7a07b4")
-		)
-		(instances
-			(project "sewing-rev0"
-				(path "/da5a1e6a-2605-436b-a30c-1027586d5c0a"
-					(reference "#PWR102")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GNDREF")
 		(at 241.3 77.47 0)
 		(unit 1)
@@ -14958,6 +14923,81 @@
 			(project "sewing-rev0"
 				(path "/da5a1e6a-2605-436b-a30c-1027586d5c0a"
 					(reference "J2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 40.64 93.98 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "95fa360d-3b41-42c8-95b8-c34b799f497a")
+		(property "Reference" "#PWR102"
+			(at 40.64 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 43.18 98.75 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 40.64 93.98 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 40.64 93.98 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 40.64 93.98 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "75ace41d-a785-403b-9f7d-037dcf7a07b4")
+		)
+		(instances
+			(project "sewing-rev0"
+				(path "/da5a1e6a-2605-436b-a30c-1027586d5c0a"
+					(reference "#PWR102")
 					(unit 1)
 				)
 			)

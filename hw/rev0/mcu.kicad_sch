@@ -2933,11 +2933,13 @@
 		(at 193.04 173.99)
 		(uuid "5e7e8943-ec65-4d64-917b-e6af1d409da3")
 	)
-
-
 	(no_connect
 		(at 228.6 130.81)
 		(uuid "98b4fb4c-de16-4e93-83c4-103715eda274")
+	)
+	(no_connect
+		(at 228.6 120.65)
+		(uuid "9f861978-d1c6-4a75-95b9-da13e1ec366a")
 	)
 	(no_connect
 		(at 330.2 66.04)
@@ -2962,6 +2964,10 @@
 	(no_connect
 		(at 228.6 125.73)
 		(uuid "d7bf0a0b-5e5c-4d62-bb86-71c635558b6c")
+	)
+	(no_connect
+		(at 228.6 123.19)
+		(uuid "dc48463a-ac55-420f-a968-3ac6cadef434")
 	)
 	(no_connect
 		(at 193.04 171.45)
@@ -3137,7 +3143,6 @@
 		)
 		(uuid "2f6a706c-3364-4222-b9b2-719940309219")
 	)
-
 	(wire
 		(pts
 			(xy 353.06 78.74) (xy 358.14 78.74)
@@ -3300,6 +3305,26 @@
 	)
 	(wire
 		(pts
+			(xy 228.6 138.43) (xy 236.22 138.43)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "76fa48c9-c8d0-45f6-9f0d-2538103db3c7")
+	)
+	(wire
+		(pts
+			(xy 228.6 140.97) (xy 236.22 140.97)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "79a9d010-bb5d-4806-b789-f7194ac7b10e")
+	)
+	(wire
+		(pts
 			(xy 193.04 138.43) (xy 185.42 138.43)
 		)
 		(stroke
@@ -3438,7 +3463,6 @@
 		)
 		(uuid "a6fea52f-8a8c-419c-bafb-35c13e01f9bd")
 	)
-
 	(wire
 		(pts
 			(xy 205.74 107.95) (xy 205.74 102.87)
@@ -3759,7 +3783,16 @@
 		)
 		(uuid "580ec2a5-5b2c-493c-a440-7b9fe074ed73")
 	)
-
+	(label "UART_TX"
+		(at 236.22 138.43 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "62e45122-a652-4597-a287-2e96dfdc1f69")
+	)
 	(label "SWCLK"
 		(at 358.14 60.96 0)
 		(effects
@@ -3769,6 +3802,16 @@
 			(justify left bottom)
 		)
 		(uuid "780de7bb-fecd-45a1-9bfd-85e7db611dbe")
+	)
+	(label "UART_RX"
+		(at 236.22 140.97 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "83b454f0-32c7-41d3-bd7f-86c129a5b498")
 	)
 	(label "SWCLK"
 		(at 236.22 151.13 0)
@@ -3780,7 +3823,6 @@
 		)
 		(uuid "8bbbea31-a5b2-494f-91a4-6ea94bd36fe1")
 	)
-
 	(label "NRST"
 		(at 185.42 120.65 180)
 		(effects
@@ -4049,7 +4091,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "0ce5a1b0-6943-4290-9520-a8836a126fb9")
-		(property "Reference" "#PWR005"
+		(property "Reference" "#PWR105"
 			(at 55.88 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -4107,7 +4149,7 @@
 		(instances
 			(project "sewing-rev0"
 				(path "/da5a1e6a-2605-436b-a30c-1027586d5c0a/a7eb39c8-e1b3-4b06-a674-a75d94701e00"
-					(reference "#PWR005")
+					(reference "#PWR105")
 					(unit 1)
 				)
 			)
@@ -4354,7 +4396,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "26b770cd-4bba-4800-aa71-5f9799bf1f10")
-		(property "Reference" "#PWR015"
+		(property "Reference" "#PWR113"
 			(at 45.72 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -4412,7 +4454,7 @@
 		(instances
 			(project "sewing-rev0"
 				(path "/da5a1e6a-2605-436b-a30c-1027586d5c0a/a7eb39c8-e1b3-4b06-a674-a75d94701e00"
-					(reference "#PWR015")
+					(reference "#PWR113")
 					(unit 1)
 				)
 			)
@@ -4589,7 +4631,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "38bae322-e021-4e43-8f49-17e2669dc69e")
-		(property "Reference" "#PWR021"
+		(property "Reference" "#PWR119"
 			(at 76.2 219.71 0)
 			(hide yes)
 			(show_name no)
@@ -4647,7 +4689,7 @@
 		(instances
 			(project "sewing-rev0"
 				(path "/da5a1e6a-2605-436b-a30c-1027586d5c0a/a7eb39c8-e1b3-4b06-a674-a75d94701e00"
-					(reference "#PWR021")
+					(reference "#PWR119")
 					(unit 1)
 				)
 			)
@@ -4664,7 +4706,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "39dcef62-e1a4-4fd8-93e4-71c3009f69cd")
-		(property "Reference" "#PWR012"
+		(property "Reference" "#PWR111"
 			(at 55.88 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -4722,7 +4764,7 @@
 		(instances
 			(project "sewing-rev0"
 				(path "/da5a1e6a-2605-436b-a30c-1027586d5c0a/a7eb39c8-e1b3-4b06-a674-a75d94701e00"
-					(reference "#PWR012")
+					(reference "#PWR111")
 					(unit 1)
 				)
 			)
@@ -4819,7 +4861,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "409f2599-6619-4786-881e-b040cdcdd44f")
-		(property "Reference" "#PWR016"
+		(property "Reference" "#PWR114"
 			(at 71.12 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -4877,7 +4919,7 @@
 		(instances
 			(project "sewing-rev0"
 				(path "/da5a1e6a-2605-436b-a30c-1027586d5c0a/a7eb39c8-e1b3-4b06-a674-a75d94701e00"
-					(reference "#PWR016")
+					(reference "#PWR114")
 					(unit 1)
 				)
 			)
@@ -4974,7 +5016,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4797773f-4af3-4991-a6f4-2f8da2815a4f")
-		(property "Reference" "#PWR017"
+		(property "Reference" "#PWR115"
 			(at 60.96 199.39 0)
 			(hide yes)
 			(show_name no)
@@ -5032,7 +5074,7 @@
 		(instances
 			(project "sewing-rev0"
 				(path "/da5a1e6a-2605-436b-a30c-1027586d5c0a/a7eb39c8-e1b3-4b06-a674-a75d94701e00"
-					(reference "#PWR017")
+					(reference "#PWR115")
 					(unit 1)
 				)
 			)
@@ -5129,7 +5171,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4c9df705-8a51-46a5-9fc1-e01ba771abe3")
-		(property "Reference" "#PWR022"
+		(property "Reference" "#PWR120"
 			(at 340.36 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -5187,7 +5229,7 @@
 		(instances
 			(project "sewing-rev0"
 				(path "/da5a1e6a-2605-436b-a30c-1027586d5c0a/a7eb39c8-e1b3-4b06-a674-a75d94701e00"
-					(reference "#PWR022")
+					(reference "#PWR120")
 					(unit 1)
 				)
 			)
@@ -5204,7 +5246,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "51e02830-1e06-4929-a2b7-c29f3b70dc1a")
-		(property "Reference" "#PWR009"
+		(property "Reference" "#PWR109"
 			(at 86.36 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -5262,7 +5304,7 @@
 		(instances
 			(project "sewing-rev0"
 				(path "/da5a1e6a-2605-436b-a30c-1027586d5c0a/a7eb39c8-e1b3-4b06-a674-a75d94701e00"
-					(reference "#PWR009")
+					(reference "#PWR109")
 					(unit 1)
 				)
 			)
@@ -5279,7 +5321,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "68d95574-4385-458c-9b29-008cf270a3c8")
-		(property "Reference" "#PWR010"
+		(property "Reference" "#PWR110"
 			(at 86.36 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -5337,7 +5379,7 @@
 		(instances
 			(project "sewing-rev0"
 				(path "/da5a1e6a-2605-436b-a30c-1027586d5c0a/a7eb39c8-e1b3-4b06-a674-a75d94701e00"
-					(reference "#PWR010")
+					(reference "#PWR110")
 					(unit 1)
 				)
 			)
@@ -5741,7 +5783,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "80467d00-0702-453e-9d57-d5e7f4d295bd")
-		(property "Reference" "#PWR019"
+		(property "Reference" "#PWR117"
 			(at 91.44 199.39 0)
 			(hide yes)
 			(show_name no)
@@ -5799,7 +5841,7 @@
 		(instances
 			(project "sewing-rev0"
 				(path "/da5a1e6a-2605-436b-a30c-1027586d5c0a/a7eb39c8-e1b3-4b06-a674-a75d94701e00"
-					(reference "#PWR019")
+					(reference "#PWR117")
 					(unit 1)
 				)
 			)
@@ -5905,7 +5947,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "8e5c0cec-9548-4136-ae3b-fa1b834fa0ba")
-		(property "Reference" "#PWR013"
+		(property "Reference" "#PWR112"
 			(at 71.12 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -5963,7 +6005,7 @@
 		(instances
 			(project "sewing-rev0"
 				(path "/da5a1e6a-2605-436b-a30c-1027586d5c0a/a7eb39c8-e1b3-4b06-a674-a75d94701e00"
-					(reference "#PWR013")
+					(reference "#PWR112")
 					(unit 1)
 				)
 			)
@@ -6134,7 +6176,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "c2ba727e-2b15-4e13-8ff4-7bed769e59b9")
-		(property "Reference" "#PWR003"
+		(property "Reference" "#PWR103"
 			(at 40.64 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -6192,7 +6234,7 @@
 		(instances
 			(project "sewing-rev0"
 				(path "/da5a1e6a-2605-436b-a30c-1027586d5c0a/a7eb39c8-e1b3-4b06-a674-a75d94701e00"
-					(reference "#PWR003")
+					(reference "#PWR103")
 					(unit 1)
 				)
 			)
@@ -6209,7 +6251,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "c2fda947-ba17-4447-8e8a-b641e24d0ec7")
-		(property "Reference" "#PWR007"
+		(property "Reference" "#PWR107"
 			(at 71.12 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -6267,7 +6309,7 @@
 		(instances
 			(project "sewing-rev0"
 				(path "/da5a1e6a-2605-436b-a30c-1027586d5c0a/a7eb39c8-e1b3-4b06-a674-a75d94701e00"
-					(reference "#PWR007")
+					(reference "#PWR107")
 					(unit 1)
 				)
 			)
@@ -6359,7 +6401,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d4102601-eac8-4de3-8d13-0b0083cfe258")
-		(property "Reference" "#PWR018"
+		(property "Reference" "#PWR116"
 			(at 60.96 223.52 0)
 			(hide yes)
 			(show_name no)
@@ -6417,7 +6459,7 @@
 		(instances
 			(project "sewing-rev0"
 				(path "/da5a1e6a-2605-436b-a30c-1027586d5c0a/a7eb39c8-e1b3-4b06-a674-a75d94701e00"
-					(reference "#PWR018")
+					(reference "#PWR116")
 					(unit 1)
 				)
 			)
@@ -6434,7 +6476,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "df1e7e95-871c-4b8f-a7b1-998eea3a26bb")
-		(property "Reference" "#PWR020"
+		(property "Reference" "#PWR118"
 			(at 91.44 220.98 0)
 			(hide yes)
 			(show_name no)
@@ -6492,7 +6534,7 @@
 		(instances
 			(project "sewing-rev0"
 				(path "/da5a1e6a-2605-436b-a30c-1027586d5c0a/a7eb39c8-e1b3-4b06-a674-a75d94701e00"
-					(reference "#PWR020")
+					(reference "#PWR118")
 					(unit 1)
 				)
 			)
@@ -6785,7 +6827,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f5ef221e-007f-44a7-be04-6f2bf8de87b6")
-		(property "Reference" "#PWR008"
+		(property "Reference" "#PWR108"
 			(at 71.12 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -6843,7 +6885,7 @@
 		(instances
 			(project "sewing-rev0"
 				(path "/da5a1e6a-2605-436b-a30c-1027586d5c0a/a7eb39c8-e1b3-4b06-a674-a75d94701e00"
-					(reference "#PWR008")
+					(reference "#PWR108")
 					(unit 1)
 				)
 			)
@@ -6860,7 +6902,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "fcb94d76-eb75-4f7c-8337-fa43c8c5f537")
-		(property "Reference" "#PWR004"
+		(property "Reference" "#PWR104"
 			(at 40.64 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -6918,7 +6960,7 @@
 		(instances
 			(project "sewing-rev0"
 				(path "/da5a1e6a-2605-436b-a30c-1027586d5c0a/a7eb39c8-e1b3-4b06-a674-a75d94701e00"
-					(reference "#PWR004")
+					(reference "#PWR104")
 					(unit 1)
 				)
 			)
@@ -6935,7 +6977,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "feba2bc5-742a-4331-9ad2-ad8df9db6539")
-		(property "Reference" "#PWR006"
+		(property "Reference" "#PWR106"
 			(at 55.88 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -6993,58 +7035,10 @@
 		(instances
 			(project "sewing-rev0"
 				(path "/da5a1e6a-2605-436b-a30c-1027586d5c0a/a7eb39c8-e1b3-4b06-a674-a75d94701e00"
-					(reference "#PWR006")
+					(reference "#PWR106")
 					(unit 1)
 				)
 			)
 		)
-	)
-	(wire
-		(pts
-			(xy 228.6 138.43) (xy 236.22 138.43)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "76fa48c9-c8d0-45f6-9f0d-2538103db3c7")
-	)
-	(label "UART_TX"
-		(at 236.22 138.43 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "62e45122-a652-4597-a287-2e96dfdc1f69")
-	)
-	(no_connect
-		(at 228.6 120.65)
-		(uuid "9f861978-d1c6-4a75-95b9-da13e1ec366a")
-	)
-	(wire
-		(pts
-			(xy 228.6 140.97) (xy 236.22 140.97)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "79a9d010-bb5d-4806-b789-f7194ac7b10e")
-	)
-	(label "UART_RX"
-		(at 236.22 140.97 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "83b454f0-32c7-41d3-bd7f-86c129a5b498")
-	)
-	(no_connect
-		(at 228.6 123.19)
-		(uuid "dc48463a-ac55-420f-a968-3ac6cadef434")
 	)
 )

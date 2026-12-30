@@ -135,7 +135,7 @@ My own engineering judgment, not from the Gemini conversation.
   Urethane is tougher but harder to rework; silicone is flexible but can contaminate surfaces and is hard to recoat; epoxy/parylene is effectively permanent, so avoid.
 - **Application:** clean flux residue first (IPA or flux remover) and bake out moisture; mask connectors, Nucleo headers, test points, trimpots and heatsink contact surfaces;
   apply 2-3 thin coats from several angles, no pooling; cure per the datasheet.
-- **Cautions:** do not count on coating for creepage/clearance (the 4 mm moat must pass on its own); keep it off hot parts (FET, diode, heatsink area); keep it off Hall sensors and pedal connector contacts.
+- **Cautions:** do not count on coating for creepage/clearance (the 8 mm moat must pass on its own); keep it off hot parts (FET, diode, heatsink area); keep it off Hall sensors and pedal connector contacts.
 - **Scope:** coat the cold side only at first; the hot side has the most heat and rework, so leave it uncoated or coat it carefully once the board is proven.
 - **Plan for Rev 1:** leave it uncoated until debugged, then coat the cold-side logic area and exposed traces with acrylic, and record the masked/keep-out zones in the repair guide.
 
