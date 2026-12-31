@@ -18,7 +18,7 @@ Quantity,Part Number,Customer Reference
 100,455-1135-100-ND,XH crimp contacts JST SXH-001T-P0.6 strip of 100 minimum (22-28 AWG; about 15 needed) [verified in DigiKey export 2026-12-25: 10100 in stock; $0.0471 each = $4.71]
 2,P14373-ND,C7 100 uF 10 V Panasonic 5000 h 105 C (check lead spacing: -B is 5 mm) [from search listing]
 25,1276-1003-1-ND,100n 0805 X7R (about 14 needed on the Sailrite) [MPN not checked]
-10,399-C0805C105K3RACTUCT-ND,"C5 C36 C39 C40 1u 0805 X7R 25 V Kemet (4 needed on the Sailrite; replaces CL21B105KAFNNNE) [stock from search snapshot, unverified]"
+10,399-C0805C105K3RACTUCT-ND,"C5 C36 C42 1u 0805 X7R 25 V Kemet (C30 C31 wheel only; 3 needed on the Sailrite; replaces CL21B105KAFNNNE) [stock from search snapshot, unverified]"
 10,1276-1020-1-ND,1n 0805 (4 needed) [MPN not checked]
 10,1276-1259-1-ND,C35 4u7 0805 U6 VDD bulk [C16 removed 2026-12-31]
 25,311-10.0KCRCT-ND,10k 1% 0805 (11 needed) [MPN not checked]
@@ -42,5 +42,6 @@ Quantity,Part Number,Customer Reference
 3,296-TMCS1123B4AQDVGRCT-ND,U3 reinforced Hall current sensor SOIC-10 DVG (1 + 2 spare) [price and stock not checked]
 2,1866-3014-ND,"PS2 Mean Well IRM-03-15 AC-DC module, 15 V 200 mA THT (1 + spare), runs from the AC line [DigiKey search snapshot 2026-12-31: 2,366 in stock; $5.30 at 1, $5.10 at 5; 17 wk factory lead; do not confuse with the IRM-03-15S SMD, 1866-3015-ND, 0 in stock], runs from the AC line [2026-12-31 replacement for the Murata MGJ2D051505SC; find the DigiKey number and check price and stock]"
 3,5HTP500-R-ND,"F2 AC-tap fuse for PS1 and PS2: Bel Fuse 5HTP 500-R, axial-lead 0.5 A slow-blow 250 V 5x20 ceramic, soldered in (NO holder), 1.5 kA breaking, melting I2t 0.46 A2s (1 + 2 spares) [DigiKey page 2026-12-31: 939 in stock; $1.13 at 1, $0.936 at 5, $0.863 at 10; 10 wk factory lead]"
-2,EEU-FR1E470,"C41 47 uF 25 V Panasonic EEU-FR1E470 aluminium electrolytic D5.0 x 11 mm, 2.0 mm pitch, HOT_15V bulk (1 + spare) [DigiKey number, price and stock not checked: search EEU-FR1E470]"
-10,CL21B103KBANNNC,"C44 10n 0805 X7R Samsung CL21B103KBANNNC, U6 VDDA [DigiKey number, price and stock not checked]"
+2,P14411-ND,"C41 47 uF 25 V Panasonic EEU-FR1E470 aluminium electrolytic D5.0 x 11 mm, 2.0 mm pitch, HOT_15V bulk (1 + spare) [DigiKey page 2026-12-31: 4,236 in stock; $0.39 at 1, $0.237 at 10; 37 wk lead]"
+10,1276-1015-1-ND,"C44 10n 0805 X7R Samsung CL21B103KBANNNC, U6 VDDA [DigiKey page 2026-12-31: 1,649,940 in stock; $0.044 at 10; 61 wk lead]"
+10,1276-2954-1-ND,"C39 C40 2u2 0805 X7R 25 V Samsung CL21B225KAFNNNE, U7 AP2112K input and output [DigiKey page 2026-12-31: 593,184 in stock; NOT RECOMMENDED FOR NEW DESIGN; cut-tape price not read]"
