@@ -175,6 +175,22 @@ def _upd(r):
     for a,b in NOTE_FIX: r[11]=r[11].replace(a,b)
     return tuple(r)
 rows=[_upd(r) for r in rows]
+# --- DigiKey result 2026-12-31 (user uploaded hw/rev0/digikey_order.csv; our 51 lines saved in digikey_result_2026-12-31.csv) ---
+def _norm(s): return "".join(ch for ch in str(s).upper() if ch.isalnum())
+_R={}; _RM={}
+with open("hw/rev0/digikey_result_2026-12-31.csv",newline="",encoding="utf-8") as _f:
+    for _d in csv.DictReader(_f):
+        _R[_d["DigiKey Part Number"]]=_d; _RM[_norm(_d["Manufacturer Part Number"])]=_d
+def _upd2(r):
+    r=list(r)
+    if r[6]!="DigiKey": return tuple(r)
+    d=_R.get(str(r[7])) or _RM.get(_norm(r[5]))
+    if not d: return tuple(r)
+    st=int(float(d["Stock"] or 0)); r[8]=float(d["Unit Price"]); r[9]=f"{st:,} in stock, {d['Lead Weeks']} wk factory lead (DigiKey list 2026-12-31, price at {d['Requested Quantity']} pcs)"
+    if r[7] in ("","TBD (verify DigiKey)") or not str(r[7]).strip(): r[7]=d["DigiKey Part Number"]
+    r[10]="Price and stock verified 2026-12-31 (DigiKey list)"
+    return tuple(r)
+rows=[_upd2(r) for r in rows]
 hdr=["Ref","Variant","Sailrite_Qty","Wheel_Qty","Value","Footprint","Manufacturer","MPN","Source","Source part no.","Unit price USD @1","Stock","Status","Notes"]
 with open("hw/rev0/BOM.csv","w",newline="",encoding="utf-8") as f:
     w=csv.writer(f); w.writerow(hdr)
@@ -192,6 +208,6 @@ for r in rows:
 md+=["",f"**Priced subtotal, Sailrite build (variant qty x unit price, no spares; DNP, unpriced TBD box hardware and the off-board probe excluded):** ${tot_s:.2f}. **Brent wheel build:** ${tot_w:.2f} (${tot_w-2.9-0.0284-0.045:.2f} without S2, R21, C19). Includes the STM32G431 at the Newark price (DigiKey has 0 STM32G431CBT6). PS1, PS2, U4 and C1/C9 are 2026-12-31 estimates and the inlet is a quoted price: expect the totals to move once DigiKey prices are read. The probe is a one-time $25.51 (about $35 with the Mouser tariff warning).","",
 "**Isolation barrier cost (PS1, PS2, U1, U3):** about $18.5 on Sailrite with U3 at the checked $5.82 DigiKey price (Gemini's notes used an estimated $4.95), plus U4 and U5 on the wheel.","",
 "**Spares to add:** IRM-03-5, IRM-03-15, SIHP15N50E-GE3, 1ED3121MC12HXUMA1, STPSC10G065DY.","",
-"**Open items:** verify DigiKey numbers, price and stock for PS1, PS2, U4, C1/C9 and the Adam Tech inlet (confirm DPST by continuity); choose the mains-rated AC-tap fuse F2 and read the IRM-03 datasheet for its own fuse and inrush advice; the IRM-03 footprint and pinout (the placeholder was the MGJ2 / IRM-10); the second bus cap footprint C9 must take 25 and 30 mm cans; the U4 divider range (1.7 V at 170 V) against the AMC0311R datasheet; 120 V ONLY (250 V caps, 150 V MOV); FET rating is 500 V; the J6 GND lug needs a real 1-position part; box hardware (thermal pads, BR1 spacer, screws, shoulder washers, compound, standoffs) and J6 are unpriced; CL21C220JBANNNC (C20) has only 32 in stock with a 61 wk lead.",""]
+"**Open items:** DigiKey price, stock and lead time were read from the 2026-12-31 upload result for every DigiKey line except C2 (Panasonic ECW-F2225JA, from the film-capacitor table, lead time not read); confirm the Adam Tech inlet switch is DPST by continuity; measure the IRM-03 inrush against the F2 fuse I2t at first power-up; the IRM-03 footprint and pinout (the placeholder was the MGJ2 / IRM-10); the F2 axial fuse footprint, the C2 footprint (about 1.6 mm wider) and the CX1 footprint are not drawn; the second bus cap footprint C9 must take 25 and 30 mm cans; the U4 divider range (1.7 V at 170 V) is confirmed against the AMC0311R datasheet; 120 V ONLY (250 V caps, 150 V MOV); FET rating is 500 V; the J6 GND lug needs a real 1-position part; box hardware (thermal pads, BR1 spacer, screws, shoulder washers, compound, standoffs) and J6 are unpriced; CL21C220JBANNNC (C20) has only 32 in stock with a 61 wk lead.",""]
 open("hw/rev0/BOM.md","w",encoding="utf-8").write("\n".join(md))
 print(len(rows),"rows, priced subtotal",round(tot,2))

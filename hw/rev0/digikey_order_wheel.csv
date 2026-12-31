@@ -1,0 +1,9 @@
+Quantity,Part Number,Customer Reference
+2,296-AMC0311RDWVRCT-ND,"U4 AMC0311RDWVR commercial isolated amplifier, WHEEL BUILD ONLY (1 + 1 spare) [DigiKey page 2026-12-31: only 20 in stock; cut tape $5.92 at 1, $4.536 at 10; 26 wk factory lead; replaces the AMC0311RQDWVRQ1 at about $7.29]"
+3,497-1200-1-ND,"U5 3.3 V regulator, verify SOT-89 pinout [MPN not checked]"
+3,5923-5HT10-R-ND,"Inlet fuse, WHEEL: Bel Fuse 5HT 10-R T10A 250 V 5x20 ceramic time-lag, 1.5 kA breaking (1 + 2 spares) [resized 2026-12-31; DigiKey number from the user; price and stock not read; 10 A is the limit of the Adam Tech drawer, which is rated 2.5 W against the fuse 2.9 W maximum]"
+10,1276-1047-1-ND,C20 22p 0805 C0G [MPN not checked]
+10,478-KGM21AR71E334KUCT-ND,C23 330n 25V X7R 0805 Kyocera AVX (Samsung obsolete; Murata alternate is Last Time Buy) [MPN from search listing; stock not checked]
+10,YAG5065CT-ND,R22-R24 330k 0.1% 1206 [MPN not checked]
+10,YAG1763CT-ND,R25 10k 0.1% 0805 [MPN not checked]
+2,732-5736-ND,"CX1 X2 film capacitor 0.22 uF 10% Wurth 890334023028CS, 310 VAC, 13 x 8 mm, 10 mm pitch (1 + spare; wheel build) [DigiKey table 2026-12-31: 18,370 in stock; $0.48; cheaper SURGE CMPPAC310V224K10S6 2616-CMPPAC310V224K10S6-ND $0.37 but only 490 in stock]"
