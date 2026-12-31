@@ -71,7 +71,7 @@ Decision for the owner: confirm the standard first. The clause numbers and limit
 | High-current copper | 3 mm at 1 oz is about 7 A at 20 C rise; the bridge DC- path through 8 vias is estimated at 6 to 8 A, **unmeasured**; the narrow copper stretches are listed in `hw/README.md` | partial |
 | PCB and plastics flammability | FR-4 rated V-0; connector bodies and standoffs should be V-0 or V-2 | open |
 | Enclosure | metal box satisfies the fire enclosure idea; ventilation openings and the cord/strain-relief arrangement still need checking | open |
-| C1, C9 | Nichicon LGX2E471MELA35 250 V snap-in (25 or 30 mm can; height not read from the datasheet): check clearance to the lid and pressure vent direction, and the 120 Hz ripple rating (1.6 A per can) against the estimate | open |
+| C1, C9 | Nichicon LGX2E471MELA35 250 V snap-in (25 mm x 35 mm long per the Nichicon datasheet in `docs/datasheets/`; pressure vent on top): check clearance to the lid and pressure vent direction, and the 120 Hz ripple rating (1.6 A per can): recomputed 2026-12-31 at about 2.4 A for the Sailrite at 150 W (acceptable on the assumptions in design-decisions, provided the firmware current limit of 1.8 A continuous / 3 A peak is implemented: 18 ohm winding resistance makes 5 A a 450 W stall) and 6.5 to 8.7 A for the wheel pair (not acceptable) | open |
 
 ## 7. EMC
 

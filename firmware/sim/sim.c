@@ -1,12 +1,16 @@
 /* Software-in-the-loop simulation of the Rev 0 power stage with the real app/ control code.
  *
  * Plant: PMDC motor, 120 V AC bridge + bulk cap, single-quadrant low-side chopper with SiC freewheel diode,
- * TMCS1100A2 current sense, 12-bit ADC, quadrature tach. Cascaded loops from app/loops.c.
+ * TMCS1123B4 (U3, 100 mV/A) current sense, 12-bit ADC, quadrature tach. Cascaded loops from app/loops.c.
  *
- * ALL MOTOR AND LOAD PARAMETERS BELOW ARE ASSUMPTIONS (a generic 1/3 HP PMDC), not the real wheel.
- * Replace them with measured values (Ra, La, Ke, J) before trusting absolute numbers.
+ * DEFAULT MOTOR (2026-12-31): the Sailrite TM-1150 series motor, modelled as a PM motor. RA = 18 ohm is MEASURED (armature + field,
+ * cold, multimeter). LA, KE, JROT and BVISC are still ASSUMPTIONS: LA about 90 mH comes from a hand-held 3 A near-stall reading
+ * through the original triac controller (about 38 ohm impedance at 115 V, so about 33 ohm reactance at 60 Hz, which includes the series
+ * field); KE 0.16 is from the design notes. A series motor's flux, and so Ke, changes with current: this is an approximation.
+ * Replace LA, KE, J, BVISC with measured values before trusting absolute numbers. For the potter's wheel use -DRA=... etc.
+ * Current limit: 3 A peak (speed-loop clamp) and a 4 A cycle-by-cycle hardware trip, matching firmware/board/config.h.
  *
- * Build: gcc -std=c99 -O2 -I app sim/sim.c app/loops.c app/pid.c app/tach.c -lm -o sim.exe
+ * Build: gcc -std=gnu99 -O2 -I app sim/sim.c app/loops.c app/pid.c app/tach.c -lm -o sim.exe
  * Run:   sim.exe [speed_loop_hz] [tach_counts_per_motor_rev] [bus_cap_uF] [load_Nm] [estimator 0=window 1=edge-timing] [target_rpm] [bus feedforward 0/1]
  *        Motor and line can be overridden at build time, e.g. -DRA=8 -DLA=0.03 -DKE=0.16 -DJROT=0.002 -DVAC_PK=152.7
  */
@@ -18,19 +22,19 @@
 
 /* ---- Assumed motor and load ---- */
 #ifndef RA
-#define RA 2.0   /* ohm */
+#define RA 18.0   /* ohm, measured (Sailrite, armature + field, cold) */
 #endif
 #ifndef LA
-#define LA 0.010   /* H */
+#define LA 0.090   /* H, assumed (see header) */
 #endif
 #ifndef KE
-#define KE 0.5   /* V.s/rad (= N.m/A) */
+#define KE 0.16   /* V.s/rad (= N.m/A), assumed */
 #endif
 #ifndef JROT
-#define JROT 0.02   /* kg.m^2 */
+#define JROT 0.002   /* kg.m^2, assumed */
 #endif
 #ifndef BVISC
-#define BVISC 0.002   /* N.m.s/rad */
+#define BVISC 0.00025   /* N.m.s/rad: calibrated so no load at about 5000 rpm draws the measured 0.8 A (speed assumed) */
 #endif
 #define LOAD_STEP_T 1.5   /* s */
 
@@ -43,7 +47,12 @@
 #define VF_D      1.4     /* SiC diode Vf */
 #define RDS_HOT   0.56    /* SIHP15N50E 0.28 ohm max at 25 C, about 2x hot */
 #define TRTF      100e-9  /* assumed FET rise+fall time for switching loss */
-#define I_TRIP    9.0     /* cycle-by-cycle hardware trip, amps */
+#ifndef I_TRIP
+#define I_TRIP    4.0     /* cycle-by-cycle hardware trip, amps (Sailrite; config.h) */
+#endif
+#ifndef I_PEAK_A
+#define I_PEAK_A  3.0f    /* speed-loop output clamp, amps (SAILRITE_CURRENT_PEAK_A in config.h) */
+#endif
 
 #ifndef DUTY_MAX
 #define DUTY_MAX  0.80    /* leaves 10 us of off-time per 50 us period for the VBUS sample */
@@ -69,7 +78,7 @@ int main(int argc, char **argv)
     double speed_hz = argc > 1 ? atof(argv[1]) : 100.0;
     double cpr      = argc > 2 ? atof(argv[2]) : 256.0;
     double cap      = (argc > 3 ? atof(argv[3]) : 470.0) * 1e-6;
-    double load_nm  = argc > 4 ? atof(argv[4]) : 0.7;
+    double load_nm  = argc > 4 ? atof(argv[4]) : 0.05;
     int est_mt      = argc > 5 ? atoi(argv[5]) : 0;
     double target   = argc > 6 ? atof(argv[6]) : 800.0;
     int ff          = argc > 7 ? atoi(argv[7]) : 0;
@@ -84,7 +93,7 @@ int main(int argc, char **argv)
     g.speed_ki = g.speed_kp * (float)(wc_s / 5.0);
     g.current_kp = (float)(wc_i * LA / 165.0);
     g.current_ki = g.current_kp * (float)(RA / LA);
-    g.current_max_a = 6.0f;
+    g.current_max_a = I_PEAK_A;
     g.duty_max = (float)DUTY_MAX;
     loops_init(&g);
 

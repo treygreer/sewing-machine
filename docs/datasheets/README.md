@@ -9,7 +9,7 @@ Vendor PDFs used for this design. One large file is not committed:
 | STM32G491xx_datasheet.pdf, STM32G474xx_datasheet.pdf | MCU | G491RE is the target |
 | NUCLEO-G474RE_UM2505.pdf | Nucleo-64 board | covers the G491RE board's pin layout |
 | UCC5350_gate-driver.pdf | U1 gate driver | |
-| TMCS1100_current-sensor.pdf | U3 current sensor | A2 = 100 mV/A |
+| TMCS1100_current-sensor.pdf | OLDER current sensor (superseded) | TMCS1100 datasheet, A2 = 100 mV/A, basic isolation only. U3 is now the TMCS1123B4AQDVGR (reinforced, 100 mV/A, 1.65 V at zero); its datasheet is `TI_TMCS1123_current-sensor.pdf` |
 | AMC1311_isolated-amplifier.pdf | AMC1311 and AMC1311B | |
 | TI_AMC1311-Q1_isolated-amplifier.pdf | AMC1311-Q1 (not used) | high side 4.5-5.5 V, gain error 1% max |
 | TI_AMC0311R-Q1_isolated-amplifier.pdf | U4 AMC0311RQDWVRQ1 | single-ended ratiometric output, 3.0-5.5 V both sides |
@@ -31,3 +31,6 @@ Vendor PDFs used for this design. One large file is not committed:
 | Littelfuse_TMOV-iTMOV.pdf | RV1 thermally protected varistor | TMOV/iTMOV rev 2025-10-15. TMOV14RP150E: 150 Vrms / 200 Vdc, 216-264 V at 1 mA, clamp 395 V at 50 A, 6 kA, 60 J, 800 pF, -55 to +85 C; 17 mm max dia, 9 mm max thick, leads 7.5 mm pitch, 0.76-0.86 mm; thermal element opens on overheating |
 | Bourns_MOV-14D_varistor.pdf | RV1 varistor | MOV-14DxxxK series. 14D241K: 150 Vrms / 200 Vdc, 216-264 V at 1 mA, clamp 395 V at 50 A (8/20 us), 4.5 kA, 63 J, 996 pF, -40 to +105 C; 16.5 mm max dia, T 4.0 mm max, leads 7.5 mm |
 | Infineon_1ED312x_gate-driver.pdf | U1 gate driver (alternate) | 1ED31xxMC12H rev 1.10 (2021-10-04). PG-DSO-8 300 mil, reinforced per VDE 0884-11 (VIOTM 8000 Vpk, VIORM 1767 Vpk), UL 1577 5.7 kVrms, clearance and creepage over 8 mm, CTI 400. 1ED3120/21/23/24 have split outputs. Pinout: 1 VCC1, 2 IN+, 3 IN-, 4 GND1, 5 VEE2, 6 OUT-, 7 OUT+, 8 VCC2 (VCC2/VEE2 and the output pins are swapped against the UCC5320SC) |
+| Nichicon_LGX_snap-in.pdf | C1, C9 bus capacitor | Nichicon LGX catalogue pages (CAT.8100N, 3 pages). LGX2E471MELA35: 25 x 35 mm, 470 uF 250 V, rated ripple 1600 mArms at 105 C 120 Hz, frequency coefficient 1.45 at 10 kHz and 1.50 at 50 kHz or more (200 to 250 V), 5000 h endurance at rated ripple, flat 0.8 x 1.5 mm terminals, 2 holes of 2 mm at 10 mm pitch. No temperature multiplier table in these pages |
+| TI_AMC0x11R-Q1_isolated-amplifier.pdf | U4 isolated amplifier (wheel) | AMC0x11R-Q1 Rev. B (automotive version; the BOM part is the commercial AMC0311R). Linear input range 77 mV to 2.25 V (clipping 2.56 V), offset +/-1.5 mV max, gain error +/-0.25% max, bandwidth 120 kHz min, REFIN 96 k to GND2 |
+| TI_TMCS1123_current-sensor.pdf | U3 current sensor | TMCS1123 Rev. D (SBOSA24D, May 2026). B4A: 100 mV/A, 1.65 V zero, range +-15.5 A at VS = 3.3 V, 250 kHz bandwidth, 1 us response, noise 170 uA/sqrt(Hz), offset +-1.5 mV max, 5 kVrms reinforced |

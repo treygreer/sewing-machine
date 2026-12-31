@@ -10,5 +10,11 @@
 #define SPEED_LOOP_HZ      1000u
 
 /* Tuning placeholders: set from bench measurements, not final values. */
-#define OCP_TRIP_AMPS      0.0f   /* TODO: pick from motor and TMCS1100A2 range, then set DAC3 */
+/* Sailrite motor current limits (decided 2026-12-31). Winding resistance measured about 18 ohm (armature + field, cold), so I^2R is
+ * 40 W at the 1.5 A rating, 162 W at 3 A and 450 W at 5 A. 3 A was reached by hand-holding the handwheel with the original controller,
+ * far more torque than the needle mechanism should see. Bus-cap ripple (Nichicon LGX2E471, 1.6 A rating per can) is about 1x at 2 A
+ * and 1.8x at 3 A. Use these as the speed-loop output clamp (g.current_max_a). Time-based foldback from PEAK to CONT is not written yet. */
+#define SAILRITE_CURRENT_PEAK_A   3.0f   /* short peaks only (seconds) */
+#define SAILRITE_CURRENT_CONT_A   1.8f   /* sustained limit: motor heating and bus-cap ripple */
+#define OCP_TRIP_AMPS      0.0f   /* TODO: set DAC3 for a hard trip about 4 A on the Sailrite (above the 3 A peak limit), after bench check of the U3 reading */
 #endif

@@ -6,7 +6,7 @@
 #define PIN_PWM_PORT        GPIOA
 #define PIN_PWM_PIN         8
 
-/* Motor current sense (TMCS1100 out): PA0, ADC1_IN1 and COMP3_INP (CN7-28) */
+/* Motor current sense (U3 TMCS1123B4AQDVGR out, 100 mV/A, 1.65 V at zero): PA0, ADC1_IN1 and COMP3_INP (CN7-28) */
 #define PIN_ISENSE_PORT     GPIOA
 #define PIN_ISENSE_PIN      0
 
