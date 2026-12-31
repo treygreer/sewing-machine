@@ -247,7 +247,7 @@
    "C30.2",
    "C5.2",
    "C6.2",
-   "C9.2",
+   "J9.2",
    "PS2.14",
    "Q1.3",
    "R1.2",
@@ -329,9 +329,9 @@
    "C1.1",
    "C2.1",
    "C27.1",
-   "C9.1",
    "D1.1",
    "J2.1",
+   "J9.1",
    "R1.1",
    "RS1.1"
   ],
@@ -420,8 +420,8 @@
    "Diode_THT:Diode_Bridge_Vishay_GBU"
   ],
   "C1": [
-   "470u 450V snap-in",
-   "Capacitor_THT:CP_Radial_D35.0mm_P10.00mm_SnapIn"
+   "470u 250V snap-in",
+   "sewing:CP_Radial_D25-30mm_P10.00mm_SnapIn"
   ],
   "C10": [
    "100n",
@@ -452,8 +452,8 @@
    "Capacitor_SMD:C_0805_2012Metric"
   ],
   "C2": [
-   "2u2 450V film",
-   "Capacitor_THT:C_Rect_L18.0mm_W11.0mm_P15.00mm_FKS3_FKP3"
+   "2u2 250V film",
+   "sewing:C_Rect_L18.8mm_W12.6mm_P15.00mm"
   ],
   "C20": [
    "22p",
@@ -551,10 +551,6 @@
    "100n",
    "Capacitor_SMD:C_0805_2012Metric"
   ],
-  "C9": [
-   "470u 450V snap-in",
-   "Capacitor_THT:CP_Radial_D35.0mm_P10.00mm_SnapIn"
-  ],
   "CS1": [
    "1n 630V DNP",
    "Capacitor_THT:C_Rect_L13.0mm_W4.0mm_P10.00mm_FKS3_FKP3_MKS4"
@@ -598,6 +594,10 @@
   "J8": [
    "STDC14",
    "Connector_PinHeader_1.27mm:PinHeader_2x07_P1.27mm_Vertical"
+  ],
+  "J9": [
+   "WHEEL CAP",
+   "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
   ],
   "PS1": [
    "IRM-03-5",
@@ -729,15 +729,15 @@
   ],
   "U1": [
    "1ED3121MC12HXUMA1",
-   "Package_SO:SOIC-8_7.5x5.85mm_P1.27mm"
+   "sewing:SOIC-8_PG-DSO-8_300mil_L9.8mm_P1.27mm"
   ],
   "U3": [
    "TMCS1123B4AQDVGR",
    ""
   ],
   "U4": [
-   "AMC0311R-Q1",
-   "Package_SO:SOIC-8_7.5x5.85mm_P1.27mm"
+   "AMC0311R",
+   "sewing:SOIC-8_DWV0008A_L10.9mm_P1.27mm"
   ],
   "U5": [
    "L78L33ACUTR",

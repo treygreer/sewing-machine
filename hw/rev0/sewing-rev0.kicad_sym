@@ -114,7 +114,7 @@
 		(on_board yes)
 		(property "Reference" "U" (at 0 7.62 0) (effects (font (size 1.27 1.27))))
 		(property "Value" "1ED3121MC12HXUMA1" (at 0 -7.62 0) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "Package_SO:SOIC-8_7.5x5.85mm_P1.27mm" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "sewing:SOIC-8_PG-DSO-8_300mil_L9.8mm_P1.27mm" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8409/1ED3120MC12HXUMA1.pdf" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Description" "Reinforced-isolation (VDE 0884-11, over 8 mm creepage, 5.7 kVrms UL) single-channel gate driver, split outputs, UVLO 10.5/12.5 V, PG-DSO-8 300 mil" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(symbol "1ED3121MC12H_0_1"
@@ -217,8 +217,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(property "Reference" "U" (at 0 7.62 0) (effects (font (size 1.27 1.27))))
-		(property "Value" "AMC0311R-Q1" (at 0 -7.62 0) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "AMC0311R" (at 0 -7.62 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "sewing:SOIC-8_DWV0008A_L10.9mm_P1.27mm" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/amc0311r-q1.pdf" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Description" "Reinforced isolated amplifier, 2.25 V input, single-ended ratiometric output (VOUT = VIN / 2.56 V x REFIN), 3.0-5.5 V both sides (DWV wide SOIC-8)" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(symbol "AMC0311R_0_1"

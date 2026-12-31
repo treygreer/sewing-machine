@@ -3456,7 +3456,7 @@
 					)
 				)
 			)
-			(property "Footprint" "Package_SO:SOIC-8_7.5x5.85mm_P1.27mm"
+			(property "Footprint" "sewing:SOIC-8_PG-DSO-8_300mil_L9.8mm_P1.27mm"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3666,7 +3666,7 @@
 					)
 				)
 			)
-			(property "Value" "AMC0311R-Q1"
+			(property "Value" "AMC0311R"
 				(at 0 -7.62 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3676,7 +3676,7 @@
 					)
 				)
 			)
-			(property "Footprint" "Package_SO:SOIC-8_7.5x5.85mm_P1.27mm"
+			(property "Footprint" "sewing:SOIC-8_DWV0008A_L10.9mm_P1.27mm"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -4855,7 +4855,7 @@
 		)
 		(uuid "57a02243-b682-4dc9-828d-076f732a29d3")
 	)
-	(text "C. AUX POWER (cold side)"
+	(text "C. AUX POWER (PS1, cold side 5 V, fed through F2)"
 		(exclude_from_sim no)
 		(at 18 224 0)
 		(effects
@@ -4899,7 +4899,18 @@
 		)
 		(uuid "69b74e2a-8799-417e-a8bf-00e5bce521d0")
 	)
-	(text "U5: HOT_GND side, powers U4 high side from HOT_15V."
+	(text "J9: off-board bus caps for the wheel (1 VBUS, 2 HOT_GND). C1 is the Sailrite on-board bus cap."
+		(exclude_from_sim no)
+		(at 95 97.5 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "8914cdb5-e675-458e-aee1-563c89dc07f6")
+	)
+	(text "U5 (wheel): hot side, makes HOT_3V3 from HOT_15V for U4 VDD1."
 		(exclude_from_sim no)
 		(at 18 394 0)
 		(effects
@@ -4932,7 +4943,7 @@
 		)
 		(uuid "89b5a8aa-c7ff-474b-b092-79b33ae76a84")
 	)
-	(text "VIN below about 0.12 V (VSW below about 12 V) is not linear: the FET-on state is not measured."
+	(text "VIN below about 0.077 V (VSW below about 7.7 V) is outside the amplifier linear range (77 mV to 2.25 V): the FET-on state is not measured."
 		(exclude_from_sim no)
 		(at 100 371 0)
 		(effects
@@ -6672,16 +6683,6 @@
 	)
 	(wire
 		(pts
-			(xy 194.31 72.39) (xy 194.31 69.85)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8310d0b8-619c-422e-b60c-27589df75e48")
-	)
-	(wire
-		(pts
 			(xy 469.9 105.41) (xy 469.9 106.68)
 		)
 		(stroke
@@ -7789,16 +7790,6 @@
 			(type default)
 		)
 		(uuid "f557b260-4c71-49c7-8206-c17b0fe6db89")
-	)
-	(wire
-		(pts
-			(xy 194.31 60.96) (xy 194.31 62.23)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f850b0dc-d0be-4726-b024-5f0a5e46cc31")
 	)
 	(wire
 		(pts
@@ -9421,7 +9412,7 @@
 				)
 			)
 		)
-		(property "Note" "Reinforced rating: 150 Vrms working voltage, confirmed on the Murata MGJ2 datasheet 2026-12-27 (barrier sees about 120 Vrms, 132 V high line)"
+		(property "Note" "Mean Well IRM-03-15, hot side: fed from the AC tap after F2, output is HOT_15V and HOT_GND (no barrier crossing). Class II, 4.2 kVac input to output, about 70 mA at 115 V, 10 A cold-start inrush (docs/datasheets/MeanWell_IRM-03_acdc.pdf)"
 			(at 198.12 175.26 0)
 			(hide yes)
 			(show_name no)
@@ -9780,7 +9771,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "2u2 450V film"
+		(property "Value" "2u2 250V film"
 			(at 243.84 67.31 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9791,7 +9782,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_THT:C_Rect_L18.0mm_W11.0mm_P15.00mm_FKS3_FKP3"
+		(property "Footprint" "sewing:C_Rect_L18.8mm_W12.6mm_P15.00mm"
 			(at 241.3 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -9823,7 +9814,7 @@
 				)
 			)
 		)
-		(property "Note" "TDK B32672P4225K000 (15 mm pitch). Verify the footprint against the datasheet. Sits next to Q1/D1 for 20 kHz ripple."
+		(property "Note" "Panasonic ECW-F2225JA (2.2 uF 250 VDC polypropylene, 15 mm pitch, 18.8 x 12.6 mm body, 19.1 mm tall). Sits next to Q1/D1 for 20 kHz ripple. Footprint sewing:C_Rect_L18.8mm_W12.6mm_P15.00mm: verify against the datasheet."
 			(at 241.3 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -12281,7 +12272,7 @@
 				)
 			)
 		)
-		(property "Note" "Pair with a thermal fuse (longevity plan)"
+		(property "Note" "Littelfuse TMOV14RP150E: built-in thermal link, so no separate thermal fuse. Clamps the line surge; RT1 limits the current into the bus caps."
 			(at 83.82 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -12651,7 +12642,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_SO:SOIC-8_7.5x5.85mm_P1.27mm"
+		(property "Footprint" "sewing:SOIC-8_PG-DSO-8_300mil_L9.8mm_P1.27mm"
 			(at 73.66 175.26 0)
 			(hide yes)
 			(show_name no)
@@ -13599,7 +13590,7 @@
 				)
 			)
 		)
-		(property "Value" "AMC0311R-Q1"
+		(property "Value" "AMC0311R"
 			(at 80.01 353.06 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13609,7 +13600,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_SO:SOIC-8_7.5x5.85mm_P1.27mm"
+		(property "Footprint" "sewing:SOIC-8_DWV0008A_L10.9mm_P1.27mm"
 			(at 80.01 345.44 0)
 			(hide yes)
 			(show_name no)
@@ -13641,7 +13632,7 @@
 				)
 			)
 		)
-		(property "Note" "Placeholder footprint: the real part is the wide-body DWV SOIC-8. Use TI DWV land pattern; creepage across the barrier matters."
+		(property "Note" "TI DWV0008A land pattern (pads 1.8 x 0.6 mm, 10.9 mm centre to centre, 9.1 mm creepage): sewing:SOIC-8_DWV0008A_L10.9mm_P1.27mm."
 			(at 80.01 345.44 0)
 			(hide yes)
 			(show_name no)
@@ -14378,97 +14369,6 @@
 			(project "sewing-rev0"
 				(path "/da5a1e6a-2605-436b-a30c-1027586d5c0a"
 					(reference "R11")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C_Polarized")
-		(at 194.31 66.04 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "a198ee0a-8ce8-4713-9375-267da152fb48")
-		(property "Reference" "C9"
-			(at 197.866 64.77 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "470u 450V snap-in"
-			(at 197.866 67.31 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_THT:CP_Radial_D35.0mm_P10.00mm_SnapIn"
-			(at 194.31 66.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 194.31 66.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 194.31 66.04 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Note" "TDK B43548B5477M060 (450 V, 35 mm dia x 47 mm tall, 3.38 A at 105 C, 3000 h at 105 C). Check 47 mm height. About 10 V p-p ripple at 1.7 A."
-			(at 194.31 66.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "4717dfe9-851b-408a-b89b-0a3e55685b15")
-		)
-		(pin "2"
-			(uuid "88e37fac-0a7f-446b-9450-892daa224dff")
-		)
-		(instances
-			(project "sewing-rev0"
-				(path "/da5a1e6a-2605-436b-a30c-1027586d5c0a"
-					(reference "C9")
 					(unit 1)
 				)
 			)
@@ -15960,7 +15860,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "470u 450V snap-in"
+		(property "Value" "470u 250V snap-in"
 			(at 171.196 67.31 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15971,7 +15871,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_THT:CP_Radial_D35.0mm_P10.00mm_SnapIn"
+		(property "Footprint" "sewing:CP_Radial_D25-30mm_P10.00mm_SnapIn"
 			(at 167.64 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -16003,7 +15903,7 @@
 				)
 			)
 		)
-		(property "Note" "TDK B43548B5477M060 (450 V, 35 mm dia x 47 mm tall, 3.38 A at 105 C, 3000 h at 105 C). Check 47 mm height. About 10 V p-p ripple at 1.7 A."
+		(property "Note" "Nichicon LGX2E471MELA35 (250 V, 25 mm dia x 35 mm, 1.6 A rms at 105 C, 120 Hz). Footprint sewing:CP_Radial_D25-30mm_P10.00mm_SnapIn takes 25 and 30 mm cans. Sailrite only: the wheel uses off-board caps on J9."
 			(at 167.64 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -16799,7 +16699,7 @@
 				)
 			)
 		)
-		(property "Note" "250 V part on a 165 V bus is thin margin. Consider 300-400 V parts."
+		(property "Note" "SIHP15N50E-GE3, 500 V. The bus peaks near 187 V at high line (about 170 V at 120 V nominal), plus ringing: comfortable margin."
 			(at 160.02 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -19731,5 +19631,115 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "b5a6246e-8c80-4214-8240-6f972173db78")
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x02")
+		(at 203.2 60.96 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "85fa4f2e-2583-4de8-a3e6-a97042e918b2")
+		(property "Reference" "J9"
+			(at 203.2 57.15 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "WHEEL CAP"
+			(at 205.74 62.23 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
+			(at 203.2 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 203.2 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Off-board bus capacitor connector (wheel): pin 1 VBUS, pin 2 HOT_GND"
+			(at 203.2 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "5386771d-7669-4658-90c6-ee8dab0a0ab9")
+		)
+		(pin "2"
+			(uuid "d45760fb-e5c6-4bcc-9334-c7d3e0e013c8")
+		)
+		(instances
+			(project "sewing-rev0"
+				(path "/da5a1e6a-2605-436b-a30c-1027586d5c0a"
+					(reference "J9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 194.31 60.96) (xy 198.12 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "83c44899-8535-4888-b9a8-9215cea4a84f")
+	)
+	(wire
+		(pts
+			(xy 194.31 72.39) (xy 198.12 72.39)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d4f32b55-e8ec-47d3-b53e-e54c1080c01e")
+	)
+	(wire
+		(pts
+			(xy 198.12 72.39) (xy 198.12 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "da057f75-9a25-4fb6-b2c7-0bfa2a31eadd")
 	)
 )
