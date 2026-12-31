@@ -8442,7 +8442,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm"
+		(property "Footprint" "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm"
 			(at 88.9 255.27 0)
 			(hide yes)
 			(show_name no)
@@ -9814,7 +9814,7 @@
 				)
 			)
 		)
-		(property "Note" "Panasonic ECW-F2225JA (2.2 uF 250 VDC polypropylene, 15 mm pitch, 18.8 x 12.6 mm body, 19.1 mm tall). Sits next to Q1/D1 for 20 kHz ripple. Footprint sewing:C_Rect_L18.8mm_W12.6mm_P15.00mm: verify against the datasheet."
+		(property "Note" "Panasonic ECW-F2225JA (2.2 uF 250 VDC polypropylene, 15 mm pitch, 18.8 x 12.6 mm body, 17.6 mm tall). Sits next to Q1/D1 for 20 kHz ripple. Footprint sewing:C_Rect_L18.8mm_W12.6mm_P15.00mm: verify against the datasheet."
 			(at 241.3 66.04 0)
 			(hide yes)
 			(show_name no)

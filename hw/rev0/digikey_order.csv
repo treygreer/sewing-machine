@@ -6,7 +6,7 @@ Quantity,Part Number,Customer Reference
 2,1866-3020-ND,"PS1 Mean Well IRM-03-5 AC-DC module, 5 V 600 mA THT (1 + spare) [DigiKey search snapshot 2026-12-31: 3,752 in stock; $5.50 at 1, $5.20 at 5; reconfirm on the page, and check the IRM-03 datasheet pinout and fuse advice before the footprint]"
 2,493-8013-ND,C1 470 uF 250 V snap-in Nichicon LGX2E471MELA35 (1 + spare) [2026-12-31 replaces the TDK 450 V part; confirm stock and the 120 Hz ripple rating first]
 2,P13748-ND,"C2 2u2 250 V polypropylene film Panasonic ECW-F2225JA, +-5%, 15 mm pitch, 18.8 x 12.6 mm (1 + 1 spare) [DigiKey table 2026-12-31: $2.72; 819 in stock; replaces the TDK B32672P4225K000, which had 0 in stock; smallest PP part in the table; fallback 400 V KEMET R75MN42205030J 399-R75MN42205030J-ND $2.94, larger]"
-2,GBU8J-E3/45GI-ND,BR1 bridge rectifier 600 V 8 A [MPN not checked]
+2,4878-GBU8J-ND,BR1 bridge rectifier Diotec GBU8J 600 V 5.6 A (1 + spare) [DigiKey page 2026-12-31: 971 in stock; $1.17 at 1; 8 wk lead; alternate Vishay GBU8J-E3/45GI-ND $3.07]
 3,5923-5HT3.15-R-ND,"Inlet fuse, SAILRITE: Bel Fuse 5HT 3.15-R T3.15A 250 V 5x20 ceramic time-lag, 1.5 kA breaking (1 + 2 spares) [resized 2026-12-31; DigiKey number from the user; price and stock not read]"
 2,2057-IEC-GS-1-100-ND,"IEC C14 inlet module Adam Tech IEC-GS-1-100: rocker switch (4 tabs, DPST likely; confirm by continuity), ONE 5x20 fuse drawer, unfiltered, snap-in, cutout 47.0 x 27.8 mm, 0.187 in tabs [DigiKey page 2026-12-31: 5,214 in stock; $6.33 at 1, $5.38 at 10; 18 wk factory lead; replaces the Qualtek 723W-BEL3BB81A]"
 2,F4006-ND,RV1 TMOV14RP150E thermally protected MOV 150 VAC Littelfuse (replaces Bourns MOV-14D241K)
