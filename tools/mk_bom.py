@@ -78,6 +78,48 @@ rows=[
 ('(cable)', 2, 'Unshielded 6-conductor 26 AWG TPU cable, 300 V, 5.69 mm OD, sold by the metre (qty = metres; sensor cable, 2 m as chosen by the user)', 'per metre', 'Tensility', '30-03096', 'DigiKey', '839-30-03096-DS-ND', 4.87, '1,683 in stock (DigiKey list 2026-12-25)', S, "Chosen from the user's DigiKey table: TPU jacket (tough, stays flexible in the cold, oil resistant), 26/0.0031 in tinned copper strands, UL Style 21765, 300 V, black, Digi-Spool sold by the metre. Price confirmed per metre: $4.87 at 1 m, $4.35 at 5 m (unit price, USD). DATASHEET CHECKED (user screenshot 2026-12-25): jacket TPU polyether 85A 0.76 mm wall, OD 5.7 +/-0.2 mm (fits the 3-6.5 mm gland), 26 AWG 26 x 0.08 mm tinned strands, 150 ohm/km max, PVC conductor insulation 1.3 +/-0.1 mm OD (red, black, white, yellow, blue, green), cotton filler and wrap, 300 V, VW-1, static -40 to 105 C, dynamic (flexing) -20 to 105 C, oil resistant 60 C, UV resistant. 26 AWG is within the XH contact range (check the JST datasheet). Replaces Lapp 302406 and the shielded Alpha 6306. Unshielded: J4 pin 6 (SHIELD) is a spare. Alternates: Tensility 30-02981 (PVC, oil resistant, 5.59 mm), 30-02666 (TPU, 3.89 mm, 150 V). Page shows an 18-week standard lead time for new production, but 1,813 m are in stock"),
 ('(off-board)', 3, 'DRV5023AJ Hall switch SOT-23', '2 quadrature tach + 1 index', 'Texas Instruments', 'DRV5023AJQDBZR', 'DigiKey', '296-38452-1-ND', 0.596, '4,272 in stock (DigiKey list 2026-12-25)', S, 'Unipolar: all magnets same pole facing the sensor; order 6 for spares; not on the PCB. SOT-23 (TO-92 was out of stock): mount on a small breakout PCB with a pull-up and cable pads. Alternate TO-92 DRV5023AJQLPG'),
 ]
+# --- 2026-12-31: isolation-cost changes (Gemini suggestions, reviewed) + Sailrite / Brent wheel variants ---
+# PS2 now runs from the AC line (IRM-03-15, output on HOT_GND), so F2/R18/R26/C16/C28/C29 go away. The schematic refs for the
+# two bus caps stay C1 and C9 (Gemini's "C1A/C1B"). F2 is reused as a MAINS-RATED fuse in the shared PS1/PS2 AC tap.
+UPD="Updated 2026-12-31 (verify price and stock)"
+def _row(ref):
+    for i,r in enumerate(rows):
+        if r[0]==ref: return i
+    raise KeyError(ref)
+def _set(_key,**kw):
+    i=_row(_key); r=list(rows[i]); idx=dict(ref=0,qty=1,value=2,fp=3,mfr=4,mpn=5,src=6,pn=7,price=8,stock=9,status=10,note=11)
+    for k,v in kw.items(): r[idx[k]]=v
+    rows[i]=tuple(r)
+def _drop(*refs):
+    for ref in refs: del rows[_row(ref)]
+_drop("R18","R26","C28,C29")
+_set("U1",note=rows[_row("U1")][11]+". Run unipolar: VCC2 (pin 8) to HOT_15V from PS2, VEE2 (pin 5) straight to HOT_GND (Q1 is a silicon FET and needs no negative off-bias); R2 4R7 and R3 10R unchanged. Local bypass at pins 8/5: 100 nF plus 1 to 4.7 uF, 25 V or more, X7R, right at the pins (5.5 A peak gate pulse)")
+_set("PS1",value="IRM-03-5",fp="Mean Well IRM-03 THT",mpn="IRM-03-5",pn="TBD (verify DigiKey)",price=5.50,stock="TBD",status=UPD,note="Was IRM-10-5 ($7.40): PS2 no longer hangs off the 5 V rail, so 3 W is enough (5 V 600 mA, Class II). Check the IRM-03 pinout and footprint against the KiCad IRM-10 symbol before layout (different body). Datasheet fuse and isolation class not yet read")
+_set("PS2",value="IRM-03-15",fp="Mean Well IRM-03 THT",mfr="Mean Well",mpn="IRM-03-15",pn="TBD (verify DigiKey)",price=5.50,stock="TBD",status=UPD,note="Was Murata MGJ2D051505SC ($9.49). Runs from the AC line: AC/L and AC/N tapped after J1/RV1 and the new AC-tap fuse F2, before RT1/BR1; -V to HOT_GND, +V to HOT_15V. 3 W, 15 V 200 mA. PS2 now sits entirely on the hot side, so its own isolation class does not matter for the barrier (only PS1, U1, U3, U4 do). Removes F2 (old 5 V fuse), R18, R26, C16, C28, C29. Needs a real footprint (placeholder gone)")
+_set("F2",value="1 A slow blow, 250 VAC (AC tap for PS1 and PS2)",fp="TBD: mains-rated PCB fuse or 5x20 holder (the 1812 placeholder is NOT mains rated)",mfr="Littelfuse (candidate)",mpn="TBD (e.g. 0215001.MXP T1A 250 V 5x20 plus PCB holder)",pn="",price=None,stock="",status=T,note="Added 2026-12-31 (review of the Gemini notes): deleting the old F2 would leave PS1 and PS2 behind only the 10 A inlet fuse. Fuse both module feeds with one small slow-blow fuse after RV1 (so a shorted RV1 or module trips it, not just the inlet fuse). Check the Mean Well IRM-03 spec for its own recommended input fuse and inrush before choosing the value (a 2026-12-31 search found only a third-party hint that an external fuse is advised; official PDF not read). 250 VAC rating and breaking capacity at 120 V mains required, 1.25 A or 1 A")
+_set("C1",value="470u 250V snap-in",fp="Snap-in D25/D30 P10 (two parallel footprints C1 and C9)",mfr="Nichicon",mpn="LGX2E471MELA35",pn="493-8013-ND",price=6.30,stock="TBD",status=UPD,note="Was TDK B43548B5477M060 450 V ($15.01). 470 uF 250 V, 5000 h at 105 C, 1.6 A at 120 Hz / 2.4 A at 50 kHz per cap. 250 V suits 170 V nominal / 187 V at +10% line, with a MOV surge clamp of 395 V max at 50 A (RV1) briefly above the cap rating: NTC RT1 limits the current. 120 V ONLY: label the box. Sailrite: populate C1 only (470 uF). Wheel: C1 and C9 (940 uF, 3.2 A / 4.8 A ripple). 25 mm and 30 mm cans both fit the courtyards")
+_set("C9",value="470u 250V snap-in (Wheel only, DNP on Sailrite)",fp="Snap-in D25/D30 P10",mfr="Nichicon",mpn="LGX2E471MELA35",pn="493-8013-ND",price=6.30,stock="TBD",status=UPD,note="Second bus cap (Gemini's C1B). Same part as C1. Populate on the Brent wheel only; bleeder time is then about 54 s from 170 V to 50 V (one cap about 27 s), so wait about a minute before touching the hot side on the wheel build")
+_set("C16,C35",ref="C35",qty=1,value="4u7 (U6 VDD bulk)",note="X5R/X7R 10 V or higher, bulk cap for U6 VDD (C16 was the MGJ2 input cap and is removed)")
+_set("U4",value="AMC0311R",mpn="AMC0311RDWVR",pn="TBD (verify DigiKey)",price=4.68,stock="TBD",status=UPD,note="Commercial (non-Q1) AMC0311R: same DWV wide SOIC-8 footprint and reinforced rating as AMC0311RQDWVRQ1 ($7.29). Wheel only (back-EMF sense), DNP on Sailrite. CHECK before building the wheel: R22-R24/R25 divide 100:1, so 170 V gives about 1.7 V at the input; confirm that against the AMC0311R input range in the datasheet")
+_set("(panel)",ref="(panel)",value="IEC C14 inlet module: dual fuse holder, DPST switch, unfiltered",fp="Panel mount, 0.187 in (4.7 mm) tabs (verify cutout)",mfr="Qualtek",mpn="723W-BEL3BB81A",pn="TBD (verify DigiKey)",price=7.45,stock="TBD",status=UPD,note="Replaces TE Corcom 4-6609959-3 ($30.82). 10 A 250 VAC, DPST switch, 0.187 in tabs match the Molex crimps, NO line filter. VERIFY ON THE DATASHEET before ordering: the cutout, the fuse size, and what 'dual fuse holder' means (fuse in BOTH L and N, or one fuse plus a spare). The notes that said '1 active + 1 spare' are unconfirmed. Earth tab to the aluminium box (Class I enclosure); a continuity test of the earth bond is mandatory")
+_i=_row("(panel)")  # first (panel) row is the inlet module
+# split rows so each carries one variant
+_set("C5,C30,C31,C36,C39,C40",ref="C5,C36,C39,C40",qty=4,note="X7R 25 V 10%. C36 is U6 VDDA 1 uF; C39 and C40 are the U7 input and output (AP2112K needs at least 1 uF); C5 is a general 1 uF bypass")
+_k=rows[_row("C5,C36,C39,C40")]
+rows.insert(_row("C5,C36,C39,C40")+1,("C30,C31",2,"1u","0805",_k[4],_k[5],_k[6],_k[7],_k[8],_k[9],_k[10],"U4 VDD1 and VDD2 1 uF bypass in parallel with C21 and C22 (AMC0311R datasheet section 8.4). Wheel only (DNP on Sailrite). Replaces Samsung CL21B105KAFNNNE; alternate Yageo CC0805KKX7R8BB105"))
+rows.append(("R21",1,"10k pullup","0805","Yageo","RC0805FR-0710KL","DigiKey","311-10.0KCRCT-ND",0.0284,"",S,"Pull-up on the SET button (S2). Optional on the Brent wheel if S2 is omitted. Added to the BOM 2026-12-31: it was in the schematic but missing here"))
+rows.append(("C19",1,"100n","0805","Samsung","CL21B104KBCNNNC","DigiKey","1276-1003-1-ND",0.045,"",S,"Debounce/noise cap on the SET button (S2). Optional on the Brent wheel if S2 is omitted. Added to the BOM 2026-12-31: it was in the schematic but missing here"))
+# per-variant quantities: ref -> (variant, sailrite qty, wheel qty); anything else is "Both" with the row qty
+VAR={
+ "C1":("Both (C1 only on Sailrite; C9 added on Wheel)",1,1),"C9":("Wheel only",0,1),
+ "C11,C12,C13":("Sailrite only",3,0),"R9,R10,R11":("Sailrite only",3,0),"R12,R13,R14":("Sailrite only",3,0),
+ "R19,R20":("Sailrite only",2,0),"C17,C18":("Sailrite only",2,0),"J4":("Sailrite only",1,0),"S1 (NEEDLE MODE)":("Sailrite only",1,0),
+ "S2 (SET)":("Both (Wheel optional)",1,1),"R21":("Both (Wheel optional)",1,1),"C19":("Both (Wheel optional)",1,1),
+ "(box) cable gland":("Both (2x Sailrite / 1x Wheel)",2,1),"(cable)":("Sailrite only",2,0),"(off-board)":("Sailrite only",3,0),
+ "U4":("Wheel only",0,1),"U5":("Wheel only",0,1),"R22,R23,R24":("Wheel only",0,3),"R25":("Wheel only",0,1),"R30":("Wheel only",0,1),
+ "C20":("Wheel only",0,1),"C21,C22,C24":("Wheel only",0,3),"C23":("Wheel only",0,1),"C26":("Wheel only",0,1),"C30,C31":("Wheel only",0,2),
+ "PROBE":("Off-board tool (one-time)",0,0),
+}
 # --- DigiKey list refresh 2026-12-30 (user's myLists export): MPN -> (unit price, stock, factory lead weeks, DigiKey part no. or None) ---
 DK=dict([
 ("FTSH-107-01-L-D-K",(3.53,2669,4,None)),("AP2112K-3.3TRG1",(0.29,164158,24,None)),("SIHP15N50E-GE3",(3.32,11201,45,None)),
@@ -124,19 +166,23 @@ def _upd(r):
     for a,b in NOTE_FIX: r[11]=r[11].replace(a,b)
     return tuple(r)
 rows=[_upd(r) for r in rows]
-hdr=["Ref","Qty","Value","Footprint","Manufacturer","MPN","Source","Source part no.","Unit price USD @1","Stock","Status","Notes"]
+hdr=["Ref","Variant","Sailrite_Qty","Wheel_Qty","Value","Footprint","Manufacturer","MPN","Source","Source part no.","Unit price USD @1","Stock","Status","Notes"]
 with open("hw/rev0/BOM.csv","w",newline="",encoding="utf-8") as f:
     w=csv.writer(f); w.writerow(hdr)
-    for r in rows: w.writerow([("" if x is None else x) for x in r])
-tot=sum(r[1]*r[8] for r in rows if r[8])
+    for r in rows:
+        v,sq,wq=VAR.get(r[0],("Both",r[1],r[1])); w.writerow([r[0],v,sq,wq]+[("" if x is None else x) for x in r[2:]])
+def _q(r,k): return VAR.get(r[0],("Both",r[1],r[1]))[k]
+tot_s=sum(_q(r,1)*r[8] for r in rows if r[8]); tot_w=sum(_q(r,2)*r[8] for r in rows if r[8])
+tot=tot_s
 md=["# Rev 0 BOM","","Generated from the schematic (`hw/rev0/sewing-rev0.kicad_sch`) on 2026-12-24 and checked by hand. Prices are USD at quantity 1 from DigiKey (or Newark where noted). DigiKey prices, stock and lead times were refreshed on 2026-12-30 from a DigiKey list export (U1, U6, PROBE and RV1 were checked individually the same day).","",
 "**Status key**","- *Verified live*: price and stock read from the supplier page on 2026-12-24.","- *Price and stock verified 2026-12-30 (DigiKey list)*: price, stock and lead time read from the user's DigiKey list export; electrical suitability is as noted per row.","- *Suggested, not checked*: a reasonable generic part or search term; no stock or price checked.","- *TBD (spec only)*: the value is a placeholder; choose the part first.","",
-"| Ref | Qty | Value | Footprint | MPN | Source / part no. | Price @1 | Stock | Status | Notes |","|---|---|---|---|---|---|---|---|---|---|"]
+"| Ref | Variant | Sailrite qty | Wheel qty | Value | Footprint | MPN | Source / part no. | Price @1 | Stock | Status | Notes |","|---|---|---|---|---|---|---|---|---|---|---|---|"]
 for r in rows:
     pn=r[7] or r[5]
-    md.append(f"| {r[0]} | {r[1]} | {r[2]} | {r[3]} | {r[5] or '—'} | {r[6]} {r[7]} | {('$%.2f'%r[8]) if r[8] else '—'} | {r[9] or '—'} | {r[10]} | {r[11]} |")
-md+=["",f"**Priced subtotal for ONE board (Qty column x unit price, no spares; DNP parts and TBD box hardware excluded):** ${tot:.2f}. Includes the STM32G431 at the Newark price and the ST-LINK probe at the Mouser price, not at DigiKey (DigiKey has 0 STM32G431CBT6).","",
-"**Spares to add:** MGJ2D051505SC, IRM-10-5, SIHP15N50E-GE3, UCC5320SCDWVR, STPSC10G065DY.","",
-"**Open items:** the 470 uF bus capacitor needs sizing; FET rating is now 500 V (SIHP15N50E-GE3); recheck Rds(on) loss at wheel and lathe currents; the J6 GND lug needs a real 1-position part; box hardware (thermal pads, BR1 spacer, screws, shoulder washers, compound, standoffs) and the J6 lug are still unpriced; CL21C220JBANNNC (C20) has only 32 in stock with a 61 wk lead; the Corcom inlet has 6 in stock.",""]
+    md.append(f"| {r[0]} | {VAR.get(r[0],('Both',r[1],r[1]))[0]} | {_q(r,1)} | {_q(r,2)} | {r[2]} | {r[3]} | {r[5] or '—'} | {r[6]} {r[7]} | {('$%.2f'%r[8]) if r[8] else '—'} | {r[9] or '—'} | {r[10]} | {r[11]} |")
+md+=["",f"**Priced subtotal, Sailrite build (variant qty x unit price, no spares; DNP, unpriced TBD box hardware and the off-board probe excluded):** ${tot_s:.2f}. **Brent wheel build:** ${tot_w:.2f} (${tot_w-2.9-0.0284-0.045:.2f} without S2, R21, C19). Includes the STM32G431 at the Newark price (DigiKey has 0 STM32G431CBT6). PS1, PS2, U4 and C1/C9 are 2026-12-31 estimates and the inlet is a quoted price: expect the totals to move once DigiKey prices are read. The probe is a one-time $25.51 (about $35 with the Mouser tariff warning).","",
+"**Isolation barrier cost (PS1, PS2, U1, U3):** about $18.5 on Sailrite with U3 at the checked $5.82 DigiKey price (Gemini's notes used an estimated $4.95), plus U4 and U5 on the wheel.","",
+"**Spares to add:** IRM-03-5, IRM-03-15, SIHP15N50E-GE3, 1ED3121MC12HXUMA1, STPSC10G065DY.","",
+"**Open items:** verify DigiKey numbers, price and stock for PS1, PS2, U4, C1/C9 and the Qualtek inlet (and its fuse and cutout); choose the mains-rated AC-tap fuse F2 and read the IRM-03 datasheet for its own fuse and inrush advice; the IRM-03 footprint and pinout (the placeholder was the MGJ2 / IRM-10); the second bus cap footprint C9 must take 25 and 30 mm cans; the U4 divider range (1.7 V at 170 V) against the AMC0311R datasheet; 120 V ONLY (250 V caps, 150 V MOV); FET rating is 500 V; the J6 GND lug needs a real 1-position part; box hardware (thermal pads, BR1 spacer, screws, shoulder washers, compound, standoffs) and J6 are unpriced; CL21C220JBANNNC (C20) has only 32 in stock with a 61 wk lead.",""]
 open("hw/rev0/BOM.md","w",encoding="utf-8").write("\n".join(md))
 print(len(rows),"rows, priced subtotal",round(tot,2))

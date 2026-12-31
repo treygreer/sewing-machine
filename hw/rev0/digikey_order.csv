@@ -3,14 +3,14 @@ Quantity,Part Number,Customer Reference
 3,AP2112K-3.3TRG1DICT-ND,U7 AP2112K-3.3 3.3 V LDO SOT-23-5 (1 + spares) [from search listing 2026-12-29; confirm]
 3,SIHP15N50E-GE3-ND,Q1 500 V MOSFET [verified]
 3,497-STPSC10G065DY-ND,D1 SiC freewheel diode [verified]
-2,1866-3032-ND,PS1 IRM-10-5 AC-DC module [verified]
-3,296-AMC0311RQDWVRQ1CT-ND,U4 isolated amplifier AMC0311RQDWVRQ1 cut tape (section G) [DigiKey CSV export 2026-12-25: 792 in stock; confirm CT number]
+2,TBD,PS1 Mean Well IRM-03-5 AC-DC module (1 + spare) [2026-12-31 replacement for the IRM-10-5; find the DigiKey number and check price and stock before ordering]
+1,TBD,U4 AMC0311RDWVR commercial isolated amplifier, WHEEL BUILD ONLY [2026-12-31 replaces the AMC0311RQDWVRQ1 (about $4.68 vs $7.29); find the DigiKey number and check stock]
 3,497-1200-1-ND,"U5 3.3 V regulator, verify SOT-89 pinout [MPN not checked]"
-2,495-B43548B5477M060-ND,C1 470 uF 450 V snap-in TDK B43548B5477M060 (Nichicon and Rubycon 400 V parts were out of stock) [DigiKey CSV export 2026-12-25: 414 in stock]
+2,493-8013-ND,C1 470 uF 250 V snap-in Nichicon LGX2E471MELA35 (Sailrite: 1 + spare; the wheel needs a second can for C9) [2026-12-31 replaces the TDK 450 V part; confirm stock and the 120 Hz ripple rating first]
 2,495-4717-ND,C2 2u2 450 V film TDK B32672P4225K000 (alternate Panasonic ECW-FE2W225J) [MPN not checked]
 2,GBU8J-E3/45GI-ND,BR1 bridge rectifier 600 V 8 A [MPN not checked]
 5,F4609-ND,T2A 250 V 5x20 fuse: one per inlet module (single fuse holder) so 2 for two boards plus spares [verified in DigiKey export 2026-12-25; confirm the module takes 5x20 mm]
-2,CCM2175-ND,IEC C14 inlet module TE Corcom 4-6609959-3 flange mount single fuse holder switch and filter [only 6 in stock; $30.82; BACKUP if out of stock: CCM2178-ND (6609102-2 twin fuse version); confirm fuse size and leakage current in the datasheet]
+2,TBD,IEC C14 inlet module Qualtek 723W-BEL3BB81A DPST switch dual fuse holder unfiltered [2026-12-31 replaces the Corcom 4-6609959-3 ($30.82); find the DigiKey number, confirm the fuse arrangement, cutout and fuse size in the datasheet first]
 2,F4006-ND,RV1 TMOV14RP150E thermally protected MOV 150 VAC Littelfuse (replaces Bourns MOV-14D241K)
 3,277-1247-ND,J1 AC inlet and J2 motor: Phoenix MKDSN 1.5/2-5.08 2-position 5.08 mm (2 + 1 spare) [25796 in stock; $0.95; check the footprint drawing]
 2,455-2248-ND,J3 JST XH 3-pin header (1 spare) [MPN not checked]
@@ -24,7 +24,7 @@ Quantity,Part Number,Customer Reference
 10,1276-1020-1-ND,1n 0805 (4 needed) [MPN not checked]
 10,1276-1047-1-ND,C20 22p 0805 C0G [MPN not checked]
 10,478-KGM21AR71E334KUCT-ND,C23 330n 25V X7R 0805 Kyocera AVX (Samsung obsolete; Murata alternate is Last Time Buy) [MPN from search listing; stock not checked]
-10,1276-1259-1-ND,C16 C35 4u7 0805 [MPN not checked]
+10,1276-1259-1-ND,C35 4u7 0805 U6 VDD bulk [C16 removed 2026-12-31]
 25,311-10.0KCRCT-ND,10k 1% 0805 (11 needed) [MPN not checked]
 10,P100CCT-ND,"R6, R30 100R 1% 0805 Panasonic (replaces RC0805FR-07100RL) [stock from search snapshot, unverified]"
 10,311-470CRCT-ND,R9-R11 470R [MPN not checked]
@@ -32,7 +32,6 @@ Quantity,Part Number,Customer Reference
 10,311-330CRCT-ND,R16 R31 330R LED series resistors [MPN not checked]
 10,311-10.0CRCT-ND,R2 R32 10R [MPN not checked]
 10,311-4.70CRCT-ND,R3 4R7 0805 [DigiKey number guessed]
-10,311-2.20KFRCT-ND,R18 2k2 1206 [MPN not checked]
 10,YAG5065CT-ND,R22-R24 330k 0.1% 1206 [MPN not checked]
 10,YAG1763CT-ND,R25 10k 0.1% 0805 [MPN not checked]
 2,495-2100-ND,RT1 NTC 5 ohm 5 A inrush limiter TDK B57237S0509M000 (alternates Eaton ICL500D13MIC or Cantherm MF72-005D13) [specs verified in datasheet; DigiKey number from search listing]
@@ -47,6 +46,5 @@ Quantity,Part Number,Customer Reference
 10,WM3734CT-ND,Molex 0190030020 0.187 in female quick-connect straight 18-22 AWG insulated [240 in stock; $0.455 at 10]
 3,448-1ED3121MC12HXUMA1CT-ND,"U1 Infineon 1ED3121MC12H reinforced gate driver PG-DSO-8 300 mil (1 + 2 spare) [DigiKey page 2026-12-30: 3442 in stock; $2.58; 52 week factory lead time]"
 3,296-TMCS1123B4AQDVGRCT-ND,U3 reinforced Hall current sensor SOIC-10 DVG (1 + 2 spare) [price and stock not checked]
-2,811-2998-5-ND,"PS2 Murata 5 V in, +15/-5 V out, 5.2 kVDC SIP-7 (1 + 1 spare) [stock not checked; footprint is still a placeholder: check before soldering]"
-3,18-04431.25ERECT-ND,"F2 1.25 A slow-blow fuse for PS2 input, Littelfuse 0443 series (candidate: confirm slow-blow, UL recognition, 250 V and case size on the datasheet before ordering; 0452001.MRL was a 1 A fast-acting part)"
-10,311-1.00KFRCT-ND,R26 1k 1206 -5 V minimum load [MPN not checked]
+2,TBD,PS2 Mean Well IRM-03-15 AC-DC module (1 + spare), runs from the AC line [2026-12-31 replacement for the Murata MGJ2D051505SC; find the DigiKey number and check price and stock]
+3,TBD,F2 AC-tap fuse for PS1 and PS2: mains-rated 1 A slow-blow 250 VAC (candidate Littelfuse 0215001.MXP 5x20 T1A plus a PCB fuse holder); the old 1.25 A 1812 part is NOT mains rated [2026-12-31; read the IRM-03 spec fuse advice first]
