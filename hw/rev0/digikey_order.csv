@@ -10,26 +10,26 @@ Quantity,Part Number,Customer Reference
 3,5923-5HT3.15-R-ND,"Inlet fuse, SAILRITE: Bel Fuse 5HT 3.15-R T3.15A 250 V 5x20 ceramic time-lag, 1.5 kA breaking (1 + 2 spares) [resized 2026-12-31; DigiKey number from the user; price and stock not read]"
 2,2057-IEC-GS-1-100-ND,"IEC C14 inlet module Adam Tech IEC-GS-1-100: rocker switch (4 tabs, DPST likely; confirm by continuity), ONE 5x20 fuse drawer, unfiltered, snap-in, cutout 47.0 x 27.8 mm, 0.187 in tabs [DigiKey page 2026-12-31: 5,214 in stock; $6.33 at 1, $5.38 at 10; 18 wk factory lead; replaces the Qualtek 723W-BEL3BB81A]"
 2,F4006-ND,RV1 TMOV14RP150E thermally protected MOV 150 VAC Littelfuse (replaces Bourns MOV-14D241K)
-3,277-1247-ND,J1 AC inlet and J2 motor: Phoenix MKDSN 1.5/2-5.08 2-position 5.08 mm (2 + 1 spare) [25796 in stock; $0.95; check the footprint drawing]
-2,455-2248-ND,J3 JST XH 3-pin header (1 spare) [MPN not checked]
-3,455-B6B-XH-A-ND,"J4, J7 JST XH 6-pin headers (1 spare) [MPN not checked]"
-2,455-2219-ND,mating XH 3-pin housing [MPN not checked]
-3,455-2218-ND,mating XH 6-pin housing [MPN not checked]
+4,277-1247-ND,J1 AC inlet, J2 motor and J6 GND lug: Phoenix MKDSN 1.5/2-5.08 2-position 5.08 mm (3 + 1 spare) [25796 in stock; $0.95; check the footprint drawing]
+2,455-2248-ND,J3 JST XH 3-pin header (1 spare) [verified in DigiKey list 2026-12-31]
+3,455-B6B-XH-A-ND,"J4, J7 JST XH 6-pin headers (1 spare) [verified in DigiKey list 2026-12-31]"
+2,455-2219-ND,mating XH 3-pin housing [verified in DigiKey list 2026-12-31]
+3,455-2218-ND,mating XH 6-pin housing [verified in DigiKey list 2026-12-31]
 100,455-1135-100-ND,XH crimp contacts JST SXH-001T-P0.6 strip of 100 minimum (22-28 AWG; about 15 needed) [verified in DigiKey export 2026-12-25: 10100 in stock; $0.0471 each = $4.71]
 2,P14373-ND,C7 100 uF 10 V Panasonic 5000 h 105 C (check lead spacing: -B is 5 mm) [from search listing]
-25,1276-1003-1-ND,100n 0805 X7R (about 17 needed on the Sailrite, incl. 3 sensor-end bypass caps) [MPN not checked]
-10,399-C0805C105K3RACTUCT-ND,"C5 C36 C42 1u 0805 X7R 25 V Kemet (C30 C31 wheel only; 3 needed on the Sailrite; replaces CL21B105KAFNNNE) [stock from search snapshot, unverified]"
-10,1276-1020-1-ND,1n 0805 (4 needed) [MPN not checked]
+25,1276-1003-1-ND,100n 0805 X7R (about 17 needed on the Sailrite, incl. 3 sensor-end bypass caps) [verified in DigiKey list 2026-12-31]
+10,399-C0805C105K3RACTUCT-ND,"C5 C36 C42 1u 0805 X7R 25 V Kemet (C30 C31 wheel only; 3 needed on the Sailrite; replaces CL21B105KAFNNNE) [verified in DigiKey list 2026-12-31]"
+10,1276-1020-1-ND,1n 0805 (4 needed) [verified in DigiKey list 2026-12-31]
 10,1276-1259-1-ND,C35 4u7 0805 U6 VDD bulk [C16 removed 2026-12-31]
-25,311-10.0KCRCT-ND,10k 1% 0805 (11 needed) [MPN not checked]
-10,P100CCT-ND,"R6, R30 100R 1% 0805 Panasonic (replaces RC0805FR-07100RL) [stock from search snapshot, unverified]"
-10,311-470CRCT-ND,R9-R11 470R [MPN not checked]
-10,311-1.00MCRCT-ND,R8 1M [MPN not checked]
-10,311-330CRCT-ND,R16 R31 330R LED series resistors [MPN not checked]
-10,311-10.0CRCT-ND,R2 R32 10R [MPN not checked]
-10,311-4.70CRCT-ND,R3 4R7 0805 [DigiKey number guessed]
+25,311-10.0KCRCT-ND,10k 1% 0805 (11 needed) [verified in DigiKey list 2026-12-31]
+10,P100CCT-ND,"R6, R30 100R 1% 0805 Panasonic (replaces RC0805FR-07100RL) [verified in DigiKey list 2026-12-31]"
+10,311-470CRCT-ND,R9-R11 470R [verified in DigiKey list 2026-12-31]
+10,311-1.00MCRCT-ND,R8 1M [verified in DigiKey list 2026-12-31]
+10,311-330CRCT-ND,R16 R31 330R LED series resistors [verified in DigiKey list 2026-12-31]
+10,311-10.0CRCT-ND,R2 R32 10R [verified in DigiKey list 2026-12-31]
+10,311-4.70CRCT-ND,R3 4R7 0805 [verified in DigiKey list 2026-12-31]
 2,495-2100-ND,RT1 NTC 5 ohm 5 A inrush limiter TDK B57237S0509M000 (alternates Eaton ICL500D13MIC or Cantherm MF72-005D13) [specs verified in datasheet; DigiKey number from search listing]
-2,13-FMP200JR-52-47KCT-ND,R1 47k 2W bleeder Yageo [MPN not checked]
+2,13-FMP200JR-52-47KCT-ND,R1 47k 2W bleeder Yageo [verified in DigiKey list 2026-12-31]
 6,296-38452-1-ND,Hall switch SOT-23 (3 needed + spares; TO-92 was out of stock) [from search listing]
 2,2291-50.007PABSSW-ND,Jacob PG7 nylon cable gland 3-6.5 mm for the sensor and pedal cables [424 in stock; $1.40]
 2,839-30-03096-DS-ND,Tensility 30-03096 6 x 26 AWG TPU unshielded cable: 2 metres for the sensor cable [$4.87/m at 1 m; 1813 m in stock; pedal reuses an existing cord]
@@ -39,9 +39,11 @@ Quantity,Part Number,Customer Reference
 1,2223-PB5-M-R-R-67-ND,S2 SET pushbutton Same Sky 12 mm [momentary action not verified]
 10,WM3734CT-ND,Molex 0190030020 0.187 in female quick-connect straight 18-22 AWG insulated [240 in stock; $0.455 at 10]
 3,448-1ED3121MC12HXUMA1CT-ND,U1 Infineon 1ED3121MC12H reinforced gate driver PG-DSO-8 300 mil (1 + 2 spare) [DigiKey page 2026-12-30: 3442 in stock; $2.58; 52 week factory lead time]
-3,296-TMCS1123B4AQDVGRCT-ND,U3 reinforced Hall current sensor SOIC-10 DVG (1 + 2 spare) [price and stock not checked]
+3,296-TMCS1123B4AQDVGRCT-ND,U3 reinforced Hall current sensor SOIC-10 DVG (1 + 2 spare) [verified in DigiKey list 2026-12-31]
 2,1866-3014-ND,"PS2 Mean Well IRM-03-15 AC-DC module, 15 V 200 mA THT (1 + spare), runs from the AC line [DigiKey search snapshot 2026-12-31: 2,366 in stock; $5.30 at 1, $5.10 at 5; 17 wk factory lead; do not confuse with the IRM-03-15S SMD, 1866-3015-ND, 0 in stock; 2026-12-31 replacement for the Murata MGJ2D051505SC]"
 3,5HTP500-R-ND,"F2 AC-tap fuse for PS1 and PS2: Bel Fuse 5HTP 500-R, axial-lead 0.5 A slow-blow 250 V 5x20 ceramic, soldered in (NO holder), 1.5 kA breaking, melting I2t 0.46 A2s (1 + 2 spares) [DigiKey page 2026-12-31: 939 in stock; $1.13 at 1, $0.936 at 5, $0.863 at 10; 10 wk factory lead]"
 2,P14411-ND,"C41 47 uF 25 V Panasonic EEU-FR1E470 aluminium electrolytic D5.0 x 11 mm, 2.0 mm pitch, HOT_15V bulk (1 + spare) [DigiKey page 2026-12-31: 4,236 in stock; $0.39 at 1, $0.237 at 10; 37 wk lead]"
 10,1276-1015-1-ND,"C44 10n 0805 X7R Samsung CL21B103KBANNNC, U6 VDDA [DigiKey page 2026-12-31: 1,649,940 in stock; $0.044 at 10; 61 wk lead]"
 10,1276-2954-1-ND,"C39 C40 2u2 0805 X7R 25 V Samsung CL21B225KAFNNNE, U7 AP2112K input and output [DigiKey page 2026-12-31: 593,184 in stock; NOT RECOMMENDED FOR NEW DESIGN; cut-tape price not read]"
+4,211-SP900S-0.009-00-90-ND,"Q1 and D1 insulating pads: Bergquist Sil-Pad 900S SP900S-0.009-00-90, 0.229 mm, 21.84 x 18.80 mm, sold singly (2 + 2 spares) [DigiKey table 2026-12-31: 4,943 in stock; $0.54 each; replaces BER175-ND which has 0 stock]"
+4,RP338-ND,"Q1 and D1 insulating shoulder washers (2 + 2 spares): Essentra MNI-4-3 #4 nylon [DigiKey table 2026-12-31: 47,965 in stock; $0.31 each; needs #4-40 screws, not M3; test-fit the 3.68 mm barrel in the Q1 tab hole]"

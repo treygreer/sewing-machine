@@ -207,6 +207,7 @@
    "J4.5",
    "J4.6",
    "J6.1",
+   "J6.2",
    "J7.6",
    "J8.11",
    "J8.5",
@@ -609,7 +610,7 @@
   ],
   "J6": [
    "GND lug (PE)",
-   "sewing:TerminalBlock_Phoenix_MKDS-1,5-1-5.08_1x01_P5.08mm_Horizontal"
+   "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
   ],
   "J7": [
    "FRONT PANEL",
