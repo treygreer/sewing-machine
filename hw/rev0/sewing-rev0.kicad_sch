@@ -5235,6 +5235,12 @@
 		(uuid "a06dd3c4-54ce-493d-9560-b380184e141a")
 	)
 	(junction
+		(at 185.42 60.96)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "a0f2707f-852d-498c-8348-3ee75e50f47d")
+	)
+	(junction
 		(at 29.21 344.17)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -5307,6 +5313,12 @@
 		(uuid "e6d369c3-4779-4c59-80f2-889df2c6889f")
 	)
 	(junction
+		(at 185.42 72.39)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "eaaf6a75-6f22-49e9-956f-8a8794760ed9")
+	)
+	(junction
 		(at 116.84 193.04)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -5374,7 +5386,7 @@
 	)
 	(wire
 		(pts
-			(xy 185.42 62.23) (xy 185.42 54.61)
+			(xy 167.64 62.23) (xy 167.64 60.96)
 		)
 		(stroke
 			(width 0)
@@ -5684,6 +5696,16 @@
 	)
 	(wire
 		(pts
+			(xy 185.42 72.39) (xy 185.42 77.47)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "21ca7e0d-cceb-4f0a-a818-632fb65510cc")
+	)
+	(wire
+		(pts
 			(xy 248.92 166.37) (xy 248.92 160.02)
 		)
 		(stroke
@@ -5951,6 +5973,16 @@
 			(type default)
 		)
 		(uuid "38ad8952-36b5-4a12-9865-7a959352ee64")
+	)
+	(wire
+		(pts
+			(xy 167.64 60.96) (xy 185.42 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "39d4f78d-77af-4088-b899-5caf211e0ead")
 	)
 	(wire
 		(pts
@@ -6584,7 +6616,7 @@
 	)
 	(wire
 		(pts
-			(xy 185.42 69.85) (xy 185.42 77.47)
+			(xy 167.64 69.85) (xy 167.64 72.39)
 		)
 		(stroke
 			(width 0)
@@ -6801,6 +6833,16 @@
 			(type default)
 		)
 		(uuid "82af4a23-aebb-4a53-a628-49bb53169811")
+	)
+	(wire
+		(pts
+			(xy 194.31 72.39) (xy 194.31 69.85)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8310d0b8-619c-422e-b60c-27589df75e48")
 	)
 	(wire
 		(pts
@@ -7111,6 +7153,16 @@
 			(type default)
 		)
 		(uuid "a0a7f6d5-d057-46ef-9f58-f338e2d0b4ac")
+	)
+	(wire
+		(pts
+			(xy 185.42 72.39) (xy 194.31 72.39)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a1301d91-ce7c-45fc-be56-00f8bc7e65a7")
 	)
 	(wire
 		(pts
@@ -7514,6 +7566,16 @@
 	)
 	(wire
 		(pts
+			(xy 167.64 72.39) (xy 185.42 72.39)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c6b6b50b-3f73-4712-b146-639a47df7052")
+	)
+	(wire
+		(pts
 			(xy 118.11 322.58) (xy 118.11 323.85)
 		)
 		(stroke
@@ -7574,7 +7636,7 @@
 	)
 	(wire
 		(pts
-			(xy 215.9 69.85) (xy 215.9 77.47)
+			(xy 219.71 69.85) (xy 219.71 77.47)
 		)
 		(stroke
 			(width 0)
@@ -7601,6 +7663,16 @@
 			(type default)
 		)
 		(uuid "cf92decb-863a-46c1-ae61-177334f0207d")
+	)
+	(wire
+		(pts
+			(xy 185.42 60.96) (xy 194.31 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d40d89ca-7ae0-410f-b630-1b3045162026")
 	)
 	(wire
 		(pts
@@ -7754,6 +7826,16 @@
 	)
 	(wire
 		(pts
+			(xy 185.42 60.96) (xy 185.42 54.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e1e06718-2a55-49f6-b987-e68b33163b0a")
+	)
+	(wire
+		(pts
 			(xy 160.02 128.27) (xy 160.02 132.08)
 		)
 		(stroke
@@ -7824,7 +7906,7 @@
 	)
 	(wire
 		(pts
-			(xy 215.9 62.23) (xy 215.9 54.61)
+			(xy 219.71 62.23) (xy 219.71 54.61)
 		)
 		(stroke
 			(width 0)
@@ -8011,6 +8093,16 @@
 			(type default)
 		)
 		(uuid "f557b260-4c71-49c7-8206-c17b0fe6db89")
+	)
+	(wire
+		(pts
+			(xy 194.31 60.96) (xy 194.31 62.23)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f850b0dc-d0be-4726-b024-5f0a5e46cc31")
 	)
 	(wire
 		(pts
@@ -9277,7 +9369,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 215.9 66.04 0)
+		(at 219.71 66.04 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9287,7 +9379,7 @@
 		(dnp no)
 		(uuid "0d34bef8-9912-4177-972d-299e32f548f4")
 		(property "Reference" "R1"
-			(at 218.186 64.77 0)
+			(at 221.996 64.77 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9298,7 +9390,7 @@
 			)
 		)
 		(property "Value" "47k 2W bleeder"
-			(at 218.186 67.31 0)
+			(at 221.996 67.31 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9309,7 +9401,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_THT:R_Axial_DIN0414_L11.9mm_D4.5mm_P15.24mm_Horizontal"
-			(at 215.9 66.04 0)
+			(at 219.71 66.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9320,7 +9412,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 215.9 66.04 0)
+			(at 219.71 66.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9331,7 +9423,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 215.9 66.04 0)
+			(at 219.71 66.04 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12174,7 +12266,7 @@
 	)
 	(symbol
 		(lib_id "power:GNDREF")
-		(at 215.9 77.47 0)
+		(at 219.71 77.47 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12184,7 +12276,7 @@
 		(dnp no)
 		(uuid "6048e6a0-89e7-486f-bf89-d2097a2503af")
 		(property "Reference" "#PWR008"
-			(at 215.9 77.47 0)
+			(at 219.71 77.47 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12195,7 +12287,7 @@
 			)
 		)
 		(property "Value" "HOT_GND"
-			(at 215.9 82.24 0)
+			(at 219.71 82.24 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12206,7 +12298,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 215.9 77.47 0)
+			(at 219.71 77.47 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12216,7 +12308,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 215.9 77.47 0)
+			(at 219.71 77.47 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12226,7 +12318,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 215.9 77.47 0)
+			(at 219.71 77.47 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13008,7 +13100,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "MOV-14D241K"
+		(property "Value" "TMOV14RP150E"
 			(at 86.106 67.31 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13019,7 +13111,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Varistor:RV_Disc_D15.5mm_W5.4mm_P7.5mm"
+		(property "Footprint" "sewing:RV_Disc_D17mm_W9mm_P7.5mm"
 			(at 83.82 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -15389,6 +15481,97 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:C_Polarized")
+		(at 194.31 66.04 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a198ee0a-8ce8-4713-9375-267da152fb48")
+		(property "Reference" "C9"
+			(at 197.866 64.77 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "470u 450V snap-in"
+			(at 197.866 67.31 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_THT:CP_Radial_D35.0mm_P10.00mm_SnapIn"
+			(at 194.31 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 194.31 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 194.31 66.04 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Note" "TDK B43548B5477M060 (450 V, 35 mm dia x 47 mm tall, 3.38 A at 105 C, 3000 h at 105 C). Check 47 mm height. About 10 V p-p ripple at 1.7 A."
+			(at 194.31 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "4717dfe9-851b-408a-b89b-0a3e55685b15")
+		)
+		(pin "2"
+			(uuid "88e37fac-0a7f-446b-9450-892daa224dff")
+		)
+		(instances
+			(project "sewing-rev0"
+				(path "/da5a1e6a-2605-436b-a30c-1027586d5c0a"
+					(reference "C9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:+3V3")
 		(at 284.48 81.28 0)
 		(unit 1)
@@ -16854,7 +17037,7 @@
 	)
 	(symbol
 		(lib_id "Device:C_Polarized")
-		(at 185.42 66.04 0)
+		(at 167.64 66.04 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -16864,7 +17047,7 @@
 		(dnp no)
 		(uuid "ba9cb5a9-adee-4682-ab81-ab7e3a1f20d7")
 		(property "Reference" "C1"
-			(at 188.976 64.77 0)
+			(at 171.196 64.77 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16875,7 +17058,7 @@
 			)
 		)
 		(property "Value" "470u 450V snap-in"
-			(at 188.976 67.31 0)
+			(at 171.196 67.31 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16886,7 +17069,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_THT:CP_Radial_D35.0mm_P10.00mm_SnapIn"
-			(at 185.42 66.04 0)
+			(at 167.64 66.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16897,7 +17080,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 185.42 66.04 0)
+			(at 167.64 66.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16908,7 +17091,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 185.42 66.04 0)
+			(at 167.64 66.04 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16918,7 +17101,7 @@
 			)
 		)
 		(property "Note" "TDK B43548B5477M060 (450 V, 35 mm dia x 47 mm tall, 3.38 A at 105 C, 3000 h at 105 C). Check 47 mm height. About 10 V p-p ripple at 1.7 A."
-			(at 185.42 66.04 0)
+			(at 167.64 66.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19813,7 +19996,7 @@
 	)
 	(symbol
 		(lib_id "power:VBUS")
-		(at 215.9 54.61 0)
+		(at 219.71 54.61 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -19823,7 +20006,7 @@
 		(dnp no)
 		(uuid "f5e7c4a6-3795-4b57-b5cc-5fe952677e67")
 		(property "Reference" "#PWR007"
-			(at 215.9 54.61 0)
+			(at 219.71 54.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19834,7 +20017,7 @@
 			)
 		)
 		(property "Value" "VBUS"
-			(at 215.9 49.84 0)
+			(at 219.71 49.84 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19845,7 +20028,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 215.9 54.61 0)
+			(at 219.71 54.61 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19855,7 +20038,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 215.9 54.61 0)
+			(at 219.71 54.61 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19865,7 +20048,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 215.9 54.61 0)
+			(at 219.71 54.61 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

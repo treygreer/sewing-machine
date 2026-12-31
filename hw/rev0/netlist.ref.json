@@ -745,8 +745,8 @@
    "Capacitor_THT:C_Disc_D14.5mm_W5.0mm_P7.50mm"
   ],
   "RV1": [
-   "MOV-14D241K",
-   "Varistor:RV_Disc_D15.5mm_W5.4mm_P7.5mm"
+   "TMOV14RP150E",
+   "sewing:RV_Disc_D17mm_W9mm_P7.5mm"
   ],
   "U1": [
    "1ED3121MC12HXUMA1",

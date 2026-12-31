@@ -11,7 +11,7 @@ Quantity,Part Number,Customer Reference
 2,GBU8J-E3/45,BR1 bridge rectifier 600 V 8 A [MPN not checked]
 5,0215002.MXP,T2A 250 V 5x20 fuse: one per inlet module (single fuse holder) so 2 for two boards plus spares [verified in DigiKey export 2026-12-25; confirm the module takes 5x20 mm]
 2,CCM2175-ND,IEC C14 inlet module TE Corcom 4-6609959-3 flange mount single fuse holder switch and filter [only 6 in stock; $30.82; BACKUP if out of stock: CCM2178-ND (6609102-2 twin fuse version); confirm fuse size and leakage current in the datasheet]
-2,MOV-14D241K-ND,RV1 MOV 150 VAC 14 mm Bourns (replaces S14K150) [from search listing]
+2,F4006-ND,RV1 TMOV14RP150E thermally protected MOV 150 VAC Littelfuse (replaces Bourns MOV-14D241K)
 3,277-1247-ND,J1 AC inlet and J2 motor: Phoenix MKDSN 1.5/2-5.08 2-position 5.08 mm (2 + 1 spare) [25796 in stock; $0.95; check the footprint drawing]
 2,455-2248-ND,J3 JST XH 3-pin header (1 spare) [MPN not checked]
 3,455-B6B-XH-A-ND,"J4, J7 JST XH 6-pin headers (1 spare) [MPN not checked]"
