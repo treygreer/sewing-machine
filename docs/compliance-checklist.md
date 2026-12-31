@@ -46,7 +46,7 @@ Decision for the owner: confirm the standard first. The clause numbers and limit
 | FET shorted on | The motor then sees full bus voltage with no electronic protection. The fuse is the only protection; confirm its rating and speed and that it fits both the motor and the thermal limits. Standards usually require a single-fault test of this | open |
 | Motor stall | Trip at about 5 to 6 A; temperature and the fuse need to be shown | open |
 | Fuse position | The inlet module holds a single fuse. TE Corcom P series datasheet (2025 template, read 2026-12-30): the fuseholder takes one or two fuses and a single-fuse module uses a conversion clip that shorts one of the two positions; the wiring diagram labels the "provision for single fusing" under the Neutral position, which suggests the one fuse is on Hot (inference from the drawing, not stated in the text). Not confirmed that 4-6609959-3 is a P series part. Check on the received part (open the fuse door: the side with the clip is the unfused one) or ask TE; if the fuse is on neutral, rename L_F or use the dual-fuse variant. Rev 0 decision: inlet fuse only (see MOV row). **2026-12-31:** the inlet is now the Qualtek 723W-BEL3BB81A; confirm whether its two fuse positions are both in line or one is a spare | open |
-| AC-tap fuse for PS1 and PS2 | PS1 and PS2 hang off the AC line after RV1; without a fuse of their own only the 10 A inlet fuse protects them. One mains-rated 1 A slow-blow fuse (F2, 250 VAC) feeds both; value to be set after reading the IRM-03 spec | open |
+| AC-tap fuse for PS1 and PS2 | PS1 and PS2 hang off the AC line after RV1; without a fuse of their own only the 10 A inlet fuse protects them. One mains-rated 0.5 A slow-blow 5x20 ceramic fuse (F2, Bel 5HTP 500-R axial, 250 VAC, 1.5 kA, soldered in, no holder) feeds both (decided 2026-12-31); measure the IRM-03 inrush against the fuse I2t (0.42 A2s) at first power-up | open |
 | Class I enclosure and earth | The aluminium box is earthed through the inlet earth tab; Q1 and D1 tabs sit on 0.5 mm pads (basic insulation), so safety relies on the earth bond. Continuity test of the earth path to the box is mandatory; never run it unearthed | open |
 | 120 V only | 250 V bus caps and the 150 VAC MOV (395 V clamp at 50 A) limit the design to 120 V mains; label the box | open |
 | MOV | RV1 is the Littelfuse TMOV14RP150E (thermally protected, 150 Vrms), switched 2026-12-30 from the Bourns MOV-14D241K so a worn MOV opens its own thermal element instead of relying on the inlet fuse. Datasheet read: clamp 395 V max at 50 A, 6 kA, 60 J, -55 to +85 C. The clamp rises at higher surge current, so the 450 V bus cap margin is proven only at 50 A. The datasheet warns some units heat, arc and vent before the element opens: keep it enclosed and test. Body 17 mm dia x 9 mm thick; heat-sink the leads when soldering | partial |
@@ -77,14 +77,14 @@ Decision for the owner: confirm the standard first. The clause numbers and limit
 
 | Item | This design | Status |
 |---|---|---|
-| Conducted emissions | 20 kHz chopper at 165 V; the Corcom filter in the inlet is the main defense. Measure with a LISN (or borrow one) from 150 kHz to 30 MHz | open |
+| Conducted emissions | 20 kHz chopper at 165 V; there is NO filter in the inlet since 2026-12-31 (Adam Tech IEC-GS-1-100 is unfiltered); see the line-filter decision in design-decisions. Measure with a LISN (or borrow one) from 150 kHz to 30 MHz | open |
 | Radiated | motor leads are the antenna; keep the motor cord short, twisted pair, or add a common-mode choke | open |
 | Q1 tab to wall noise | known common-mode path into PE; thicker pad lowers it | open |
 | Immunity | TVS on every external input, locking connectors (design notes) | partial |
 
 ## 8. Parts, markings, documents
 
-- Critical parts should be certified or recognized: inlet module (TE Corcom, done), fuse, bridge, bus cap, MOV, NTC, isolation parts, Y capacitor. Keep datasheets in `docs/datasheets/`. **open**
+- Critical parts should be certified or recognized: inlet module (Adam Tech IEC-GS-1-100, UL/cUL/VDE per drawing; confirm marking on the part), fuse, bridge, bus cap, MOV, NTC, isolation parts, Y capacitor. Keep datasheets in `docs/datasheets/`. **open**
 - Markings on the box: voltage and current rating, fuse type, earth symbol, "disconnect power before opening", capacitor discharge warning. **open**
 - Manual with warnings and a statement that nothing inside is user-serviceable. **open**
 - A critical-components list (ratings, vendor, certificate) next to the BOM. **open**
