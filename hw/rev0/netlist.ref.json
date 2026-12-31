@@ -35,8 +35,7 @@
    "C39.1",
    "C7.1",
    "C8.1",
-   "F2.1",
-   "PS1.4",
+   "PS1.16",
    "U7.1",
    "U7.3"
   ],
@@ -63,10 +62,16 @@
    "R31.2"
   ],
   "/L_F": [
-   "J1.1",
-   "PS1.2",
+   "CX1.1",
+   "F2.1",
+   "J1.2",
    "RT1.1",
    "RV1.1"
+  ],
+  "/L_PS": [
+   "F2.2",
+   "PS1.1",
+   "PS2.1"
   ],
   "/MCU/BOOT0": [
    "R33.1",
@@ -118,8 +123,10 @@
   ],
   "/N": [
    "BR1.4",
-   "J1.2",
-   "PS1.1",
+   "CX1.2",
+   "J1.1",
+   "PS1.3",
+   "PS2.3",
    "RV1.2"
   ],
   "/PEDAL": [
@@ -127,11 +134,6 @@
    "R7.2",
    "R8.1",
    "U6.9"
-  ],
-  "/PS2_VIN": [
-   "C16.1",
-   "F2.2",
-   "PS2.1"
   ],
   "/PWM": [
    "R6.1",
@@ -176,7 +178,6 @@
    "C11.2",
    "C12.2",
    "C13.2",
-   "C16.2",
    "C17.2",
    "C18.2",
    "C19.2",
@@ -204,8 +205,7 @@
    "J8.11",
    "J8.5",
    "J8.7",
-   "PS1.3",
-   "PS2.2",
+   "PS1.14",
    "R33.2",
    "R5.2",
    "R8.2",
@@ -221,19 +221,11 @@
    "U6.47",
    "U7.2"
   ],
-  "HOT_-5V": [
-   "C28.2",
-   "C29.2",
-   "PS2.5",
-   "R26.2",
-   "U1.5"
-  ],
   "HOT_15V": [
    "C23.1",
    "C5.1",
    "C6.1",
-   "PS2.7",
-   "R18.1",
+   "PS2.16",
    "U1.8",
    "U5.3"
   ],
@@ -252,18 +244,16 @@
    "C21.2",
    "C23.2",
    "C24.2",
-   "C28.1",
-   "C29.1",
    "C30.2",
    "C5.2",
    "C6.2",
-   "PS2.6",
+   "C9.2",
+   "PS2.14",
    "Q1.3",
    "R1.2",
-   "R18.2",
    "R25.2",
-   "R26.1",
    "R4.2",
+   "U1.5",
    "U4.3",
    "U4.4",
    "U5.2"
@@ -339,6 +329,7 @@
    "C1.1",
    "C2.1",
    "C27.1",
+   "C9.1",
    "D1.1",
    "J2.1",
    "R1.1",
@@ -448,10 +439,6 @@
    "1n",
    "Capacitor_SMD:C_0805_2012Metric"
   ],
-  "C16": [
-   "4u7 (input)",
-   "Capacitor_SMD:C_0805_2012Metric"
-  ],
   "C17": [
    "100n",
    "Capacitor_SMD:C_0805_2012Metric"
@@ -495,14 +482,6 @@
   "C27": [
    "1n 630V DNP",
    "Capacitor_THT:C_Rect_L13.0mm_W4.0mm_P10.00mm_FKS3_FKP3_MKS4"
-  ],
-  "C28": [
-   "1u",
-   "Capacitor_SMD:C_0805_2012Metric"
-  ],
-  "C29": [
-   "100n",
-   "Capacitor_SMD:C_0805_2012Metric"
   ],
   "C3": [
    "100n",
@@ -572,17 +551,25 @@
    "100n",
    "Capacitor_SMD:C_0805_2012Metric"
   ],
+  "C9": [
+   "470u 450V snap-in",
+   "Capacitor_THT:CP_Radial_D35.0mm_P10.00mm_SnapIn"
+  ],
   "CS1": [
    "1n 630V DNP",
    "Capacitor_THT:C_Rect_L13.0mm_W4.0mm_P10.00mm_FKS3_FKP3_MKS4"
+  ],
+  "CX1": [
+   "0u22 X2 310VAC",
+   "Capacitor_THT:C_Rect_L13.0mm_W8.0mm_P10.00mm_FKS3_FKP3_MKS4"
   ],
   "D1": [
    "STPSC10G065DY SiC 650V 10A",
    "Package_TO_SOT_THT:TO-220-2_Vertical"
   ],
   "F2": [
-   "1.25 A slow blow",
-   "Fuse:Fuse_1812_4532Metric"
+   "T500mA 250V",
+   "sewing:Fuse_Axial_5x20mm_P25.40mm"
   ],
   "J1": [
    "AC IN: L / N",
@@ -613,12 +600,12 @@
    "Connector_PinHeader_1.27mm:PinHeader_2x07_P1.27mm_Vertical"
   ],
   "PS1": [
-   "IRM-10-5",
-   "Converter_ACDC:Converter_ACDC_MeanWell_IRM-10-xx_THT"
+   "IRM-03-5",
+   "Converter_ACDC:Converter_ACDC_MeanWell_IRM-03-xx_THT"
   ],
   "PS2": [
-   "MGJ2D051505SC",
-   "Converter_DCDC:Converter_DCDC_Murata_MGJ2DxxxxxxSC_THT"
+   "IRM-03-15",
+   "Converter_ACDC:Converter_ACDC_MeanWell_IRM-03-xx_THT"
   ],
   "Q1": [
    "SIHP15N50E-GE3 500V",
@@ -652,10 +639,6 @@
    "330R",
    "Resistor_SMD:R_0805_2012Metric"
   ],
-  "R18": [
-   "2k2 min load",
-   "Resistor_SMD:R_1206_3216Metric"
-  ],
   "R19": [
    "10k pullup",
    "Resistor_SMD:R_0805_2012Metric"
@@ -687,10 +670,6 @@
   "R25": [
    "10k",
    "Resistor_SMD:R_0805_2012Metric"
-  ],
-  "R26": [
-   "1k min load (-5 V)",
-   "Resistor_SMD:R_1206_3216Metric"
   ],
   "R3": [
    "10R turn-on",
