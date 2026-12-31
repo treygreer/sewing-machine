@@ -8,15 +8,15 @@ Quantity,Part Number,Customer Reference
 3,497-1200-1-ND,"U5 3.3 V regulator, verify SOT-89 pinout [MPN not checked]"
 2,495-B43548B5477M060-ND,C1 470 uF 450 V snap-in TDK B43548B5477M060 (Nichicon and Rubycon 400 V parts were out of stock) [DigiKey CSV export 2026-12-25: 414 in stock]
 2,495-4717-ND,C2 2u2 450 V film TDK B32672P4225K000 (alternate Panasonic ECW-FE2W225J) [MPN not checked]
-2,GBU8J-E3/45,BR1 bridge rectifier 600 V 8 A [MPN not checked]
-5,0215002.MXP,T2A 250 V 5x20 fuse: one per inlet module (single fuse holder) so 2 for two boards plus spares [verified in DigiKey export 2026-12-25; confirm the module takes 5x20 mm]
+2,GBU8J-E3/45GI-ND,BR1 bridge rectifier 600 V 8 A [MPN not checked]
+5,F4609-ND,T2A 250 V 5x20 fuse: one per inlet module (single fuse holder) so 2 for two boards plus spares [verified in DigiKey export 2026-12-25; confirm the module takes 5x20 mm]
 2,CCM2175-ND,IEC C14 inlet module TE Corcom 4-6609959-3 flange mount single fuse holder switch and filter [only 6 in stock; $30.82; BACKUP if out of stock: CCM2178-ND (6609102-2 twin fuse version); confirm fuse size and leakage current in the datasheet]
 2,F4006-ND,RV1 TMOV14RP150E thermally protected MOV 150 VAC Littelfuse (replaces Bourns MOV-14D241K)
 3,277-1247-ND,J1 AC inlet and J2 motor: Phoenix MKDSN 1.5/2-5.08 2-position 5.08 mm (2 + 1 spare) [25796 in stock; $0.95; check the footprint drawing]
 2,455-2248-ND,J3 JST XH 3-pin header (1 spare) [MPN not checked]
 3,455-B6B-XH-A-ND,"J4, J7 JST XH 6-pin headers (1 spare) [MPN not checked]"
-2,XHP-3,mating XH 3-pin housing [MPN not checked]
-3,XHP-6,mating XH 6-pin housing [MPN not checked]
+2,455-2219-ND,mating XH 3-pin housing [MPN not checked]
+3,455-2218-ND,mating XH 6-pin housing [MPN not checked]
 100,455-1135-100-ND,XH crimp contacts JST SXH-001T-P0.6 strip of 100 minimum (22-28 AWG; about 15 needed) [verified in DigiKey export 2026-12-25: 10100 in stock; $0.0471 each = $4.71]
 2,P14373-ND,C7 100 uF 10 V Panasonic 5000 h 105 C (check lead spacing: -B is 5 mm) [from search listing]
 25,1276-1003-1-ND,100n 0805 X7R (18 needed) [MPN not checked]
@@ -46,7 +46,7 @@ Quantity,Part Number,Customer Reference
 1,2223-PB5-M-R-R-67-ND,S2 SET pushbutton Same Sky 12 mm [momentary action not verified]
 10,WM3734CT-ND,Molex 0190030020 0.187 in female quick-connect straight 18-22 AWG insulated [240 in stock; $0.455 at 10]
 3,448-1ED3121MC12HXUMA1CT-ND,"U1 Infineon 1ED3121MC12H reinforced gate driver PG-DSO-8 300 mil (1 + 2 spare) [DigiKey page 2026-12-30: 3442 in stock; $2.58; 52 week factory lead time]"
-3,TMCS1123B4AQDVGR,U3 reinforced Hall current sensor SOIC-10 DVG (1 + 2 spare) [price and stock not checked]
-2,MGJ2D051505SC,"PS2 Murata 5 V in, +15/-5 V out, 5.2 kVDC SIP-7 (1 + 1 spare) [stock not checked; footprint is still a placeholder: check before soldering]"
-3,04431.25ERE,"F2 1.25 A slow-blow fuse for PS2 input, Littelfuse 0443 series (candidate: confirm slow-blow, UL recognition, 250 V and case size on the datasheet before ordering; 0452001.MRL was a 1 A fast-acting part)"
-10,RC1206FR-071KL,R26 1k 1206 -5 V minimum load [MPN not checked]
+3,296-TMCS1123B4AQDVGRCT-ND,U3 reinforced Hall current sensor SOIC-10 DVG (1 + 2 spare) [price and stock not checked]
+2,811-2998-5-ND,"PS2 Murata 5 V in, +15/-5 V out, 5.2 kVDC SIP-7 (1 + 1 spare) [stock not checked; footprint is still a placeholder: check before soldering]"
+3,18-04431.25ERECT-ND,"F2 1.25 A slow-blow fuse for PS2 input, Littelfuse 0443 series (candidate: confirm slow-blow, UL recognition, 250 V and case size on the datasheet before ordering; 0452001.MRL was a 1 A fast-acting part)"
+10,311-1.00KFRCT-ND,R26 1k 1206 -5 V minimum load [MPN not checked]

@@ -70,6 +70,7 @@ rows=[
 ('R26', 1, '1k min load (-5 V)', '1206', 'Yageo', 'RC1206FR-071KL', 'DigiKey', '', None, '', T, 'Loads the -5 V output of PS2 with 5 mA; the MGJ2 datasheet wants at least 10% of the 40 mA rating (4 mA). Part number is the usual Yageo code for 1k (1.00 kohm), not checked'),
 ('C28,C29', 2, '1u, 100n', '0805', 'Samsung', '', 'DigiKey', '', None, '', T, 'Decoupling between HOT_GND and the -5 V rail of PS2, 25 V or higher'),
 ('RT1', 1, 'NTC 5R 5A', 'Disc 15 mm P7.5', 'TDK', 'B57237S0509M000', 'DigiKey', '495-2100-ND', 1.61, '5,232 in stock (DigiKey list 2026-12-25)', S, '5 ohm at 25 C, 5 A steady, 15 mm disc, 7.5 mm pitch, 20%. Datasheet-verified: Imax 5.0 A, Rmin 0.125 ohm, max switchable C 2800 uF at 110 V AC (about 50 J, vs about 8 J needed for 470 uF). Order code ends 00 = bulk. Alternates: Eaton ICL500D13MIC, Cantherm MF72-005D13. Footprint is a disc placeholder. Stock and price not checked'),
+("C9",1,"470u 450V snap-in DNP","Snap-in D35 P10","TDK","","DigiKey","",None,"",S,"Do not populate on the sewing machine (Rev 0). Second bus capacitor in parallel with C1 for ripple-current margin in the potter's wheel version of the board. If populated, use the same part as C1 (TDK B43548B5477M060, 495-B43548B5477M060-ND)"),
 ("RS1",1,"47R 2W DNP","Axial DIN0414 P15.24","Any","","DigiKey","",None,"",S,"Optional snubber across D1 with CS1, not fitted. About 0.5 W at 20 kHz for 1 nF"),
 ("CS1",1,"1n 630V DNP","Film P10","Any","","DigiKey","",None,"",S,"Optional snubber capacitor, not fitted. C0G or film, 630 V"),
 ("C27",1,"1n 630V DNP","Film P10","Any","","DigiKey","",None,"",S,"Optional RF cap across J2, not fitted. Costs about C x V^2 x f in the FET; keep it to a few nF at most"),
@@ -77,19 +78,65 @@ rows=[
 ('(cable)', 2, 'Unshielded 6-conductor 26 AWG TPU cable, 300 V, 5.69 mm OD, sold by the metre (qty = metres; sensor cable, 2 m as chosen by the user)', 'per metre', 'Tensility', '30-03096', 'DigiKey', '839-30-03096-DS-ND', 4.87, '1,683 in stock (DigiKey list 2026-12-25)', S, "Chosen from the user's DigiKey table: TPU jacket (tough, stays flexible in the cold, oil resistant), 26/0.0031 in tinned copper strands, UL Style 21765, 300 V, black, Digi-Spool sold by the metre. Price confirmed per metre: $4.87 at 1 m, $4.35 at 5 m (unit price, USD). DATASHEET CHECKED (user screenshot 2026-12-25): jacket TPU polyether 85A 0.76 mm wall, OD 5.7 +/-0.2 mm (fits the 3-6.5 mm gland), 26 AWG 26 x 0.08 mm tinned strands, 150 ohm/km max, PVC conductor insulation 1.3 +/-0.1 mm OD (red, black, white, yellow, blue, green), cotton filler and wrap, 300 V, VW-1, static -40 to 105 C, dynamic (flexing) -20 to 105 C, oil resistant 60 C, UV resistant. 26 AWG is within the XH contact range (check the JST datasheet). Replaces Lapp 302406 and the shielded Alpha 6306. Unshielded: J4 pin 6 (SHIELD) is a spare. Alternates: Tensility 30-02981 (PVC, oil resistant, 5.59 mm), 30-02666 (TPU, 3.89 mm, 150 V). Page shows an 18-week standard lead time for new production, but 1,813 m are in stock"),
 ('(off-board)', 3, 'DRV5023AJ Hall switch SOT-23', '2 quadrature tach + 1 index', 'Texas Instruments', 'DRV5023AJQDBZR', 'DigiKey', '296-38452-1-ND', 0.596, '4,272 in stock (DigiKey list 2026-12-25)', S, 'Unipolar: all magnets same pole facing the sensor; order 6 for spares; not on the PCB. SOT-23 (TO-92 was out of stock): mount on a small breakout PCB with a pull-up and cable pads. Alternate TO-92 DRV5023AJQLPG'),
 ]
+# --- DigiKey list refresh 2026-12-30 (user's myLists export): MPN -> (unit price, stock, factory lead weeks, DigiKey part no. or None) ---
+DK=dict([
+("FTSH-107-01-L-D-K",(3.53,2669,4,None)),("AP2112K-3.3TRG1",(0.29,164158,24,None)),("SIHP15N50E-GE3",(3.32,11201,45,None)),
+("STPSC10G065DY",(3.95,951,25,None)),("IRM-10-5",(7.40,342,17,None)),("AMC0311RQDWVRQ1",(7.29,792,26,None)),
+("L78L33ACUTR",(0.33,891,30,None)),("B43548B5477M060",(15.01,414,32,None)),("B32672P4225K000",(2.86,45,22,None)),
+("GBU8J",(3.07,493,15,None)),("4-6609959-3",(30.82,6,31,None)),("1729128",(0.95,25578,6,None)),
+("B3B-XH-A",(0.13,8440,16,None)),("B6B-XH-A",(0.23,18958,20,None)),("EEU-FR1A101",(0.39,778,37,None)),
+("CL21B104KBCNNNC",(0.045,3038884,61,None)),("C0805C105K3RACTU",(0.109,1232,21,None)),("CL21B102KBANNNC",(0.042,1101692,61,None)),
+("CL21C220JBANNNC",(0.047,32,61,None)),("KGM21AR71E334KU",(0.134,40799,15,None)),("CL21A475KPFNNNE",(0.065,263852,61,None)),
+("RC0805FR-0710KL",(0.0284,1813207,24,None)),("ERJ-6ENF1000V",(0.058,291779,19,None)),("RC0805FR-07470RL",(0.038,166566,24,None)),
+("RC0805FR-071ML",(0.04,426846,24,None)),("RC0805FR-07330RL",(0.038,568511,24,None)),("RC0805FR-0710RL",(0.061,663070,24,None)),
+("RC0805FR-074R7L",(0.061,133928,24,None)),("RC1206FR-072K2L",(0.053,182154,24,None)),("RT1206BRD07330KL",(0.216,9189,23,None)),
+("RT0805BRD0710KL",(0.099,101615,23,None)),("B57237S0509M000",(1.61,5231,16,None)),("FMP200JR-52-47K",(0.21,69391,18,None)),
+("DRV5023AJQDBZR",(0.596,4272,26,None)),("50.007 PABSSW",(1.40,422,12,None)),("30-03096",(4.87,1683,18,None)),
+("5580101003F",(2.61,357,15,None)),("5580201003F",(2.70,554,15,None)),("100SP3T2B3M2RE",(4.17,1545,12,None)),
+("PB5-M-R-R-67",(2.90,341,7,None)),("0190030020",(0.455,230,19,None)),
+("TMCS1123B4AQDVGR",(5.82,1217,26,"296-TMCS1123B4AQDVGRCT-ND")),("MGJ2D051505SC",(9.49,2809,14,"811-2998-5-ND")),
+("04431.25ERE",(2.45,2626,19,"18-04431.25ERECT-ND")),("RC1206FR-071KL",(0.053,421283,24,"311-1.00KFRCT-ND")),
+])
+VD="Price and stock verified 2026-12-30 (DigiKey list)"
+NOTE_FIX=[
+("Price and stock not checked","DigiKey price and stock checked 2026-12-30"),
+(" Stock and price not checked.",""),(" Stock and price not checked",""),
+("Verify SOT-89 pinout; stock not checked","Verify SOT-89 pinout"),
+(" Kyocera stock not checked",""),
+("MPN not checked","MPN confirmed on DigiKey 2026-12-30"),
+("Part number is the usual Yageo code for 1k (1.00 kohm), not checked","Part number confirmed on DigiKey 2026-12-30 (311-1.00KFRCT-ND)"),
+("04431.25ERE (candidate, unchecked)","04431.25ERE"),
+("Search 'GBU8J'; any 600 V 8 A GBU bridge fits","Any 600 V 8 A GBU bridge fits. DigiKey describes the GBU8J-E3/45 as 3.9 A average rectified current (the 8 A rating needs the heatsink): check the Vishay datasheet against the box-wall heatsinking"),
+("C0G, divider bottom","C0G, divider bottom. DigiKey 2026-12-30: only 32 in stock, 61 wk lead, no restock date (market conditions); buy now (need 10) or choose an alternate C0G 0805 22p"),
+("Plus mating XHP-3 housing and SXH-001T-P0.6 contacts","Plus mating XHP-3 housing (455-2219-ND, $0.10, 100,340 in stock) and SXH-001T-P0.6 contacts (20,000 in stock)"),
+("Plus mating XHP-6 housing and contacts","Plus mating XHP-6 housing (455-2218-ND, $0.10, 79,785 in stock) and contacts"),
+("plus mating XHP-6 housing and contacts","plus mating XHP-6 housing (455-2218-ND) and contacts"),
+("BACKUP if DigiKey runs out of this one (only 6 in stock)","DigiKey 2026-12-30: 6 in stock, 31 wk lead. BACKUP if DigiKey runs out of this one"),
+]
+def _upd(r):
+    r=list(r); key=str(r[5]).split(" ")[0] if r[5] else ""
+    if r[5] and r[5] in DK: key=r[5]
+    if r[6]=="DigiKey" and key in DK:
+        p,n,wk,pn=DK[key]; r[8]=p; r[9]=f"{n:,} in stock, {wk} wk factory lead (DigiKey list 2026-12-30)"
+        if pn: r[7]=pn
+        if r[10] in (S,V): r[10]=VD
+        if key=="04431.25ERE": r[10]="Price and stock verified 2026-12-30 (DigiKey list); slow-blow and case size still to confirm"
+    for a,b in NOTE_FIX: r[11]=r[11].replace(a,b)
+    return tuple(r)
+rows=[_upd(r) for r in rows]
 hdr=["Ref","Qty","Value","Footprint","Manufacturer","MPN","Source","Source part no.","Unit price USD @1","Stock","Status","Notes"]
 with open("hw/rev0/BOM.csv","w",newline="",encoding="utf-8") as f:
     w=csv.writer(f); w.writerow(hdr)
     for r in rows: w.writerow([("" if x is None else x) for x in r])
 tot=sum(r[1]*r[8] for r in rows if r[8])
-md=["# Rev 0 BOM","","Generated from the schematic (`hw/rev0/sewing-rev0.kicad_sch`) on 2026-12-24 and checked by hand. Prices are USD at quantity 1 from DigiKey (or Newark where noted) as seen on that date.","",
-"**Status key**","- *Verified live*: price and stock read from the supplier page on 2026-12-24.","- *Suggested, not checked*: a reasonable generic part or search term; no stock or price checked.","- *TBD (spec only)*: the value is a placeholder; choose the part first.","",
+md=["# Rev 0 BOM","","Generated from the schematic (`hw/rev0/sewing-rev0.kicad_sch`) on 2026-12-24 and checked by hand. Prices are USD at quantity 1 from DigiKey (or Newark where noted). DigiKey prices, stock and lead times were refreshed on 2026-12-30 from a DigiKey list export (U1, U6, PROBE and RV1 were checked individually the same day).","",
+"**Status key**","- *Verified live*: price and stock read from the supplier page on 2026-12-24.","- *Price and stock verified 2026-12-30 (DigiKey list)*: price, stock and lead time read from the user's DigiKey list export; electrical suitability is as noted per row.","- *Suggested, not checked*: a reasonable generic part or search term; no stock or price checked.","- *TBD (spec only)*: the value is a placeholder; choose the part first.","",
 "| Ref | Qty | Value | Footprint | MPN | Source / part no. | Price @1 | Stock | Status | Notes |","|---|---|---|---|---|---|---|---|---|---|"]
 for r in rows:
     pn=r[7] or r[5]
     md.append(f"| {r[0]} | {r[1]} | {r[2]} | {r[3]} | {r[5] or '—'} | {r[6]} {r[7]} | {('$%.2f'%r[8]) if r[8] else '—'} | {r[9] or '—'} | {r[10]} | {r[11]} |")
-md+=["",f"**Priced subtotal (verified parts only, qty 1 each):** ${tot:.2f}. Passives, connectors, bridge, fuse, MOV, NTC, bus capacitor and Hall switch are not priced yet.","",
+md+=["",f"**Priced subtotal for ONE board (Qty column x unit price, no spares; DNP parts and TBD box hardware excluded):** ${tot:.2f}. Includes the STM32G431 at the Newark price and the ST-LINK probe at the Mouser price, not at DigiKey (DigiKey has 0 STM32G431CBT6).","",
 "**Spares to add:** MGJ2D051505SC, IRM-10-5, SIHP15N50E-GE3, UCC5320SCDWVR, STPSC10G065DY.","",
-"**Open items:** the 470 uF bus capacitor needs sizing; FET rating is now 500 V (SIHP15N50E-GE3); recheck Rds(on) loss at wheel and lathe currents; the J6 GND lug needs a real 1-position part; Mouser was not reachable, so only DigiKey and Newark were checked.",""]
+"**Open items:** the 470 uF bus capacitor needs sizing; FET rating is now 500 V (SIHP15N50E-GE3); recheck Rds(on) loss at wheel and lathe currents; the J6 GND lug needs a real 1-position part; box hardware (thermal pads, BR1 spacer, screws, shoulder washers, compound, standoffs) and the J6 lug are still unpriced; CL21C220JBANNNC (C20) has only 32 in stock with a 61 wk lead; the Corcom inlet has 6 in stock.",""]
 open("hw/rev0/BOM.md","w",encoding="utf-8").write("\n".join(md))
 print(len(rows),"rows, priced subtotal",round(tot,2))
