@@ -551,7 +551,7 @@
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 0,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 1.0,
+        "track_width": 0.5,
         "tuning_profile": "",
         "via_diameter": 0.6,
         "via_drill": 0.3
@@ -598,6 +598,18 @@
       {
         "netclass": "Thick",
         "pattern": "HOT_3V3"
+      },
+      {
+        "netclass": "Thick",
+        "pattern": "GND"
+      },
+      {
+        "netclass": "Thick",
+        "pattern": "+3V3"
+      },
+      {
+        "netclass": "Thick",
+        "pattern": "+5V"
       }
     ]
   },
