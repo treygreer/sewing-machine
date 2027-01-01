@@ -25,24 +25,26 @@ Everything else keeps its pin: PA0, PA1, PA4, PA8, PB6, PB7, PB12, PA6, PA7.
 
 **Layout remap, 2026-12-29** (after the MCU and connectors were placed; `tools/remap_mcu_pins.py`): the five UI signals moved to the top-right pins 2-6 in the order UP, DOWN, SET, FAULT, STATUS so their wires fan out to J7 and the LED resistors without crossing; INDEX to PB9 beside the tach pins; armature sense to PA5. PC13-PC15 are low-speed and weakly driven, so they carry only inputs (the active-low buttons); the LEDs are on PF0/PF1. The three button pins are EXTI lines 13/14/15, INDEX is EXTI9, so no two inputs share an EXTI line.
 
+**Third pass, 2026-12-31** (after the cold side was re-placed; `tools/remap_mcu_pins_2.py`, scored against the new placement with each pin's alternate functions from the KiCad symbol): pedal to PF0 (ADC1_IN10), armature sense to PB2 (ADC2_IN12), mode UP/DOWN/SET to PF1/PA2/PA3 (EXTI lines 1/2/3), fault LED to PA5 and status LED to PB0, so the pedal wire no longer crosses the UI wires (straight-line crossings 11 to 6; what is left is PWM / NRST / UART around J8, a placement matter). PA0 (COMP3_INP) and PA8 (TIM1_CH1) are the only pins that can do their jobs, so ISENSE and PWM stay. INDEX stays on PB9 (EXTI9), so no two inputs share an EXTI line. PC13-PC15 and PA1 are now free.
+
 ## Assigned signals
 
 | Signal | MCU pin | LQFP48 pin | Function used | Status |
 |---|---|---|---|---|
 | Chopper PWM (to gate driver IN) | PA8 | 30 | TIM1_CH1 | Carried over; verify in CubeMX |
 | Motor current sense (TMCS1123 VOUT) | PA0 | 8 | ADC1_IN1 and COMP3_INP (same pin) | Carried over; verify COMP3_INP on the G431 |
-| Foot pedal (3.3 V wiper) | PA1 | 9 | ADC1_IN2 | Carried over |
+| Foot pedal (3.3 V wiper) | PF0 | 5 | ADC1_IN10 | **Moved 2026-12-31** from PA1 (pin 9); PF0 has no crystal role here. Verify ADC1_IN10 in CubeMX |
 | Tach / quadrature A | PB6 | 43 | TIM4_CH1 | Carried over |
 | Tach / quadrature B | PB7 | 44 | TIM4_CH2 (leave COMP3_OUT off this pin) | Carried over |
 | Needle index | PB9 | 46 | EXTI9 (also TIM4_CH4) | **Moved 2026-12-29** from PB10 (pin 22) to the tach side of the chip |
-| Armature voltage sense | PA5 | 13 | ADC2_IN13 (read on ADC2) | **Moved 2026-12-29** from PB11 (pin 25, bottom edge); verify ADC2_IN13 in CubeMX |
+| Armature voltage sense | PB2 | 18 | ADC2_IN12 (read on ADC2) | **Moved 2026-12-31** from PA5 (pin 13; 2026-12-29 from PB11); verify ADC2_IN12 in CubeMX |
 | Heatsink NTC (optional, reserve) | PA4 | 12 | ADC2_IN17 | Carried over |
 | Telemetry TX / RX | PA9 / PA10 | 31 / 32 | USART1 TX/RX (AF7) to J8 pins 14 / 13 | **Moved 2026-12-29** from PA2/PA3 (LPUART1) to the bottom edge, facing J8; goes to the probe's COM pins, not an on-board ST-LINK |
-| Fault LED (J7 pin 4) | PF0 | 5 | GPIO out | **Moved 2026-12-29** (was PB13) |
-| Status LED (J7 pin 5) | PF1 | 6 | GPIO out | **Moved 2026-12-29** (was PA12) |
-| Needle mode UP (J7 pin 1, active low) | PC13 | 2 | GPIO in (EXTI13) | **Moved 2026-12-29** (was PB14) |
-| Needle mode DOWN (J7 pin 2, active low) | PC14 | 3 | GPIO in (EXTI14) | **Moved 2026-12-29** (was PB15) |
-| Set button (J7 pin 3, active low) | PC15 | 4 | GPIO in (EXTI15) | **Moved 2026-12-29** (was PA9) |
+| Fault LED (J7 pin 4) | PA5 | 13 | GPIO out | **Moved 2026-12-31** from PF0 (pin 5) |
+| Status LED (J7 pin 5) | PB0 | 16 | GPIO out | **Moved 2026-12-31** from PF1 (pin 6) |
+| Needle mode UP (J7 pin 1, active low) | PF1 | 6 | GPIO in (EXTI1) | **Moved 2026-12-31** from PC13 (pin 2) |
+| Needle mode DOWN (J7 pin 2, active low) | PA2 | 10 | GPIO in (EXTI2) | **Moved 2026-12-31** from PC14 (pin 3) |
+| Set button (J7 pin 3, active low) | PA3 | 11 | GPIO in (EXTI3) | **Moved 2026-12-31** from PC15 (pin 4) |
 | Spare external hardware break | PB12 | 26 | TIM1_BKIN | Optional |
 
 ## Fixed by the chip
@@ -55,8 +57,8 @@ Everything else keeps its pin: PA0, PA1, PA4, PA8, PB6, PB7, PB12, PA6, PA7.
 | VDD (x3: pins 24, 36, 48), VSS (23, 35, 47) | | 100 nF at every VDD pin plus one 4.7 uF bulk |
 | VDDA / VREF+ / VSSA | 21 / 20 / 19 | VDDA from 3V3 through a ferrite or 10 ohm plus 1 uF and 100 nF; VREF+ tied to VDDA (ratiometric pedal reading; no on-board 3.25 V reference as on the Nucleo, so the old JP8 scale error is gone). The TMCS1123 is not ratiometric, so supply noise on VDDA shows in the current reading: keep this filter |
 | VBAT | 1 | tie to 3V3 (no RTC battery) |
-| PF0 / PF1 | 5 / 6 | free (no crystal: HSI plus PLL is enough for 170 MHz control, though less accurate for UART baud and timing; add an 8 MHz crystal only if needed) |
-| PC13-PC15 | 2-4 | free |
+| PF0 / PF1 | 5 / 6 | used as GPIO (pedal ADC1_IN10 on PF0, mode-UP input on PF1); no crystal: HSI plus PLL is enough for 170 MHz control, though less accurate for UART baud and timing. An 8 MHz crystal would need these pins back |
+| PC13-PC15 | 2-4 | free (no-connect flags) |
 
 ## Reserved for the Rev 0a field stage (not used in Rev 0)
 - **Field PWM:** PA6 (pin 14), TIM3_CH1 (alternate TIM16_CH1). Use TIM3 so the field chopper is not killed by the TIM1 break that protects the armature; synchronize to TIM1 through TRGO if needed.
@@ -64,7 +66,7 @@ Everything else keeps its pin: PA0, PA1, PA4, PA8, PB6, PB7, PB12, PA6, PA7.
 - Do not use PA6 or PA7 for anything else in Rev 0.
 
 ## Free after this map
-PA2, PA3, PA11, PA12, PA15, PB0, PB1, PB2, PB4, PB5, PB10, PB11, PB13, PB14, PB15 (PA11 is USB_DM; PA2/PA3 can still be LPUART1 or USART2; PA4 is the heatsink-NTC reserve, PB12 the spare break input). That is enough headroom for a field-stage input or two and a spare UART.
+PA1, PA11, PA12, PA15, PB1, PB4, PB5, PB10, PB11, PB13, PB14, PB15, and PC13-PC15 (PA11 is USB_DM; PA1 is ADC1_IN2 / COMP1_INP; PA4 is the heatsink-NTC reserve, PB12 the spare break input). That is enough headroom for a field-stage input or two and a spare UART.
 
 ## COMP3 over-current trip (unchanged; checked against RM0440 Rev 9 for the G4 family)
 - Non-inverting input: PA0 (COMP3_INP).

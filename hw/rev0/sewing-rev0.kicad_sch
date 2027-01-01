@@ -8395,6 +8395,16 @@
 		)
 		(uuid "a574323e-d43f-493d-a542-2c84f23a80c8")
 	)
+	(label "PDOWN"
+		(at 111.76 176.53 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a7b31917-8411-4c8f-b4f5-840c21dfb9ed")
+	)
 	(label "ISENSE"
 		(at 96.52 152.4 90)
 		(effects
@@ -8445,6 +8455,16 @@
 		)
 		(uuid "ccb6e3a7-ae2a-4c9c-8316-91310e465493")
 	)
+	(label "PUP"
+		(at 111.76 173.99 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "cddb6f50-e2bd-4765-9e93-d8d4e883b434")
+	)
 	(label "LED_F_A"
 		(at 381 190.5 0)
 		(effects
@@ -8484,6 +8504,16 @@
 			(justify left bottom)
 		)
 		(uuid "e88136f8-2c74-49d1-8914-d284df69b76f")
+	)
+	(label "GATE"
+		(at 146.05 147.32 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ed60e016-1c48-4d03-a603-4a0682faac08")
 	)
 	(label "LED_S_A"
 		(at 439.42 137.16 0)
@@ -17112,7 +17142,7 @@
 		(dnp no)
 		(uuid "c58ad3b2-7fbf-4293-89b2-07766e0ccb96")
 		(property "Reference" "F2"
-			(at 35.56 244.45 90)
+			(at 26.416 245.364 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
