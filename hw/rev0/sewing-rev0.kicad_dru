@@ -1,7 +1,13 @@
 (version 1)
 (rule "hot power nets 0.6 mm"
   (constraint clearance (min 0.6mm))
-  (condition "A.NetName == 'VBUS' || A.NetName == '/VSW' || A.NetName == '/L_F' || A.NetName == '/N' || A.NetName == 'Net-(J2-Pin_2)' || A.NetName == 'Net-(BR1-Pad3)'"))
+  (condition "A.NetName == 'VBUS' || A.NetName == '/VSW' || A.NetName == '/L_F' || A.NetName == '/N' || A.NetName == '/M-' || A.NetName == '/L_RT' || A.NetName == '/L_PS'"))
+(rule "hot power pairs 1.0 mm (track to other hot power net or HOT_GND)"
+  (constraint clearance (min 1.0mm))
+  (condition "(A.Type == 'Track' || B.Type == 'Track') && (A.NetName == 'VBUS' || A.NetName == '/VSW' || A.NetName == '/L_F' || A.NetName == '/N' || A.NetName == '/M-' || A.NetName == '/L_RT' || A.NetName == '/L_PS' || A.NetName == 'HOT_GND') && (B.NetName == 'VBUS' || B.NetName == '/VSW' || B.NetName == '/L_F' || B.NetName == '/N' || B.NetName == '/M-' || B.NetName == '/L_RT' || B.NetName == '/L_PS' || B.NetName == 'HOT_GND')"))
+(rule "Q1 pad pitch: 0.6 mm (2.54 mm TO-220 pitch leaves 0.635 mm between pads)"
+  (constraint clearance (min 0.6mm))
+  (condition "(A.Type == 'Track' && A.intersectsCourtyard('Q1')) || (B.Type == 'Track' && B.intersectsCourtyard('Q1'))"))
 (rule "copper to board edge 0.5 mm"
   (constraint edge_clearance (min 0.5mm)))
 (rule "copper to hole 0.25 mm"

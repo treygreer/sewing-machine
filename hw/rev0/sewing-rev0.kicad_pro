@@ -571,11 +571,15 @@
       },
       {
         "netclass": "Power",
-        "pattern": "Net-(J2-Pin_2)"
+        "pattern": "/M-"
       },
       {
         "netclass": "Power",
-        "pattern": "Net-(BR1-Pad3)"
+        "pattern": "/L_RT"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/L_PS"
       }
     ]
   },
@@ -720,7 +724,7 @@
         "uuid": "da5a1e6a-2605-436b-a30c-1027586d5c0a"
       }
     ],
-    "used_designators": "C9,C25",
+    "used_designators": "C9,C25,#FLG3",
     "variants": []
   },
   "sheets": [
