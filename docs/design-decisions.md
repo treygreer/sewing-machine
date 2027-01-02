@@ -51,8 +51,9 @@ The field is fed from a separate bridge off 120 V AC (L1 to neutral, about 106 V
   isolated Hall current sensor in series with the motor (sees both on-time and freewheel current).
 - **Overcurrent trip:** STM32 internal comparator (COMP3) + DAC with TIM1 blanking, replacing the earlier
   LM393 and trimpot. Trip threshold is firmware-set (revised 2026-12-31: Sailrite hard trip about 4 A, soft current limit 3 A peak and 1.8 A continuous, because the measured winding resistance is about 18 ohm; the old 5-6 A was based on an assumed 8 ohm and would be 450 W of motor heating. Brent 12-15 A, unrevised) and locked via the comparator LOCK bit before PWM is enabled. Sense on PA0, shared with ADC1.
-- **Layout:** 4 mm isolation moat; only the aux power module, gate-driver brick, gate driver and current
+- **Layout:** 4.8 mm isolation moat keepout (about 5.0 mm copper to copper on the top layer, about 7 mm on the bottom, measured 2027-01-01 after the keepout was widened from 4.2 mm; the 8 mm figures in older notes were the isolator package ratings, not the board); only the aux power module, gate-driver brick, gate driver and current
   sensor cross it. Tight C2/D1/Q1 switching loop and Kelvin source return.
+- **Moat decision (2027-01-01, accepted for Rev 0):** the board's hot-to-cold gap is about 5.0 mm copper to copper on the top layer (4.8 mm keepout) and about 7 mm on the bottom. Accepted as enough for reinforced insulation at 120 V on these assumptions: 120 V mains only (the bus caps and MOV already limit the design to that); a closed, clean enclosure (pollution degree 2), with nothing conductive or damp able to reach the board; FR-4 as material group IIIa; altitude under 2000 m; cold GND tied to the earthed box through J6 (a barrier failure then becomes an earth fault). Basis: IEC 60664-1 rules read in the TI isolation guide SLUAAR5 (reinforced creepage is twice basic, reinforced clearance one impulse step up, creepage from rms and clearance from peak working voltage) and the table values from memory, not checked against the standard (see compliance-checklist). Revisit before: a wheel build used in a wet or dusty room (pollution degree 3 needs more creepage), any 240 V use, any certification attempt. Bring-up check: 500 V megger hot side to cold side, and hot side to box. Not milled or coated; coating is not counted.
 - **Assembly:** DIY (0603/0805, SOIC-8 at 50 mil, through-hole power parts). JLCPCB PCBA only makes sense for 2-3+ boards.
 - **Cost:** about $117 for the first version, about $143 after the longevity changes, with spare PCBs left over.
 
@@ -135,7 +136,7 @@ My own engineering judgment, not from the Gemini conversation.
   Urethane is tougher but harder to rework; silicone is flexible but can contaminate surfaces and is hard to recoat; epoxy/parylene is effectively permanent, so avoid.
 - **Application:** clean flux residue first (IPA or flux remover) and bake out moisture; mask connectors, Nucleo headers, test points, trimpots and heatsink contact surfaces;
   apply 2-3 thin coats from several angles, no pooling; cure per the datasheet.
-- **Cautions:** do not count on coating for creepage/clearance (the 8 mm moat must pass on its own); keep it off hot parts (FET, diode, heatsink area); keep it off Hall sensors and pedal connector contacts.
+- **Cautions:** do not count on coating for creepage/clearance (the board's moat, about 5.0 mm copper to copper, must pass on its own); keep it off hot parts (FET, diode, heatsink area); keep it off Hall sensors and pedal connector contacts.
 - **Scope:** coat the cold side only at first; the hot side has the most heat and rework, so leave it uncoated or coat it carefully once the board is proven.
 - **Plan for Rev 1:** leave it uncoated until debugged, then coat the cold-side logic area and exposed traces with acrylic, and record the masked/keep-out zones in the repair guide.
 
@@ -277,9 +278,9 @@ Scope: sewing machine only. The wheel and lathe get their own packaging later.
 - **Pedal: no connector.** The pedal cable goes through a cable gland with a clamp and is wired to the board terminals inside the box.
 - **Switches and LEDs on the box:** needle-mode switch, SET button, FAULT LED and status LED (windows or panel LEDs). Power switch is part of the inlet module.
 - **USB** (Nucleo ST-LINK) is for programming and telemetry only; use a short service opening or panel-mount extension, not required in normal use.
-- Internals: board on stand-offs with the Nucleo end toward the switch/LED panel; 8 mm hot/cold creepage; cable clamps on the pedal cable.
+- Internals: board on stand-offs with the Nucleo end toward the switch/LED panel; about 5.0 mm hot/cold surface creepage across the board moat (the isolator packages themselves give 8 mm or more); cable clamps on the pedal cable.
 - Board connectors for the box: J3 pedal (hard-wired), J7 front panel (needle mode, SET, FAULT and STATUS LEDs; FAULT on PC7, STATUS on PA12; series resistors R16, R31 on the board); J4 detectors (hard-wired cable) and J2 motor (existing plug) go to the machine.
-- **Separate cords for motor and detectors** (noise: 165 V chopped at 20 kHz would couple onto the tach/index lines; safety: hot vs cold side and 8 mm creepage; keying: the motor plug must not fit the sensor socket).
+- **Separate cords for motor and detectors** (noise: 165 V chopped at 20 kHz would couple onto the tach/index lines; safety: keep the hot and cold wiring apart, as the board's moat does (about 5.0 mm); keying: the motor plug must not fit the sensor socket).
   - **Motor cord:** M+, M-, and earth to the motor frame. Cable rated at least 300 V, kept short. Shield optional; if used, ground it at the box end only.
   - **Detector cord:** 3.3 V, GND, tach A, tach B, index (5 conductors). Shielded; twist tach A and B with the ground. Shield to GND at the box end only (no ground loop). Use flexible multistrand cable, with strain relief at both ends and a small service loop at the machine end.
   - **Sensor cable colour code (Tensility 30-03096, same colours at both ends):** J4 pin 1 3V3 = red, pin 2 tach A = yellow, pin 3 tach B = blue, pin 4 INDEX = green, pin 5 GND = black, pin 6 (spare, was shield) = white.
