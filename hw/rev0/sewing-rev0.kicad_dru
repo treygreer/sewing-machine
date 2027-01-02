@@ -12,3 +12,6 @@
   (constraint edge_clearance (min 0.5mm)))
 (rule "copper to hole 0.25 mm"
   (constraint hole_clearance (min 0.25mm)))
+(rule "via near pad 0.2 mm (JLCPCB via-in-pad DFM)"
+  (constraint physical_clearance (min 0.2mm))
+  (condition "(A.Type == 'Via' && B.Type == 'Pad') || (A.Type == 'Pad' && B.Type == 'Via')"))
