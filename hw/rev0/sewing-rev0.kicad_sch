@@ -1403,7 +1403,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Device:D_Bridge_+-AA"
+		(symbol "sewing-rev0:D_Bridge_GBU"
 			(pin_names
 				(offset 0)
 			)
@@ -1423,7 +1423,7 @@
 					(justify left)
 				)
 			)
-			(property "Value" "D_Bridge_+-AA"
+			(property "Value" "D_Bridge_GBU"
 				(at 2.54 5.08 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1489,7 +1489,7 @@
 					)
 				)
 			)
-			(symbol "D_Bridge_+-AA_0_1"
+			(symbol "D_Bridge_GBU_0_1"
 				(circle
 					(center -5.08 0)
 					(radius 0.254)
@@ -1643,7 +1643,7 @@
 					)
 				)
 			)
-			(symbol "D_Bridge_+-AA_1_1"
+			(symbol "D_Bridge_GBU_1_1"
 				(pin passive line
 					(at 7.62 0 180)
 					(length 2.54)
@@ -1672,7 +1672,7 @@
 							)
 						)
 					)
-					(number "2"
+					(number "4"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1708,7 +1708,7 @@
 							)
 						)
 					)
-					(number "4"
+					(number "2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -14965,7 +14965,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:D_Bridge_+-AA")
+		(lib_id "sewing-rev0:D_Bridge_GBU")
 		(at 142.24 66.04 0)
 		(unit 1)
 		(body_style 1)
@@ -15030,13 +15030,13 @@
 		(pin "1"
 			(uuid "0264470a-6375-46cc-99f2-63e505189caa")
 		)
-		(pin "2"
+		(pin "4"
 			(uuid "66b4d8b8-60f8-44fd-bba0-da427c1f2fa5")
 		)
 		(pin "3"
 			(uuid "7fd2d85b-e644-4671-aae6-ad8e0b21f617")
 		)
-		(pin "4"
+		(pin "2"
 			(uuid "c5322111-b735-4617-a865-bf389375de1b")
 		)
 		(instances

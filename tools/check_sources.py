@@ -86,8 +86,9 @@ def check_bom(parts):
     for row in csv.DictReader(open(path, encoding="utf-8", newline="")):
         refs = [r.strip() for r in row["Ref"].split(",")]
         board = [r for r in refs if re.fullmatch(r"[A-Z]{1,3}\d+", r)]
-        if board and len(board) != int(row["Qty"]):
-            problems.append("BOM row %s: Qty %s but %d references" % (row["Ref"], row["Qty"], len(board)))
+        qty = max(int(row["Sailrite_Qty"] or 0), int(row["Wheel_Qty"] or 0))   # variant rows: one build fits every reference
+        if board and len(board) != qty:
+            problems.append("BOM row %s: Sailrite_Qty %s / Wheel_Qty %s but %d references" % (row["Ref"], row["Sailrite_Qty"], row["Wheel_Qty"], len(board)))
         words = set(re.split(r"[\s,]+", row["Value"].strip()))
         for r in board:
             if r in seen:
@@ -101,6 +102,8 @@ def check_bom(parts):
     for r in sorted(set(seen) - set(parts)):
         problems.append("BOM has %s but the schematic does not" % r)
     for r in sorted(set(parts) - set(seen)):
+        if re.fullmatch(r"(H|TP)\d+", r):   # mounting holes and test points are board features, not purchased parts
+            continue
         problems.append("schematic has %s but the BOM does not" % r)
     return problems
 
