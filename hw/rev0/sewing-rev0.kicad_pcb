@@ -143,7 +143,7 @@
 			(uuid "9d90f210-b92e-45f5-8354-5e76b8bf58f4")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -302,7 +302,7 @@
 			(uuid "1ccc2ac4-cd8a-48bb-a1a4-3508c4cacba3")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -460,7 +460,7 @@
 			(uuid "2f0ee2ea-389e-44bb-a3a7-a1b7794a2cd9")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -616,7 +616,8 @@
 			(uuid "e92b802e-5374-4aa5-98d0-05ae736d27b1")
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1.2 1.2)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -832,7 +833,7 @@
 			(uuid "d38e8836-5f69-4c59-9d45-4f96e11f2e62")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -985,12 +986,12 @@
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing)")
 		(tags "capacitor")
 		(property "Reference" "C22"
-			(at 3 0 90)
+			(at 3.5 0 90)
 			(layer "F.SilkS")
 			(uuid "2e73459a-0dfa-4596-900b-091a5e36810c")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -1148,7 +1149,7 @@
 			(uuid "1fede540-6942-498e-a37e-33d6d70f4ec1")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -1514,7 +1515,7 @@
 			(uuid "a84b904d-76ac-458b-9c38-e25ff6e18e9e")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -1796,7 +1797,7 @@
 			(uuid "ba4ef06c-be5b-4d21-ad9b-04a220690a44")
 			(effects
 				(font
-					(size 0.9 0.9)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -1843,12 +1844,12 @@
 		(descr "Resistor SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R23"
-			(at 0 -1.83 90)
+			(at 0.4972 -2 90)
 			(layer "F.SilkS")
 			(uuid "3d435d06-e6b7-42b9-a6ea-a0016617a952")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -2006,7 +2007,7 @@
 			(uuid "3355fea3-0019-4006-911d-648adf968fcf")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -2164,7 +2165,7 @@
 			(uuid "f396559b-1028-4a0d-b1e6-0503e472d77e")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -2439,7 +2440,7 @@
 			(uuid "c7a54751-08ba-43a4-bdc1-9adcbe6c7708")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -2690,7 +2691,7 @@
 			(uuid "ab6149c3-1418-4ee1-88a0-7f726db9a114")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -3021,7 +3022,7 @@
 			(uuid "b17aa300-f6e0-4838-853f-76454beede4e")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -3249,7 +3250,7 @@
 			(uuid "93c74817-e87e-4bb8-8b22-331856831e35")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -3407,7 +3408,7 @@
 			(uuid "0e6b8971-1734-4bd3-ae3d-40c5a75e73d4")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -3565,7 +3566,7 @@
 			(uuid "01fc556d-8bca-4df3-8687-85cbbc0dd8b8")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -3723,7 +3724,7 @@
 			(uuid "fa256ba1-cc64-4d60-92c2-23eded40cf4e")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -3882,7 +3883,7 @@
 			(uuid "ad65b58a-6d19-4c01-b30f-2f8e53e750da")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -4040,7 +4041,7 @@
 			(uuid "fa52ff80-08c5-44b6-bcb3-e34df6754eef")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -4198,7 +4199,7 @@
 			(uuid "c9097bea-17be-45e9-859d-89118922bdf0")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -4356,7 +4357,7 @@
 			(uuid "ee66b5d3-28d6-457f-bd4f-3ec8b13fa3a3")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -4757,12 +4758,12 @@
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R2"
-			(at 0.4125 1.5 180)
+			(at 0.4125 2 180)
 			(layer "F.SilkS")
 			(uuid "42d71b46-565e-4247-ab0a-9eaab020d326")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -5039,12 +5040,12 @@
 			(uuid "51c70552-230c-47a5-a295-7cd344c8b562")
 		)
 		(fp_text user "GATE"
-			(at -3.2 0 0)
+			(at -0.5 -3 0)
 			(layer "F.SilkS")
 			(uuid "1794ccd4-3f07-4b8c-8b0d-578659a070af")
 			(effects
 				(font
-					(size 0.9 0.9)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -5091,12 +5092,12 @@
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R30"
-			(at 0 1.5 90)
+			(at 0 2 90)
 			(layer "F.SilkS")
 			(uuid "9453e370-e7a9-4061-9868-d5b074afbe4b")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -5254,7 +5255,7 @@
 			(uuid "39e31029-9fe9-4c67-a513-1c34e5e33d1a")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -5412,7 +5413,7 @@
 			(uuid "48cc8f1e-5cdb-4b5e-a93b-462e0a3e0aaf")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -5616,7 +5617,7 @@
 			(uuid "b7545549-2c2a-4e5a-a7c7-9be6bdd197ec")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -6978,7 +6979,7 @@
 			(uuid "8db3aee9-b97e-43ae-aaeb-0d652ef3fc66")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -7275,7 +7276,7 @@
 			(uuid "0a55d194-d834-4004-8ec9-b5004b6405de")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -7434,7 +7435,7 @@
 			(uuid "df080424-b4ab-45d2-9bee-6f0dd19dc863")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -7733,12 +7734,12 @@
 		(descr "Resistor SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R22"
-			(at 0 -1.83 0)
+			(at -4 0 0)
 			(layer "F.SilkS")
 			(uuid "5cd3b1db-5f54-4c5d-88b9-be59e523bab2")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -7891,12 +7892,12 @@
 		(descr "Terminal Block Phoenix MKDS-1,5-2-5.08, 2 pins, pitch 5.08mm, size 10.2x9.8mm, drill diameter 1.3mm, pad diameter 2.6mm, http://www.farnell.com/datasheets/100425.pdf")
 		(tags "THT Terminal Block Phoenix MKDS-1,5-2-5.08 pitch 5.08mm size 10.2x9.8mm drill 1.3mm pad 2.6mm")
 		(property "Reference" "J6"
-			(at 2.54 -6.32 270)
+			(at -3.955 -0.1725 270)
 			(layer "F.SilkS")
 			(uuid "a873a37d-4716-4617-8aa2-d26e276e4f54")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -8262,7 +8263,7 @@
 			(uuid "d0fa01d5-9508-49d9-8ab6-6986cda2215a")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -8444,7 +8445,7 @@
 			(uuid "58334d81-8f3f-4609-bf7a-687e29255d44")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -8720,7 +8721,7 @@
 			(uuid "81253cce-7782-422e-9866-7f6c195b42ee")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -8878,7 +8879,7 @@
 			(uuid "56a1f9a0-ce54-4b75-9e6c-03e28a531a1a")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -9037,7 +9038,7 @@
 			(uuid "c201d0fa-7f62-4653-a1f8-ce49c27f9191")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -9315,12 +9316,12 @@
 			(uuid "09f7ee42-906d-42fd-a716-d0cb49da0a22")
 		)
 		(fp_text user "VSW"
-			(at 0 -2.6 0)
+			(at -3.5 0.5 0)
 			(layer "F.SilkS")
 			(uuid "3fa6764c-65e9-4eeb-936d-5dd2f2652260")
 			(effects
 				(font
-					(size 0.9 0.9)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -9372,7 +9373,7 @@
 			(uuid "9e616be6-47df-4345-b214-3ed4a7d07fd7")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -9530,7 +9531,7 @@
 			(uuid "1a4349ce-11da-4099-b6d6-62a71a6a710e")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -9689,7 +9690,7 @@
 			(uuid "af3c6f38-3c16-476a-a967-bef2a8c9ea44")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -9965,7 +9966,7 @@
 			(uuid "ec6148e0-ab9a-49b0-8ad6-5170226521c9")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -10123,7 +10124,7 @@
 			(uuid "2f4de897-6a3e-4de4-9a28-c19b0f29b0d5")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -10281,7 +10282,7 @@
 			(uuid "6249d8be-649e-42bf-a119-7442b4122c3d")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -10439,7 +10440,7 @@
 			(uuid "ce6e0dda-b8f1-4228-928b-3e7610d0360d")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -10737,7 +10738,7 @@
 			(uuid "f1d472bf-c02d-4a01-831e-357f64bc6ad0")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -10895,7 +10896,7 @@
 			(uuid "20ff0a2d-7695-4439-a773-640ed9c419b5")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -11075,7 +11076,7 @@
 			(uuid "244c5eb7-070f-45ee-a742-c29a91307018")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -11397,7 +11398,7 @@
 			(uuid "a47b22c0-037b-44ed-8204-18312964d5d5")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -11555,7 +11556,7 @@
 			(uuid "98b3ef02-35a2-4916-aae2-cc671522a41c")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -11713,7 +11714,7 @@
 			(uuid "9882313e-2803-4ff9-bd25-40500f911432")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -11866,12 +11867,12 @@
 		(descr "TO-220-3, Vertical, RM 2.54mm, see https://www.vishay.com/docs/66542/to-220-1.pdf")
 		(tags "TO-220-3 Vertical RM 2.54mm")
 		(property "Reference" "Q1"
-			(at 2.54 -4.1 180)
+			(at 4.5 2.621 180)
 			(layer "F.SilkS")
 			(uuid "b2f1bbf9-929d-460c-8a24-3ca383a2c58d")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -12136,7 +12137,7 @@
 			(uuid "84533779-1036-4083-89a7-399f5a3947e9")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -12295,7 +12296,7 @@
 			(uuid "e0f7eefa-b887-4650-ac7d-0eddf3ff5aae")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -12453,7 +12454,7 @@
 			(uuid "b0aa9d81-7ba0-484f-afcf-1c5f864b2fc1")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -12611,7 +12612,7 @@
 			(uuid "f01ed74c-2c03-4475-a7e8-26b73719c861")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -12769,7 +12770,7 @@
 			(uuid "da859a63-38f6-44a2-938b-c408d74196fb")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -13045,7 +13046,7 @@
 			(uuid "1db3deae-19b2-4332-a488-e5169e2cc588")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -18161,7 +18162,7 @@
 			(uuid "208ee0db-0f9f-4751-ad1c-336839302fc9")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -19518,12 +19519,12 @@
 		(descr "LQFP, 48 Pin (JEDEC MS-026 variation BBC, 1.40mm body thickness, https://www.jedec.org/document_search?search_api_views_fulltext=MS-026, https://www.analog.com/media/en/package-pcb-resources/package/pkg_pdf/ltc-legacy-lqfp/05081760_a_lx48.pdf); pads lengthened 0.6 mm outward for hand soldering")
 		(tags "LQFP QFP CASE-932AA CASE-932-03 C48-1 C48-2 C48-3 C48-5 C48-6 C48-6C PT0048A")
 		(property "Reference" "U6"
-			(at -7.5 0 270)
+			(at -7 -0.5 270)
 			(layer "F.SilkS")
 			(uuid "e258e894-2123-4c88-aba3-34b6e96bc9f7")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -20423,7 +20424,7 @@
 			(uuid "132dbf2f-511c-4ac8-a8c3-f25016619746")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -20581,7 +20582,7 @@
 			(uuid "cdb2d7c7-ed5b-46f1-bf58-2d365bb9eb6c")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -20734,12 +20735,12 @@
 		(descr "Terminal Block Phoenix MKDS-1,5-2-5.08, 2 pins, pitch 5.08mm, size 10.2x9.8mm, drill diameter 1.3mm, pad diameter 2.6mm, http://www.farnell.com/datasheets/100425.pdf")
 		(tags "THT Terminal Block Phoenix MKDS-1,5-2-5.08 pitch 5.08mm size 10.2x9.8mm drill 1.3mm pad 2.6mm")
 		(property "Reference" "J2"
-			(at 2.54 -6.32 90)
+			(at -4.5 0 90)
 			(layer "F.SilkS")
-			(uuid "755aa206-bce5-4b04-a326-b31da858722c")
+			(uuid "d91eb47f-d93e-47ba-a528-777b622ec0c2")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -20747,7 +20748,7 @@
 		(property "Value" "MOTOR 1=M+ 2=M-"
 			(at 2.54 5.72 90)
 			(layer "F.Fab")
-			(uuid "a3f94f02-9a02-4f8f-81fe-3c2730c8bd59")
+			(uuid "3737f1cf-b036-4884-b9e5-087c72f6da7a")
 			(effects
 				(font
 					(size 1 1)
@@ -20759,7 +20760,7 @@
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "7f27c394-40cb-40cc-a929-55fd4a93949f")
+			(uuid "5fb462ee-3ede-4fd9-95fa-6f305d721c36")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -20770,7 +20771,7 @@
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "e15191aa-b308-4745-af0c-7b129f392915")
+			(uuid "c243bc9d-ff03-46af-9487-ccabc66fabbd")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21105,7 +21106,7 @@
 			(uuid "e3345893-ed82-47f3-abc1-9faf0f703303")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -21263,7 +21264,7 @@
 			(uuid "2b728379-f1d4-4974-928f-d042d5beb2c4")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -21421,7 +21422,7 @@
 			(uuid "5d89315f-f474-4bfe-809a-b93c63d80c66")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -21620,7 +21621,7 @@
 			(uuid "a66ede95-239d-45aa-b846-7375f0a9f401")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -21773,12 +21774,12 @@
 		(descr "JST XH series connector, B6B-XH-A (http://www.jst-mfg.com/product/pdf/eng/eXH.pdf)")
 		(tags "connector JST XH vertical")
 		(property "Reference" "J7"
-			(at 6.25 -3.55 0)
+			(at 16.5 1.5 0)
 			(layer "F.SilkS")
 			(uuid "ff05df73-a66e-47f4-875d-f280a81e7b79")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -22109,7 +22110,7 @@
 			(uuid "538a3afb-3bd4-49b7-a641-2ce31e0da1ba")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -22267,7 +22268,7 @@
 			(uuid "9bc529ee-1609-4ea5-a2f0-f44d892151eb")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -22447,7 +22448,7 @@
 			(uuid "953f1037-e3e0-4d38-b7d1-9b82ca7075cb")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -22601,12 +22602,12 @@
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R3"
-			(at 0 -1.65 90)
+			(at 0 -2 90)
 			(layer "F.SilkS")
 			(uuid "35290442-a9a0-482f-ba63-7ed4c8e5e817")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -22764,7 +22765,7 @@
 			(uuid "cbe36459-9c2f-449b-8815-8442368e1cf0")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -22923,7 +22924,7 @@
 			(uuid "bf393a2d-330b-4706-9e8c-38a729344933")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -23116,7 +23117,7 @@
 			(uuid "8f58bf85-6f51-4573-95f7-668388c5b7a9")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -23274,7 +23275,7 @@
 			(uuid "579f25c9-e050-49fd-a328-de236792ff8b")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -23432,7 +23433,7 @@
 			(uuid "94dfed9d-132f-4925-a38e-86683cb72dd6")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -23590,7 +23591,7 @@
 			(uuid "dbea64ad-0801-4681-a266-d743fe7df8e5")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -23748,7 +23749,7 @@
 			(uuid "0e60321a-c48a-4426-b9bb-77e3ad126a9a")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -24063,7 +24064,7 @@
 			(uuid "0804e331-0a21-4312-b9e7-2f3a8529e5e5")
 			(effects
 				(font
-					(size 0.9 0.9)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -24115,7 +24116,7 @@
 			(uuid "3fd6b123-7467-43e5-9303-209166ccda21")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -24673,7 +24674,7 @@
 			(uuid "aaff5692-9e2c-4f93-8fc6-c7f5cd419372")
 			(effects
 				(font
-					(size 0.9 0.9)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -24720,12 +24721,12 @@
 		(descr "TO-220-2, Vertical, RM 5.08mm, see https://www.centralsemi.com/PDFS/CASE/TO-220-2PD.PDF")
 		(tags "TO-220-2 Vertical RM 5.08mm")
 		(property "Reference" "D1"
-			(at 2.54 -4.1 180)
+			(at 3.5 2.621 180)
 			(layer "F.SilkS")
 			(uuid "bd1e36ea-7136-4bbe-a7f6-605677f74c1a")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -24967,7 +24968,7 @@
 			(uuid "f8f9a915-460c-426e-bcd7-a492296457c0")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -25120,12 +25121,12 @@
 		(descr "Varistor, diameter 17mm, width 9mm, pitch 7.5mm")
 		(tags "varistor SIOV")
 		(property "Reference" "RV1"
-			(at -6.33 0.8 90)
+			(at -3.5 -4.5 90)
 			(layer "F.SilkS")
 			(uuid "114837a0-0843-456f-9ad3-b625ddecb17a")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -25352,12 +25353,12 @@
 		(descr "Terminal Block Phoenix MKDS-1,5-2-5.08, 2 pins, pitch 5.08mm, size 10.2x9.8mm, drill diameter 1.3mm, pad diameter 2.6mm, http://www.farnell.com/datasheets/100425.pdf")
 		(tags "THT Terminal Block Phoenix MKDS-1,5-2-5.08 pitch 5.08mm size 10.2x9.8mm drill 1.3mm pad 2.6mm")
 		(property "Reference" "J9"
-			(at 2.54 -6.32 90)
+			(at -4.455 0.3275 90)
 			(layer "F.SilkS")
 			(uuid "24339c47-fb1d-4787-954d-370a1cb7b5e4")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -25723,7 +25724,7 @@
 			(uuid "499a6e08-b957-4913-a738-c5a460eb07d2")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 			)
@@ -26125,7 +26126,7 @@
 			(uuid "fc634b13-2eb6-44f7-afa9-2baa1ef1fae3")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 				(justify mirror)
@@ -26289,7 +26290,7 @@
 			(uuid "34743409-7a35-458d-910e-c6c9b0fe31c4")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 				(justify mirror)
@@ -26453,7 +26454,7 @@
 			(uuid "a18a1abf-44b3-45eb-98d2-410bf2e56e6f")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 				(justify mirror)
@@ -26617,7 +26618,7 @@
 			(uuid "8c1d3b3e-2702-4d67-8697-7ac91884cb96")
 			(effects
 				(font
-					(size 1 1)
+					(size 1.2 1.2)
 					(thickness 0.15)
 				)
 				(justify mirror)
@@ -26888,6 +26889,303 @@
 		)
 		(layer "Edge.Cuts")
 		(uuid "13e18ff8-2d5b-4b6a-ba14-00af1b16dffb")
+	)
+	(gr_text "C-"
+		(at 1 46 0)
+		(layer "F.SilkS")
+		(uuid "b7d2e444-926d-4fcc-9220-fb963deeb8be")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "C+"
+		(at 1 51.5 0)
+		(layer "F.SilkS")
+		(uuid "d51b08a5-5848-48f6-8770-66b48238de6d")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "M-"
+		(at 1 60 0)
+		(layer "F.SilkS")
+		(uuid "9c9f3d7c-69c6-4c2e-9658-b03f8f63f029")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "M+"
+		(at 1.5 66 0)
+		(layer "F.SilkS")
+		(uuid "f126c0a7-468f-47db-989a-e1cba1beb13f")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "N"
+		(at 12.3 90.8 0)
+		(layer "F.SilkS")
+		(uuid "2a323ac8-855d-48dc-b59c-6470c1ce0da1")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "L"
+		(at 12.3 104.2 0)
+		(layer "F.SilkS")
+		(uuid "2056c04c-8711-4b5e-b020-b73102e58fcc")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "+"
+		(at 17.42 113.8 0)
+		(layer "F.SilkS")
+		(uuid "35f81184-8096-4076-ac3a-41fcdd2912a6")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "~"
+		(at 22.5 113.8 0)
+		(layer "F.SilkS")
+		(uuid "16c83f55-e471-4dc8-be03-150a80b3edff")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "~"
+		(at 27.58 113.8 0)
+		(layer "F.SilkS")
+		(uuid "42eacc50-ffd4-4f80-b966-524d9258992b")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "-"
+		(at 32.659999 113.8 0)
+		(layer "F.SilkS")
+		(uuid "8eeb8a76-9c1e-412f-8304-e13ff7aeca86")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "+"
+		(at 40 70 0)
+		(layer "F.SilkS")
+		(uuid "d15e4a02-281a-4013-91e4-cfb416169f8d")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "G"
+		(at 116 57.3 0)
+		(layer "F.SilkS")
+		(uuid "757dbc9a-0949-4522-aa48-cbfbecbc5a2b")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "S+"
+		(at 118.5 57.3 0)
+		(layer "F.SilkS")
+		(uuid "420629bc-441c-460b-abe3-f16f98489591")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "F+"
+		(at 121 57.3 0)
+		(layer "F.SilkS")
+		(uuid "5ba2d83b-ac3d-4502-8804-8e273c2f6af1")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "S"
+		(at 123.5 57.3 0)
+		(layer "F.SilkS")
+		(uuid "ecefe74b-a1f9-4834-83eb-81845fdbdc39")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "D"
+		(at 126 57.3 0)
+		(layer "F.SilkS")
+		(uuid "c10013ec-c362-4d52-9b8b-0fc8fa01cec0")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "U"
+		(at 128.5 57.3 0)
+		(layer "F.SilkS")
+		(uuid "f9e96959-f595-4d56-b728-270c09ae6410")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "GROUND"
+		(at 130.490434 39.667274 0)
+		(layer "F.SilkS")
+		(uuid "5e5849b3-c3fa-45b9-b7c3-0f7a06d78dce")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "GROUND"
+		(at 130.5 34 0)
+		(layer "F.SilkS")
+		(uuid "35b17c8e-7706-41ea-bc04-2a5120fcf2b8")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "GND"
+		(at 142 54.3 0)
+		(layer "F.SilkS")
+		(uuid "b7722bd1-349f-45de-991e-47bf80a6244a")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "3V3"
+		(at 142 67.7 0)
+		(layer "F.SilkS")
+		(uuid "296dbd20-7749-4e72-a962-529c691e3d33")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "3V3"
+		(at 125.5 114.65 90)
+		(layer "F.SilkS")
+		(uuid "5cca374a-8764-4cfa-9786-680888195f72")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "A"
+		(at 128 113.7 90)
+		(layer "F.SilkS")
+		(uuid "0207ce4f-2d69-48ce-8727-c21084256b48")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "B"
+		(at 130.5 113.7 90)
+		(layer "F.SilkS")
+		(uuid "244f1308-afc6-4646-9892-6ca9034da307")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "IDX"
+		(at 133 114.65 90)
+		(layer "F.SilkS")
+		(uuid "67ec7b38-a3fc-4501-a041-0c17b189ab06")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "GND"
+		(at 135.5 114.65 90)
+		(layer "F.SilkS")
+		(uuid "1da771a6-6f24-4659-a1c4-3a0bfdccf2d0")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "GND"
+		(at 138 114.65 90)
+		(layer "F.SilkS")
+		(uuid "436f07a4-2ff9-4a8b-9d17-2658f2a53a33")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.15)
+			)
+		)
 	)
 	(gr_text "ISOLATION MOAT: only PS1 PS2 U1 U3 U4 C15 cross"
 		(at 138 88 90)

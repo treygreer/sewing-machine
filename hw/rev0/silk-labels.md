@@ -1,10 +1,12 @@
-# Rev 0 silkscreen label positions (draft, 2027-01-01)
+# Rev 0 silkscreen label positions (applied 2027-01-01)
 
-Proposed pin and polarity labels for `sewing-rev0.kicad_pcb`. **Nothing has been added to the board**: the layout is yours. All coordinates are board coordinates in mm (the same ones KiCad shows), text centre, layer **F.Silkscreen**, not mirrored.
+**Status:** the labels are on the board. The tables below are the first draft; the board was then finished by hand: all text is 1.2 mm / 0.15 mm, J7 was shortened to `U D S F+ S+ G`, and J9 (`C+`, `C-`) and J6 (`GROUND`, twice) were added. `tools/add_silk_labels.py` now lists the board as finished, so running it adds nothing.
+
+Proposed pin and polarity labels for `sewing-rev0.kicad_pcb`. These were added to the board on 2027-01-01 (see the status above). All coordinates are board coordinates in mm (the same ones KiCad shows), text centre, layer **F.Silkscreen**, not mirrored.
 
 Every spot below was checked against the board as saved on 2027-01-01 (about 19:45): no overlap with another footprint's outline or any pad, at least 0.6 mm from the board edge. Copper tracks and zones were not checked (silkscreen over copper is fine, only pads and holes matter). If you move parts after that, re-check the ones next to the moved part.
 
-Text: height 1.0 mm, stroke 0.15 mm (the smallest most fabs reproduce legibly), except J7 (0.8 mm height, stroke 0.12, see below).
+Draft text size was 1.0 mm / 0.15 mm (J7 0.8 mm / 0.12 mm); the finished board uses 1.2 mm / 0.15 mm everywhere.
 
 Why these labels: `docs/datasheets/README.md` (pin and lead order table) found no pin-function labels anywhere on the board. J1 matters most: pin 1 is N and pin 2 is L after the fuse, the reverse of the BOM text "L / N".
 
