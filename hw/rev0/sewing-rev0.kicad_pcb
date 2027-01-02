@@ -26771,6 +26771,36 @@
 		)
 	)
 	(gr_line
+		(start 133.13 83)
+		(end 136.87 83)
+		(stroke
+			(width 0.2)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "0fc96cf0-aef3-4b73-803d-0fa3166efca2")
+	)
+	(gr_line
+		(start 133.229999 88)
+		(end 134.23 88)
+		(stroke
+			(width 0.2)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "54f2c436-1bc2-4454-a02c-4ea8283039cd")
+	)
+	(gr_line
+		(start 135.77 88)
+		(end 136.77 88)
+		(stroke
+			(width 0.2)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "f96ac2f4-2ebd-4fbd-84d7-d1ce48e55994")
+	)
+	(gr_line
 		(start 134 30)
 		(end 142 30)
 		(stroke
@@ -27077,6 +27107,17 @@
 			)
 		)
 	)
+	(gr_text "1"
+		(at 129.3 87.5 0)
+		(layer "F.SilkS")
+		(uuid "48331823-dda6-4d36-b022-b3ddb698cd35")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.15)
+			)
+		)
+	)
 	(gr_text "GROUND"
 		(at 130.490434 39.667274 0)
 		(layer "F.SilkS")
@@ -27092,6 +27133,17 @@
 		(at 130.5 34 0)
 		(layer "F.SilkS")
 		(uuid "35b17c8e-7706-41ea-bc04-2a5120fcf2b8")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "KEY"
+		(at 135 81.7 0)
+		(layer "F.SilkS")
+		(uuid "d0844337-5896-45cc-b24a-c69307ab59b4")
 		(effects
 			(font
 				(size 1.2 1.2)
