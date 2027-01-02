@@ -15,3 +15,6 @@
 (rule "via near pad 0.2 mm (JLCPCB via-in-pad DFM)"
   (constraint physical_clearance (min 0.2mm))
   (condition "(A.Type == 'Via' && B.Type == 'Pad') || (A.Type == 'Pad' && B.Type == 'Via')"))
+(rule "silk text to pad 0.18 mm (JLCPCB silkscreen-to-pad DFM)"
+  (constraint silk_clearance (min 0.18mm))
+  (condition "(A.Type == 'Pad' && (B.Type == 'Text' || B.Type == 'Field' || B.Type == 'Footprint Text' || B.Type == 'Text Box')) || (B.Type == 'Pad' && (A.Type == 'Text' || A.Type == 'Field' || A.Type == 'Footprint Text' || A.Type == 'Text Box'))"))
